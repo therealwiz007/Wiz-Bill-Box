@@ -17,7 +17,10 @@ enum class Category(val label: String) {
     UTILITIES("Utilities"),
     RESTAURANT("Food & dining"),
     TRAVEL("Travel"),
-    OTHER("Other");
+    OTHER("Other"),
+    // Appended in 2.1.0: stored by name, so older files never contain them and older apps read them as "no category".
+    PHONES("Phones"),
+    JEWELLERY("Jewellery");
 
     companion object {
         fun of(name: String?): Category? = entries.firstOrNull { it.name == name }
@@ -68,6 +71,10 @@ data class Bill(
     val warrantyUntil: LocalDate? = null,
     val gstin: String = "",
     val notes: String = "",
+    /** 2.1.0: the warranty terms in the buyer's own words ("5 years or 50,000 km"), at most [ItemDetails.TERMS_MAX] characters. */
+    val warrantyTerms: String = "",
+    /** 2.1.0: item details by [DetailKey.key]. Unknown keys written by a newer app are kept so edits never drop them. */
+    val details: Map<String, String> = emptyMap(),
     val photos: List<BillPhoto> = emptyList(),
     val files: List<BillFile> = emptyList(),
     val createdAt: Long = System.currentTimeMillis(),
