@@ -12,6 +12,7 @@ class TallyArt {
     val kraft = Color(0xFFE8C9A0); val shade = Color(0xFFC9A27A); val lidColor = Color(0xFFD9B88F)
     val label = Color(0xFFFFFFFF); val ink = Color(0xFF111A16); val paperLine = Color(0xFFE3E0D6)
     val emerald = Color(0xFF0E9F6E); val bellColor = Color(0xFFD99A1E); val drop = Color(0xFF60A5FA)
+    val blush = Color(0xFFF08A7A); val spark = Color(0xFFF2B53C)
 
     val body = Path().apply {
         moveTo(20f, 44f); lineTo(80f, 44f); lineTo(77f, 88f); quadraticTo(77f, 90f, 75f, 90f)

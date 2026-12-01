@@ -106,7 +106,7 @@ import com.wizlabs.billbox.ui.Icons
 import com.wizlabs.billbox.ui.anim.Motion
 import com.wizlabs.billbox.ui.anim.enterUp
 import com.wizlabs.billbox.ui.anim.pressScale
-import com.wizlabs.billbox.ui.anim.rememberHaptics
+import com.wizlabs.billbox.ui.motion.rememberWizFeel
 import com.wizlabs.billbox.ui.anim.shakeOn
 import com.wizlabs.billbox.ui.components.BillImage
 import com.wizlabs.billbox.ui.components.CategoryTile
@@ -225,7 +225,7 @@ fun BillEditor(vm: AppViewModel, existing: Bill?, knownStores: List<String>, dat
     val required = store.isNotBlank() && product.isNotBlank()
     val valid = required && !amountBad && !gstBad && importing == 0
 
-    val haptics = rememberHaptics()
+    val haptics = rememberWizFeel()
     fun save() {
         if (!valid) { showErrors = true; shake++; haptics.reject(); if (gstBad || amountBad) detailsOpen = true; return }
         val base = existing ?: Bill(store = "", product = "", invoiceDate = date)
@@ -443,7 +443,7 @@ private fun AddTile(icon: androidx.compose.ui.graphics.vector.ImageVector, label
 @Composable
 private fun CategoryGrid(selected: Category?, onPick: (Category) -> Unit) {
     val c = Wiz.c
-    val haptics = rememberHaptics()
+    val haptics = rememberWizFeel()
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Category.entries.chunked(4).forEach { row ->
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {

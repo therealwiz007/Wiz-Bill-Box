@@ -336,7 +336,7 @@ fun EmptyState(
 fun PrimaryButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true, loading: Boolean = false) {
     val c = Wiz.c
     val press = remember { MutableInteractionSource() }
-    val haptics = com.wizlabs.billbox.ui.anim.rememberHaptics()
+    val haptics = com.wizlabs.billbox.ui.motion.rememberWizFeel()
     Button(
         onClick = { haptics.tap(); onClick() }, enabled = enabled && !loading, interactionSource = press,
         modifier = modifier.heightIn(min = 52.dp).pressScale(press, 0.95f), shape = RoundedCornerShape(14.dp),
@@ -363,7 +363,7 @@ fun InfoRow(label: String, value: String, icon: ImageVector? = null, mono: Boole
 @Composable
 fun SmallChip(label: String, selected: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
     val c = Wiz.c
-    val haptics = com.wizlabs.billbox.ui.anim.rememberHaptics()
+    val haptics = com.wizlabs.billbox.ui.motion.rememberWizFeel()
     FilterChip(
         selected = selected, onClick = { haptics.tick(); onClick() }, label = { Text(label, maxLines = 1) }, modifier = modifier,
         leadingIcon = if (selected) {

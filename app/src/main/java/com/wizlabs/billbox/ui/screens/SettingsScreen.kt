@@ -80,7 +80,7 @@ import com.wizlabs.billbox.model.ThemeMode
 import com.wizlabs.billbox.ui.Icons
 import com.wizlabs.billbox.ui.anim.WizBackHandler
 import com.wizlabs.billbox.ui.anim.enterUp
-import com.wizlabs.billbox.ui.anim.rememberHaptics
+import com.wizlabs.billbox.ui.motion.rememberWizFeel
 import com.wizlabs.billbox.ui.components.IconBadge
 import com.wizlabs.billbox.ui.components.Overline
 import com.wizlabs.billbox.ui.components.PrimaryButton
@@ -113,7 +113,7 @@ fun SettingsScreen(
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var confirmSignOut by remember { mutableStateOf(false) }
-    val haptics = rememberHaptics()
+    val haptics = rememberWizFeel()
     WizBackHandler("settings", onBack = onBack)
     val exported = stringResource(R.string.export_done)
     val exportFailed = stringResource(R.string.export_failed)
@@ -312,7 +312,7 @@ fun SettingsScreen(
             onDismissRequest = { confirmSignOut = false },
             title = { Text(stringResource(R.string.signout_title)) },
             text = { Text(if (pending > 0) pluralStringResource(R.plurals.signout_pending, pending, pending) else stringResource(R.string.signout_body)) },
-            confirmButton = { TextButton(onClick = { haptics.reject(); confirmSignOut = false; vm.signOut() }) { Text(stringResource(R.string.sign_out), color = c.bad) } },
+            confirmButton = { TextButton(onClick = { haptics.play(com.wizlabs.billbox.engine.Slot.DELETE); confirmSignOut = false; vm.signOut() }) { Text(stringResource(R.string.sign_out), color = c.bad) } },
             dismissButton = { TextButton(onClick = { confirmSignOut = false }) { Text(stringResource(R.string.cancel)) } },
         )
     }

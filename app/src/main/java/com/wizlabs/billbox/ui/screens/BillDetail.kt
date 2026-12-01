@@ -86,7 +86,7 @@ import com.wizlabs.billbox.ui.Icons
 import com.wizlabs.billbox.ui.anim.CountUpText
 import com.wizlabs.billbox.ui.anim.WizBackHandler
 import com.wizlabs.billbox.ui.anim.enterUp
-import com.wizlabs.billbox.ui.anim.rememberHaptics
+import com.wizlabs.billbox.ui.motion.rememberWizFeel
 import com.wizlabs.billbox.ui.anim.sharedBoundsHero
 import com.wizlabs.billbox.ui.anim.sharedHero
 import com.wizlabs.billbox.ui.components.BillImage
@@ -112,7 +112,7 @@ fun BillDetail(vm: AppViewModel, bill: Bill, data: AppData, onBack: () -> Unit, 
     val context = LocalContext.current
     val signedIn = data.account != null
     var confirmDelete by remember { mutableStateOf(false) }
-    val haptics = rememberHaptics()
+    val haptics = rememberWizFeel()
     var viewer by remember { mutableStateOf<Int?>(null) }
     if (showBack) WizBackHandler("detail:${bill.id}", onBack = onBack)
     val noViewer = stringResource(R.string.err_no_pdf_viewer)
@@ -251,7 +251,7 @@ fun BillDetail(vm: AppViewModel, bill: Bill, data: AppData, onBack: () -> Unit, 
             onDismissRequest = { confirmDelete = false },
             title = { Text(stringResource(R.string.delete_title)) },
             text = { Text(stringResource(if (bill.driveFolderId != null) R.string.delete_body_drive else R.string.delete_body_local)) },
-            confirmButton = { TextButton(onClick = { haptics.reject(); confirmDelete = false; vm.deleteBill(bill.id); onBack() }) { Text(stringResource(R.string.delete), color = c.bad) } },
+            confirmButton = { TextButton(onClick = { haptics.play(com.wizlabs.billbox.engine.Slot.DELETE); confirmDelete = false; vm.deleteBill(bill.id); onBack() }) { Text(stringResource(R.string.delete), color = c.bad) } },
             dismissButton = { TextButton(onClick = { confirmDelete = false }) { Text(stringResource(R.string.cancel)) } },
         )
     }

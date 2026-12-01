@@ -94,4 +94,51 @@ class TallyBrainTest {
     @Test fun healthyAndQuietHasNoLine() {
         assertEquals(null, TallyBrain.decide(ok).line)
     }
+
+    // ---- 2.1.0
+    @Test fun tenthBillIsExcited() {
+        val m = TallyBrain.afterSave(10, firstDetails = false)
+        assertEquals(Expression.EXCITED, m.expression); assertEquals(Action.HOP, m.action); assertEquals(Line.Milestone, m.line)
+    }
+
+    @Test fun firstBillWithDetailsIsProud() {
+        val m = TallyBrain.afterSave(4, firstDetails = true)
+        assertEquals(Expression.PROUD, m.expression); assertEquals(Action.RECEIPT_DROP, m.action); assertEquals(Line.DetailsSaved, m.line)
+    }
+
+    @Test fun anOrdinarySaveStaysProud() {
+        assertEquals(Line.Saved, TallyBrain.afterSave(3, false).line)
+        assertEquals(Line.Saved, TallyBrain.afterSave(-1, false).line)
+    }
+
+    @Test fun restoreFindingBillsIsSurprised() {
+        val m = TallyBrain.decide(ok.copy(justRestored = true))
+        assertEquals(Expression.SURPRISED, m.expression); assertEquals(Line.Restored, m.line)
+    }
+
+    @Test fun surprisedBeatsSaved() {
+        assertEquals(Expression.SURPRISED, TallyBrain.decide(ok.copy(justRestored = true, justSaved = true)).expression)
+    }
+
+    @Test fun tenEmotionsExist() {
+        assertEquals(10, Expression.entries.size)
+    }
+
+    @Test fun tapPoolHasAtLeastFourReactionsAndCycles() {
+        assertTrue(TallyBrain.tapPool.size >= 4)
+        val base = TallyBrain.decide(ok)
+        val seen = (0 until TallyBrain.tapPool.size).map { TallyBrain.tapMood(base, it, false) }
+        assertEquals(TallyBrain.tapPool.size, seen.toSet().size)
+        assertEquals(TallyBrain.tapMood(base, 0, false), TallyBrain.tapMood(base, TallyBrain.tapPool.size, false))
+    }
+
+    @Test fun fifthTapQuicklyIsDizzy() {
+        val m = TallyBrain.tapMood(TallyBrain.decide(ok), 4, true)
+        assertEquals(Expression.SURPRISED, m.expression); assertEquals(Action.SHAKE, m.action)
+    }
+
+    @Test fun tappingTheSleepyEmptyBoxStillWakesIt() {
+        val m = TallyBrain.tapMood(TallyBrain.decide(TallyContext()), 0, false)
+        assertEquals(Expression.CURIOUS, m.expression); assertEquals(Action.LID_OPEN, m.action)
+    }
 }
