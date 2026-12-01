@@ -173,6 +173,8 @@ fun RollingNumber(text: String, style: TextStyle, color: Color, modifier: Modifi
     var prev by remember { mutableStateOf(text) }
     val up = remember(text) { rising && text.filter(Char::isDigit).let { n -> n.length > prev.filter(Char::isDigit).length || (n.length == prev.filter(Char::isDigit).length && n >= prev.filter(Char::isDigit)) } }
     LaunchedEffect(text) { prev = text }
+    // Numbers always read left to right, also in Arabic (PLAN §6: RollingNumber forces LTR).
+    androidx.compose.runtime.CompositionLocalProvider(androidx.compose.ui.platform.LocalLayoutDirection provides androidx.compose.ui.unit.LayoutDirection.Ltr) {
     Row(modifier) {
         val n = text.length
         for (i in 0 until n) {
@@ -190,6 +192,7 @@ fun RollingNumber(text: String, style: TextStyle, color: Color, modifier: Modifi
                 ) { c -> Text(c.toString(), style = style, color = color, maxLines = 1) }
             }
         }
+    }
     }
 }
 

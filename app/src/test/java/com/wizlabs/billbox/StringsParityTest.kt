@@ -38,7 +38,9 @@ class StringsParityTest {
         }
     }
 
-    @Test fun noHardCodedTextBeforeTheFirstLetterOfAnApostropheIsUnescaped() {
-        for (l in locales) for ((k, v) in read(l)) assertTrue("$l: $k has an unescaped apostrophe", Regex("""(?<!\)'""").findAll(v).none())
+    @Test fun noUnescapedApostrophes() {
+        for (l in locales) for ((k, v) in read(l)) v.forEachIndexed { i, ch ->
+            assertTrue("$l: $k has an unescaped apostrophe", ch != 39.toChar() || (i > 0 && v[i - 1] == 92.toChar()))
+        }
     }
 }
