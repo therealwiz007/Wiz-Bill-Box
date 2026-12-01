@@ -6,7 +6,15 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
+import androidx.compose.material3.Icon
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.Alignment
+import com.wizlabs.billbox.ui.Icons
+import com.wizlabs.billbox.ui.motion.WizSettings
+import com.wizlabs.billbox.ui.motion.rememberWizFeel
+import kotlinx.coroutines.delay
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -44,25 +52,51 @@ import kotlin.math.sin
  */
 @Composable
 fun Tally(
-    mood: Mood, size: Dp, modifier: Modifier = Modifier, replay: Int = 0, onTap: (() -> Unit)? = null,
+    mood: Mood, size: Dp, modifier: Modifier = Modifier, replay: Int = 0, onTap: (() -> Unit)? = null, sound: Boolean = true,
 ) {
+    // "Show Tally" OFF: no mascot, no clock. Big spots keep a quiet static icon, small spots show nothing.
+    if (!WizSettings.showMascot) {
+        if (size >= 100.dp) Box(modifier.size(size), contentAlignment = Alignment.Center) {
+            Icon(Icons.Rounded.ReceiptLong, null, tint = Wiz.c.muted, modifier = Modifier.size(size * 0.4f))
+        }
+        return
+    }
     val art = remember { TallyArt() }
     val pose = remember { TallyPose() }
     val allowed = rememberLoopsAllowed()
-    val clock = rememberLoopTime(fast = mood.action == Action.LID_BOB && allowed)
+    val feel = rememberWizFeel()
     val burst = remember { Animatable(1f) }
     val outline = if (Wiz.c.isDark) Color(0xFF25322E) else null
     var tapCount by remember { mutableIntStateOf(0) }
-    val shown = if (tapCount > 0) TallyBrain.onTap(mood) else mood
-    LaunchedEffect(shown.action, replay, tapCount, allowed) {
+    var reaction by remember { mutableStateOf<Mood?>(null) }
+    val shown = reaction ?: mood
+    val clock = rememberLoopTime(fast = shown.action == Action.LID_BOB && allowed)
+    // A tapped reaction lasts about a second, then Tally settles back into the real mood.
+    LaunchedEffect(tapCount) { if (tapCount > 0) { delay(1100); reaction = null } }
+    // Emotion change from a real event (not from a tap) gets its sound once, and only for the moments that matter.
+    val lastExpression = remember { arrayOf<Expression?>(null) }
+    LaunchedEffect(mood.expression, replay) {
+        val e = mood.expression
+        if (sound && lastExpression[0] != null && lastExpression[0] != e && (e == Expression.EXCITED || e == Expression.SURPRISED || e == Expression.WORRIED)) feel.emotion(e)
+        lastExpression[0] = e
+    }
+    LaunchedEffect(shown.action, shown.expression, replay, tapCount, allowed) {
         val d = TallyBrain.durationMs(shown.action)
         if (!allowed || d == 0) { burst.snapTo(1f); return@LaunchedEffect }
         burst.snapTo(0f)
         burst.animateTo(1f, tween(d, easing = LinearEasing))
     }
-    val click = if (onTap != null || mood.expression == Expression.SLEEPY) Modifier.clickable(
-        interactionSource = remember { MutableInteractionSource() }, indication = null,
-    ) { tapCount++; onTap?.invoke() } else Modifier
+    val tapTimes = remember { LongArray(5) }
+    val click = Modifier.clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) {
+        val now = System.currentTimeMillis()
+        System.arraycopy(tapTimes, 1, tapTimes, 0, 4); tapTimes[4] = now
+        val dizzy = tapTimes[0] != 0L && now - tapTimes[0] <= 2000L
+        if (dizzy) tapTimes.fill(0L)
+        reaction = TallyBrain.tapMood(mood, tapCount, dizzy)
+        tapCount++
+        if (sound) feel.mascotTap()
+        onTap?.invoke()
+    }
     Canvas(modifier.size(size).semantics { contentDescription = "" }.then(click)) {
         pose.update(shown.expression, shown.action, if (allowed) clock.floatValue else 0f, burst.value, allowed)
         scale(this.size.width / 100f, this.size.height / 100f, pivot = Offset.Zero) { drawTally(art, pose, outline) }
@@ -107,10 +141,18 @@ internal fun DrawScope.drawTally(a: TallyArt, p: TallyPose, outline: Color?) {
             drawCircle(a.ink, 6f, style = S2)
             drawLine(a.ink, Offset(4.4f, 4.4f), Offset(11f, 11f), 2.6f, StrokeCap.Round)
         }
+        if (p.sparkle > 0f) {
+            for (i in 0 until 3) {
+                val sx = SPARKS[i * 3]; val sy = SPARKS[i * 3 + 1]; val r = SPARKS[i * 3 + 2]
+                drawLine(a.spark, Offset(sx - r, sy), Offset(sx + r, sy), 1.3f, StrokeCap.Round); drawLine(a.spark, Offset(sx, sy - r), Offset(sx, sy + r), 1.3f, StrokeCap.Round)
+            }
+        }
+        if (p.bang > 0f) { drawLine(a.ink, Offset(82f, 22f), Offset(82f, 33f), 2.4f, StrokeCap.Round); drawCircle(a.ink, 1.4f, Offset(82f, 38.5f)) }
         if (p.sweat > 0f) translate(70f, 52f) { drawCircle(a.drop, 2f, Offset(0f, 1f)); drawLine(a.drop, Offset(0f, -3f), Offset(0f, 0f), 1.6f, StrokeCap.Round) }
     }
 }
 
+private val SPARKS = floatArrayOf(20f, 30f, 3.4f, 81f, 26f, 4.2f, 88f, 44f, 2.4f)
 private val S09 = Stroke(0.9f); private val S1 = Stroke(1f); private val S2 = Stroke(2f); private val S07 = Stroke(0.7f)
 private val FaceStroke = Stroke(1.5f, cap = StrokeCap.Round)
 private val CheckStroke = Stroke(1.8f, cap = StrokeCap.Round, join = androidx.compose.ui.graphics.StrokeJoin.Round)
@@ -128,10 +170,6 @@ private fun DrawScope.drawFace(a: TallyArt, p: TallyPose) {
                     val up = if (side == 0) p.pupilLeftUp else 0f
                     drawCircle(a.ink, 1.75f, Offset(c.x + p.pupilX, c.y + p.pupilY - up))
                 }
-                if (p.brow > 0f) {
-                    val d = if (side == 0) 1f else -1f
-                    drawLine(a.ink, Offset(c.x - 3.5f * d, c.y - 6.2f), Offset(c.x + 3.5f * d, c.y - 7.8f), 1.3f, StrokeCap.Round)
-                }
             }
             TallyPose.EYE_HAPPY -> { // ^
                 drawLine(a.ink, Offset(c.x - 3.2f, c.y + 1.4f), Offset(c.x, c.y - 1.8f), st.width, StrokeCap.Round)
@@ -143,6 +181,14 @@ private fun DrawScope.drawFace(a: TallyArt, p: TallyPose) {
             else -> drawLine(a.ink, Offset(c.x - 3.2f, c.y + 0.4f), Offset(c.x + 3.2f, c.y + 0.4f), st.width, StrokeCap.Round)
         }
     }
+    // Eyebrows on every emotion: lift, tilt (inner ends up = worried) and the curious left brow.
+    for (side in 0..1) {
+        val c = if (side == 0) a.eyeL else a.eyeR
+        val d = if (side == 0) 1f else -1f // +1: inner end is to the right
+        val y = c.y - 7.2f + p.browLift + (if (side == 0) p.browLeftUp else 0f)
+        drawLine(a.ink, Offset(c.x - 3.6f * d, y + p.browTilt), Offset(c.x + 3.6f * d, y - p.browTilt), 1.25f, StrokeCap.Round)
+    }
+    if (p.blush > 0f) { drawCircle(a.blush.copy(alpha = p.blush), 3.2f, Offset(34.5f, 67.5f)); drawCircle(a.blush.copy(alpha = p.blush), 3.2f, Offset(65.5f, 67.5f)) }
     val mx = 50f; val my = 67.6f
     when (p.mouth) {
         TallyPose.MOUTH_SMILE -> drawPath(a.smile, a.ink, style = st)

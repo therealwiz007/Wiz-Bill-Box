@@ -4,9 +4,9 @@ package com.wizlabs.update;
 final class UpdateStrings {
     private UpdateStrings() {}
 
-    static final String TITLE = "Update available";
-    static String body(String app) { return "A newer version of " + app + " is ready on Google Play."; }
-    static final String BODY_HI = "नया वर्ज़न Google Play पर उपलब्ध है।";
+    static final String TITLE = "New version ready";
+    static final String BODY = "Smoother and faster. Takes a few seconds.";
+    static final String BODY_HI = "नया वर्ज़न तैयार है।";
     static final String UPDATE = "Update";
     static final String LATER = "Later";
     static final String BAR = "Update ready. Restart to finish.";

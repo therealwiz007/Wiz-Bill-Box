@@ -1,0 +1,43 @@
+Controle de garantia e organizador de notas fiscais para Android. O Wiz Bill Box guarda cada nota fiscal, recibo e garantia no seu próprio Google Drive e avisa antes de a garantia vencer.
+
+A máquina de lavar quebrou e a nota sumiu? Fotografe o comprovante uma vez e ele estará pronto para a garantia, a troca ou o imposto.
+
+CONTROLE DE GARANTIA
+• Garantias ativas, perto de vencer e vencidas num relance
+• Lembrete de garantia 30, 7 e 1 dia antes do fim (você escolhe)
+• Garantia de 6 meses a 5 anos, ou uma data sua
+
+NOTAS FISCAIS E RECIBOS
+• Fotografe a nota, escolha fotos da galeria ou adicione uma nota fiscal em PDF
+• Só precisa de loja, produto e data; some valor, número da nota, forma de pagamento, categoria e observações
+• Escreva as condições da garantia com suas palavras, como "5 anos ou 50.000 km"
+
+OS DADOS CERTOS PARA CADA COMPRA
+• Pneus e peças: placa, posição do pneu, marca, medida, quilometragem e data da troca
+• Celulares e eletrônicos: marca, modelo e número de série ou IMEI
+• Joias: metal, pureza, peso e número do selo (HUID)
+• Todas as notas de um mesmo veículo juntas
+
+SEU GOOGLE DRIVE, SEUS DADOS
+• Cada nota fica em Meu Drive › Wiz Bill Box
+• O app só vê os arquivos que ele criou (acesso drive.file do Google)
+• Entre num celular novo e tudo volta
+• Funciona offline e envia quando a internet volta
+• Teste sem fazer login
+
+ACHE QUALQUER NOTA
+• Busque por loja, produto, número da nota ou observações
+• 14 categorias; ordene por data, valor ou loja
+• Exporte tudo em CSV
+• Modo escuro, hindi e layout de dois painéis no tablet
+
+COMO FUNCIONA
+1. Entre com o Google (ou comece sem conta).
+2. Fotografe a nota e escolha a garantia.
+3. O Wiz Bill Box lembra você antes do vencimento.
+
+PERGUNTAS
+Onde ficam minhas notas? No seu Google Drive, na pasta Wiz Bill Box. A Wiz Labs não tem servidor nem guarda cópias.
+Preciso de conta Wiz Labs? Não, sua conta Google basta.
+
+Wiz Labs: Wiz Snap Notes, Wiz RingTask, Wiz PDF Master, Wiz Photo Fit, Wiz DNS Changer.

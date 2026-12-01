@@ -1,3 +1,42 @@
+# STATUS: Wiz Bill Box 2.1.0 (6), branch `feat/item-details-2.1.0`
+
+## Drift from the handoff (2026-12-01)
+- `main` was at `4a2e095` as expected. The uncommitted en-US listing drafts ("Warranty & Bills") were superseded by `tools/aso/listings.py` and overwritten in the listing commit (as the handoff said); the untracked `icon-concepts/a-box-receipt-shield.png` is committed.
+- Handoff said `baseline-prof.txt` was stale: it already wildcards the whole `com.wizlabs.billbox` package, so nothing was changed.
+- Handoff said "no Rate row" and "WizReview present": WizReview existed but was never called. It is now wired (after a real save) and Settings has a "Rate Bill Box" row.
+- **Baseline build failed offline** (open item PLAN §15.1): the Gradle cache lacked `kotlinx-coroutines-play-services:1.9.0`, `androidx.fragment:fragment:1.5.7` and 5 more. One online warm-up build fixed it; every later build ran `--offline`.
+- The shared `wiz-update` master still showed a centred dialog: restyled the **master** (`D:\Claude Code\wiz-update`, now 1.1: bottom card, `hideCard()`, `WizReview` debug `FakeReviewManager`) and copied it here (`sync.sh` needs zsh, copied by hand, `diff -r` identical). Other apps pick it up at their next sync.
+- `wiz-labs-handoff/sound-kit/` did not exist: built it (committed to `wiz-labs-handoff` `main`, commit `696ec11`).
+
+## Decisions taken (no questions asked)
+- Unknown `details` keys are kept inside the `details` map itself (no separate raw `extras` field): same effect, simpler.
+- Chip values are stored as codes (`TYRE`, `FRONT_LEFT`, `GOLD`), shown translated.
+- "Fitted on" is stored only when set; a Vehicle bill with a part type but no fitting date gets the invoice date on save.
+- Haptics use `View.performHapticFeedback` (CONFIRM / REJECT / CLOCK_TICK / VIRTUAL_KEY) instead of `VibrationEffect.Composition`: composition needs the VIBRATE permission and PLAN says no new permission. Settings in SharedPreferences (`wizfeel`: `sounds_enabled`, `haptics_enabled`, `show_mascot`), not DataStore (no new dependency).
+- Tally dizzy = SURPRISED + SHAKE (no 11th emotion). Tap pool = 5 reactions. EXCITED on the 10th bill, SURPRISED when a restore finds bills, PROUD (line "Details filed") on the first bill with item details.
+- Sounds: cardboard knock + paper, G major pentatonic, 17 files / 85 KB. **Not auditioned by ear** (no audio in this session); structure, durations and budgets are checked by the generator.
+- Odometer/weight labels carry the unit, values do not repeat it.
+- 10 new UI locales: the 52 new strings + 165 of the 195 old strings are translated; the rest (long Drive/sign-in error texts, 3 of 5 plurals) fall back to English. Machine translation, not native-reviewed.
+- Play icon: variant B (see `store-assets/ASO_NOTES.md`).
+
+## Results (2026-12-01)
+- Baseline (`main`, after warm-up): 89 tests PASS. Final: `:app:testDebugUnitTest` **130 tests, 0 failures** (41 new: ItemDetailsTest 17, FeelPolicyTest 11, TallyBrainTest +9, StringsParityTest 4).
+- `:app:assembleRelease` PASS, unsigned APK **1.82 MB** (target 2.5 MB). Sound pack 85 KB in 17 files (limit 120 KB / 18).
+- Greps: ads SDK `com.google.android.(libraries.ads|ump)` = 0; edge-to-edge forbidden list in `app/src` = 0 (`DialogProperties(decorFitsSystemWindows = false)` in the photo viewer is a Compose dialog property, not the deprecated View call); `enableEdgeToEdge()` is called before `setContent`.
+- Launcher icon files, `ic_launcher_*` drawables and launcher label `Bill Box` are byte-identical to `main` (`git diff main` empty).
+- Emulator `wiz35` (API 35, 1080x2400), debug build, demo data with 14 bills: Home light/dark, Detail with item details + same vehicle, Editor with tyre diagram, Settings "Sound and touch", Show Tally OFF, update card above the Add button (fake update), Arabic RTL Home / Search / Editor, font scale 2.0 detail: screenshots in `store-assets/qa/2026-12-01/`; 10 s Tally recording `tally-home-10s.mp4`; emotion sheet `store-assets/mascot/emotion-sheet.png` (10 emotions, light + dark).
+- Performance (debug build on the emulator, NOT a phone): cold start `am start -W` 3114 / 3156 / 3168 ms (debug is slow; the 2.0.0 release median was ~2.1 s and the <1 s target is still NOT met); idle CPU 0.0 % after 20 s on Home; PSS 80.9 MB (2.0.0 debug: 78 MB). Jank and a 10-minute memory run not measured.
+- Gates: contrast pairs unchanged from 2.0.0; new cards reuse the same tokens. Polish check vs top 3 rivals: new Item details card scored 9/10 (calm, mono numbers, hairline, tyre diagram); no live rival capture this session.
+
+## NOT TESTED / NOT DONE
+- NOT TESTED: Google sign-in and Drive sync of the new fields (emulator has no registered SHA-1); restore of an item-details bill from Drive; sounds by ear and haptic feel (emulator has no vibrator/audio check); silent/vibrate ringer behaviour (logic reads `AudioManager.ringerMode`, unit-tested policy only); TalkBack; reduce-motion run; API 26/29; tablet two-pane with same-vehicle list; the real Play review flow (only FakeReviewManager path coded).
+- NOT DONE: 30 of 195 older strings and 3 plurals not translated in the 10 new locales (fall back to English); cold start <1 s; splash wordmark; native review of every machine translation; rival top-10 icon grid rebuild; localised screenshot sets (skipped per user).
+- Known cosmetic: in Arabic, the amount in a list row can clip its last digit (seen before this release too); mono fields such as `195/55 R16` reorder in RTL text.
+- Risk (handoff §10): a phone still on 2.0.0 that edits a 2.1.0 bill drops `details`, `warrantyTerms` and the Phones/Jewellery category. The release notes ask users to update every phone.
+
+---
+# Previous release: 2.0.0 (5)
+
 # STATUS — Wiz Bill Box 2.0.0 (5), branch `redesign/wiz-bill-box-v2.0.0`
 
 ## Drift from the handoff (found 2026-11-26)

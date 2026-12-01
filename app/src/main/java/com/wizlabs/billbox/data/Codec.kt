@@ -6,6 +6,7 @@ import com.wizlabs.billbox.model.Bill
 import com.wizlabs.billbox.model.BillFile
 import com.wizlabs.billbox.model.BillPhoto
 import com.wizlabs.billbox.model.Category
+import com.wizlabs.billbox.model.ItemDetails
 import com.wizlabs.billbox.model.PaymentMode
 import com.wizlabs.billbox.model.ThemeMode
 import org.json.JSONArray
@@ -32,6 +33,9 @@ object Codec {
         put("warrantyUntil", b.warrantyUntil?.toString() ?: JSONObject.NULL)
         put("gstin", b.gstin)
         put("notes", b.notes)
+        // Optional (2.1.0): older app versions ignore both fields; files from 2.0.0 and earlier simply have none.
+        if (b.warrantyTerms.isNotBlank()) put("warrantyTerms", b.warrantyTerms)
+        if (b.details.isNotEmpty()) put("details", JSONObject().apply { b.details.forEach { (k, v) -> put(k, v) } })
         put("createdAt", b.createdAt)
         put("updatedAt", b.updatedAt)
         put("photos", JSONArray().apply {
@@ -55,6 +59,8 @@ object Codec {
         warrantyUntil = o.optStringOrNull("warrantyUntil")?.let { LocalDate.parse(it) },
         gstin = o.optString("gstin"),
         notes = o.optString("notes"),
+        warrantyTerms = o.optString("warrantyTerms").take(ItemDetails.TERMS_MAX),
+        details = detailsFrom(o.optJSONObject("details")),
         createdAt = o.optLong("createdAt", System.currentTimeMillis()),
         updatedAt = o.optLong("updatedAt", System.currentTimeMillis()),
         photos = o.optJSONArray("photos").objects().map {
@@ -71,6 +77,14 @@ object Codec {
         driveJsonId = o.optStringOrNull("driveJsonId"),
         dirty = o.optBoolean("dirty", false),
     )
+
+    /** Every key is kept (even ones this version does not know) so a later field survives an edit here. */
+    private fun detailsFrom(d: JSONObject?): Map<String, String> {
+        if (d == null) return emptyMap()
+        val out = LinkedHashMap<String, String>()
+        d.keys().forEach { k -> val v = d.opt(k); if (v != null && v != JSONObject.NULL && v.toString().isNotEmpty()) out[k] = v.toString() }
+        return out
+    }
 
     /** Local form: the portable form plus the phone's own bookkeeping. */
     private fun billToLocalJson(b: Bill): JSONObject = billToJson(b).apply {

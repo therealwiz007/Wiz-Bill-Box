@@ -86,7 +86,7 @@ import com.wizlabs.billbox.ui.Icons
 import com.wizlabs.billbox.ui.anim.CountUpText
 import com.wizlabs.billbox.ui.anim.WizBackHandler
 import com.wizlabs.billbox.ui.anim.enterUp
-import com.wizlabs.billbox.ui.anim.rememberHaptics
+import com.wizlabs.billbox.ui.motion.rememberWizFeel
 import com.wizlabs.billbox.ui.anim.sharedBoundsHero
 import com.wizlabs.billbox.ui.anim.sharedHero
 import com.wizlabs.billbox.ui.components.BillImage
@@ -98,6 +98,9 @@ import com.wizlabs.billbox.ui.components.PdfTile
 import com.wizlabs.billbox.ui.components.WizCard
 import com.wizlabs.billbox.ui.components.label
 import com.wizlabs.billbox.ui.components.icon
+import com.wizlabs.billbox.model.ItemDetails
+import com.wizlabs.billbox.model.DetailKey
+import androidx.compose.foundation.combinedClickable
 import com.wizlabs.billbox.ui.components.warrantyColor
 import com.wizlabs.billbox.ui.components.warrantyText
 import com.wizlabs.billbox.ui.theme.Numeric
@@ -107,12 +110,12 @@ import kotlinx.coroutines.launch
 import kotlin.math.absoluteValue
 
 @Composable
-fun BillDetail(vm: AppViewModel, bill: Bill, data: AppData, onBack: () -> Unit, onEdit: () -> Unit, showBack: Boolean = true) {
+fun BillDetail(vm: AppViewModel, bill: Bill, data: AppData, onBack: () -> Unit, onEdit: () -> Unit, showBack: Boolean = true, onOpenBill: (Bill) -> Unit = {}) {
     val c = Wiz.c
     val context = LocalContext.current
     val signedIn = data.account != null
     var confirmDelete by remember { mutableStateOf(false) }
-    val haptics = rememberHaptics()
+    val haptics = rememberWizFeel()
     var viewer by remember { mutableStateOf<Int?>(null) }
     if (showBack) WizBackHandler("detail:${bill.id}", onBack = onBack)
     val noViewer = stringResource(R.string.err_no_pdf_viewer)
@@ -213,6 +216,38 @@ fun BillDetail(vm: AppViewModel, bill: Bill, data: AppData, onBack: () -> Unit, 
                 if (bill.gstin.isNotBlank()) InfoRow(stringResource(R.string.f_gstin_short), bill.gstin, mono = true)
             }
 
+            if (bill.warrantyTerms.isNotBlank()) {
+                WizCard(Modifier.enterUp(3)) {
+                    Overline(stringResource(R.string.f_warranty_terms))
+                    Spacer(Modifier.height(6.dp))
+                    Text(bill.warrantyTerms, style = MaterialTheme.typography.bodyLarge, color = c.text)
+                }
+            }
+
+            ItemDetailsCard(bill, Modifier.enterUp(4))
+
+            val same = remember(data.bills, bill) { ItemDetails.sameVehicle(data.bills, bill) }
+            if (same.isNotEmpty()) {
+                Overline(stringResource(R.string.same_vehicle))
+                WizCard(Modifier.enterUp(4)) {
+                    same.forEachIndexed { i, o ->
+                        if (i > 0) androidx.compose.material3.HorizontalDivider(color = c.line)
+                        Row(
+                            Modifier.fillMaxWidth().heightIn(min = 48.dp).clip(RoundedCornerShape(10.dp)).clickable { onOpenBill(o) }.padding(vertical = 6.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            CategoryTile(o.category, 32.dp)
+                            Spacer(Modifier.width(10.dp))
+                            Column(Modifier.weight(1f)) {
+                                Text(o.product, style = MaterialTheme.typography.titleSmall, color = c.text, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
+                                Text(Fmt.date(o.invoiceDate), style = MaterialTheme.typography.labelMedium.merge(Numeric), color = c.muted)
+                            }
+                            Icon(Icons.Rounded.ChevronRight, null, tint = c.muted)
+                        }
+                    }
+                }
+            }
+
             if (bill.notes.isNotBlank()) {
                 WizCard(Modifier.enterUp(4)) {
                     Overline(stringResource(R.string.f_notes_short))
@@ -251,7 +286,7 @@ fun BillDetail(vm: AppViewModel, bill: Bill, data: AppData, onBack: () -> Unit, 
             onDismissRequest = { confirmDelete = false },
             title = { Text(stringResource(R.string.delete_title)) },
             text = { Text(stringResource(if (bill.driveFolderId != null) R.string.delete_body_drive else R.string.delete_body_local)) },
-            confirmButton = { TextButton(onClick = { haptics.reject(); confirmDelete = false; vm.deleteBill(bill.id); onBack() }) { Text(stringResource(R.string.delete), color = c.bad) } },
+            confirmButton = { TextButton(onClick = { haptics.play(com.wizlabs.billbox.engine.Slot.DELETE); confirmDelete = false; vm.deleteBill(bill.id); onBack() }) { Text(stringResource(R.string.delete), color = c.bad) } },
             dismissButton = { TextButton(onClick = { confirmDelete = false }) { Text(stringResource(R.string.cancel)) } },
         )
     }
@@ -379,4 +414,39 @@ private fun share(context: Context, vm: AppViewModel, bill: Bill) {
     }.putExtra(Intent.EXTRA_TEXT, text).putExtra(Intent.EXTRA_SUBJECT, "${bill.store} – ${bill.product}")
         .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
     context.startActivity(Intent.createChooser(intent, context.getString(R.string.share_bill)))
+}
+
+/** "Item details" as label/value rows; numbers in mono; long-press an IMEI / HUID / vehicle number to copy it. */
+@Composable
+private fun ItemDetailsCard(bill: Bill, modifier: Modifier) {
+    val order = ItemDetails.keysOf(ItemDetails.groupOf(bill.category)).filter { !bill.details[it.key].isNullOrBlank() }
+    val extra = bill.details.keys.filter { k -> DetailKey.of(k) == null && bill.details.getValue(k).isNotBlank() }
+    // Details written under another category (the category was changed later) still show.
+    val others = DetailKey.entries.filter { it !in order && !bill.details[it.key].isNullOrBlank() }
+    val rows = order + others
+    if (rows.isEmpty() && extra.isEmpty()) return
+    val c = Wiz.c
+    val clipboard = androidx.compose.ui.platform.LocalClipboardManager.current
+    val feel = com.wizlabs.billbox.ui.motion.rememberWizFeel()
+    val copied = stringResource(R.string.copied)
+    val context = LocalContext.current
+    Overline(stringResource(R.string.sec_item_details))
+    WizCard(modifier) {
+        rows.forEach { k ->
+            val raw = bill.details.getValue(k.key)
+            val shown = detailValue(k, raw)
+            val copyable = k == DetailKey.SERIAL || k == DetailKey.HUID || k == DetailKey.VEHICLE_NO
+            Row(
+                Modifier.fillMaxWidth().heightIn(min = 40.dp)
+                    .then(if (copyable) Modifier.combinedClickable(onClick = {}, onLongClick = {
+                        clipboard.setText(androidx.compose.ui.text.AnnotatedString(raw)); feel.tick()
+                        android.widget.Toast.makeText(context, copied, android.widget.Toast.LENGTH_SHORT).show()
+                    }) else Modifier).padding(vertical = 4.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(detailLabel(k), Modifier.weight(0.45f), style = MaterialTheme.typography.labelMedium, color = c.muted)
+                Text(shown, Modifier.weight(0.55f), style = if (k.mono) MaterialTheme.typography.bodyMedium.merge(Numeric) else MaterialTheme.typography.bodyMedium, color = c.text)
+            }
+        }
+    }
 }

@@ -1,78 +1,60 @@
-# SONNET → HAIKU handoff — Wiz Bill Box 2.0.0 (5)
+# SONNET → HAIKU handoff: Wiz Bill Box 2.1.0 (6)
 
-## Implementation summary
-- §9–11 identity: "Paper & Emerald" tokens (light-first, dark), Manrope + IBM Plex Mono (84 KB), own icon set (N8, icons-extended removed).
-- §12 every screen redesigned: Welcome (3 pages + inline error/Retry), Home (sync pill, search pill, All/Under warranty/Expiring/Expired segments with counts, stats with rolling numbers, warranty strip, category chips, sticky month headers, extended FAB, pull-to-refresh, empty states, sync-error sheet), Editor (camera/gallery/PDF, required fields, collapsible Details with 4×3 category grid, GSTIN check, warranty chips, notes), Detail (photo pager with dots, PDF tiles, warranty ring card with reminder status, mono details, bottom action bar, viewer with double-tap zoom and swipe-down close), Settings (account, backup with Tally, reminders, window slider, CSV export, appearance, privacy, about), tablet two-pane ≥840 dp.
-- §13–14 Tally: code-drawn Compose mascot (8 expressions, 11 actions), shared throttled loop clock, still frame under reduce-motion/Battery Saver/idle/unfocused; pure-Kotlin `TallyBrain` with 16 tests.
-- §15 text-free launcher icon, monochrome layer, animated splash.
-- §6: N3 reminders, N4 PDF bills, N5 filter, N6 CSV, N7 update popup + ads-ready (ENABLED=false, wiz-ads 0.3 --no-sdk), N8.
-- Ads: slots home (native), settings (banner), adfree (rewarded row) render nothing; `AdsSetupTest` green; no AdMob/UMP SDK.
+## Changes summary
+- Item details (Vehicle: vehicle no., part, tyre position with a small car diagram, brand, size, odometer, fitted on; Electronics/Phones: brand, model, serial/IMEI; Jewellery: item, metal, purity, weight, HUID), warranty terms (200 chars) on every bill, "Same vehicle" list, search and CSV (`warranty_terms`, `details` appended) cover them; new categories Phones, Jewellery (14).
+- Tally: 10 emotions (+EXCITED, +SURPRISED), eyebrows on all, 5-reaction tap pool, Show Tally switch; Brain events (10th bill, first details, restore).
+- Sounds + haptics: `WizFeel` (17 OGG sounds, 85 KB, `res/raw/sfx_*.ogg`), Sounds / Vibration / Show Tally switches in Settings; old `Haptics` removed. New shared tool `wiz-labs-handoff/sound-kit/`.
+- Edge-to-edge theme cleanup, "Rate Bill Box" row, `WizReview` wired after a save, update card restyled in the shared master and synced (bottom card, Home only, above the Add button), `item_details` added to no-ad screens.
+- 12 UI languages (10 new, machine translation, `resourceConfigurations` updated), 12-locale Play listing (20 fastlane folders), landing page in 12 languages, privacy policy (item details, sounds), README, STATUS, ASO_NOTES.
+- Play icon replaced (variant B); screenshot 8 replaced by a real capture, screenshot 1 re-rendered with the new caption. Launcher icon files and label untouched.
 
-## Branch + last commit SHA
-`redesign/wiz-bill-box-v2.0.0` @ `730a1bb` (code and assets). Later commits on the branch are documentation only (this file, the Haiku prompt).
+## Branch + SHA
+`feat/item-details-2.1.0` (from `main` @ `4a2e095`). Code + assets @ `42eb0f5`; later commits are docs only (this file, the Haiku prompt, STATUS, `.gitignore`). NOT merged.
 
-## Modified files (`git diff --stat main...HEAD`, summary)
-```
- 147 files changed, 5033 insertions(+), 1829 deletions(-)
-```
-Full list: run `git diff --stat main...HEAD`.
+## `git diff --stat 4a2e095...HEAD`
+218 files changed, 6286 insertions(+), 267 deletions(-) at `42eb0f5` (mostly listing text, locale strings, QA images). Run `git diff --stat 4a2e095...HEAD` for the full list.
 
-## New assets (replaced, not added to)
-- Replaced: `app/src/main/res/drawable/ic_launcher_{foreground,background,monochrome}.xml`, `ic_splash.xml` (animated), new `ic_stat_receipt.xml` (notification), `store-assets/icon-512.png`, `store-assets/feature-graphic-1024x500.png`, `fastlane/.../en-US/images/{icon.png,featureGraphic.png}`.
-- Deleted: `store-assets/screenshots/01-home … 07-light.png`, `fastlane/.../images/phoneScreenshots/01…07*.png`, `store-assets/logo-1600x480.png`, `tools/StoreArt.java`, old PNG icon/graphic copies. No old-style image remains (`git ls-files | grep -iE "\.(png|webp|jpg)$"` reviewed: only the new files below).
-- New: `store-assets/screenshots/1.png…8.png` (1080×1920, §22 order, real emulator captures in `store-assets/raw/`), copies in `fastlane/.../images/phoneScreenshots/1…8.png`, `store-assets/mascot/tally.svg` + `tally-512.png` + `tally-1024.png`, `store-assets/icon.svg`, `store-assets/icon-concepts/*` (3 concepts + compare.png), `store-assets/CAPTIONS.md`, `store-assets/qa/2026-11-26/notification-shade.png`. Sources: `store-assets/{feature,frame}.html`, `store-assets/render.sh`.
-- No tablet or hi-IN graphics exist: Play uses the default art for hi-IN.
+## Assets
+- Replaced: `store-assets/icon-512.png`, `fastlane/metadata/android/en-US/images/icon.png` (Play icon B), `store-assets/screenshots/1.png` + `8.png`, `store-assets/raw/8.png`, `fastlane/.../en-US/images/phoneScreenshots/1.png` + `8.png`.
+- New: `store-assets/icon-concepts/{play-a,play-b,play-c}.{svg,png}`, `current-flat.*`, `compare-play.png`; `store-assets/mascot/emotion-sheet.png`; `store-assets/qa/2026-12-01/*`; `store-assets/ASO_NOTES.md`; `app/src/main/res/raw/sfx_*.ogg` (17); `values-{es,pt-rBR,in,ar,ru,tr,vi,fr,de,bn}/`; 18 new fastlane locale folders; landing pages `{hi,es,pt-br,id,ar,ru,tr,vi,fr,de,bn}/index.html`.
+- Unchanged on purpose: feature graphic, screenshots 2 to 7, launcher icon + label. Nothing deleted. No localised screenshot sets exist (Play falls back to the default set).
 
-## Final architecture
-Unchanged: single activity, `AppViewModel`, `BillRepository` sync rules, Drive REST, `drive.file`. New: `engine/{TallyBrain,WarrantyStatus}`, `reminders/{WarrantyScheduler,WarrantyAlarms}` (+ReminderReceiver, BootReceiver), `data/{Files,CsvExport}`, `ui/mascot/*`, `ui/Icons.kt`, `ui/theme` (tokens, fonts), `AdsSetup.kt`, `WizHooks.kt`, shared `com.wizlabs.ads` (0.3 no-sdk) and `com.wizlabs.update` (1.0).
+## Build facts
+applicationId `com.wizlabs.billbox` · versionName `2.1.0` · versionCode `6` · minSdk 26 · targetSdk 36 · compileSdk 36 · signing: CI secrets `KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD` (workflow unchanged; `app/build.gradle.kts` reads `KEYSTORE_FILE`).
 
-## Application ID / version / SDKs
-`com.wizlabs.billbox` · versionName `2.0.0` · versionCode `5` · minSdk 26 · targetSdk 36 · compileSdk 36 (from `app/build.gradle.kts`).
+## Commands + results
+- `gradle --offline --no-daemon :app:testDebugUnitTest :app:assembleDebug` PASS, **130 tests, 0 failures** (baseline 89).
+- `gradle --offline --no-daemon :app:assembleRelease` PASS, unsigned APK **1.82 MB**.
+- The first baseline needed ONE online warm-up (missing cached deps, see STATUS.md); everything after ran offline. Haiku's machine may hit the same on first build.
 
-## Signing status
-Release signing is configured only by CI env/secrets `KEYSTORE_BASE64` (decoded by the workflow to a file passed as `KEYSTORE_FILE`), `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD` in `.github/workflows/android.yml`. No keystore or secret touched. The release build made here is **unsigned** (local only); one copy was signed with the Android debug key on this Mac for emulator timing only and is not shipped.
+## Emulator checklist (evidence in `store-assets/qa/2026-12-01/`)
+PASS 9: Home light, Home dark, Detail with item details + same vehicle, Editor with tyre diagram, Settings sound/touch, Show Tally OFF, update card (fake update, Home only, above Add button), Arabic RTL Home/Search/Editor, font scale 2.0 detail.
+FAIL 1: cold start (debug 3.1 s on emulator; target <1 s not met, known since 2.0.0).
+NOT TESTED 8: Google sign-in + Drive sync of the new fields, Drive restore of an item-details bill, audio by ear, haptic feel, silent/vibrate behaviour on device, TalkBack, API 26/29, tablet two-pane with same-vehicle.
 
-## Build results
-- `~/.local/opt/gradle-8.11.1/bin/gradle --offline --no-daemon :app:testDebugUnitTest :app:assembleDebug` — PASS (baseline on main and final).
-- `... :app:assembleRelease` — PASS, unsigned APK 1,624,217 bytes (1.55 MB).
+## Acceptance (handoff §9)
+Unit tests (Codec 2.0.0 json, round-trip, unknown keys kept, unknown category to null; CSV columns at end; search hits IMEI/HUID/vehicle no.; validators; TallyBrain events; AdsSetupTest): all PASS. APK 1.82 MB (≤2.5 PASS), sound pack 85 KB (≤120 PASS), every listing field within limits PASS (`store-assets/LISTING_COUNTS.md`), cold start FAIL (known).
 
-## Test results
-- Unit tests: 89 run, 0 failed (own: TallyBrain 16, WarrantyScheduler 15, CsvExport 6, CodecCompat 6, WarrantyStatus/filters 6, AdsSetup 7, CoreTest 6; rest are the shared ads/update suites).
-- Emulator `wiz35` (API 35): PASS by screenshot — Home, segments/Expiring, search, Editor with photo and PDF tile, Detail with warranty ring, Settings with reminders/backup, Hindi + dark Home, reminder notifications posted for 4-day and 16-day warranties (`store-assets/qa/2026-11-26/`).
-- NOT TESTED: see "Known issues".
+## Wiz Standard (PLAN §2.0), "Met when" evidence
+S1 Mascot: MET (emotion sheet + 10 s recording, 10 emotions, eyebrows, tap pool, Brain tests, toggle). S2 Sounds: MET (pack in `res/raw`, switch works; audio not auditioned by ear). S2h Haptics: MET in code (`WizFeel`, paired with every slot, switch; old Haptics removed; feel NOT TESTED on a device). S3 Colour: MET (self-scored, no live rival capture). S4 Design/localisation: PARTIAL (gates in STATUS.md; 30 older strings and some plurals fall back to English in 10 locales). S5 Motion + edge-to-edge: MET (grep = 0, screenshots in qa/). S6 Update card + rating + Rate row: MET (card checked with the fake update; real Play review flow NOT TESTED). S7 Ads-ready: MET (grep = 0, `AdsSetupTest` green). S8 Icon: MET (launcher untouched, 3 Play concepts logged). S9 ASO + art: MET (8 captures, counts file). S10 Version/changelog/privacy: MET.
 
-## Acceptance checklist (§25)
-- F1–F13: F1,F2,F3(code unchanged),F8,F9,F10,F11,F12 PASS on emulator by screenshot/code; F4–F7,F13 (Google sign-in, Drive save/sync/restore, skip) **NOT TESTED: needs the user's phone with Play/upload-signed build**.
-- Old/new `bill.json` compatibility: PASS (CodecCompatTest).
-- N3 notifications fire for 30/7/1 (logic unit-tested incl. once-only, DST, leap year); receiver posted real notifications on the emulator; survive reboot / open the bill: NOT TESTED.
-- N4 PDF: preview/open code and tile PASS with a seeded PDF; picking from the system picker and Drive upload NOT TESTED.
-- N5 counts PASS (test + screenshot). N6 CSV: unit-tested; opening in a spreadsheet app NOT TESTED.
-- N7: no ad SDK (grep 0, dependency list clean), slots zero-height, `AdsSetupTest` green; `--ei wiz_fake_update 99` popup NOT TESTED.
-- `material-icons-extended` removed PASS; release APK 1.55 MB (≤6 MB) PASS.
-- Tally states unit-tested PASS; icon text-free PASS; light + dark complete PASS; Hindi complete (machine) PASS.
-- §19: cold start **FAIL on emulator** (median ~2.1 s vs 1.2 s; not measured on a phone), contrast PASS (STATUS.md), others NOT TESTED.
+## Permissions diff
+None. Merged manifest permissions still INTERNET, ACCESS_NETWORK_STATE, POST_NOTIFICATIONS, RECEIVE_BOOT_COMPLETED (no AD_ID, no VIBRATE).
 
-## Permissions diff (merged manifest, release)
-Before (1.1.0): INTERNET, ACCESS_NETWORK_STATE. Now: INTERNET, ACCESS_NETWORK_STATE, **POST_NOTIFICATIONS**, **RECEIVE_BOOT_COMPLETED** (plus the internal DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION). AD_ID and ADSERVICES permissions are removed.
+## Data collected / shared
+Unchanged: nothing reaches Wiz Labs. New item details (IMEI, vehicle no., HUID) are stored only in the user's bill files and own Google Drive (`Codec.kt` `details` / `warrantyTerms`). Play services update/review checks as before. **Data safety: no change.**
 
-## Data collected/shared (Data safety)
-Google account email + name (shown in app; used only for Drive sign-in) and the user's bills/photos/PDFs stored in the **user's own Google Drive**; reminders are created on the phone. No data collected by or shared with Wiz Labs; no ads, no analytics, no advertising ID. Play services contact Google for sign-in and update checks. Changed since 1.1.0: reminders (local) and PDF bills (stored in the user's Drive). Code: `drive/DriveAuth.kt`, `drive/DriveApi.kt`, `reminders/*`, `data/Files.kt`.
+## Privacy
+URL https://therealwiz007.github.io/Wiz-Bill-Box/privacy-policy.html. `privacy-policy.html` (root) and `app/src/main/assets/privacy-policy.html` both updated, identical, effective 1 December 2026 (2.1.0). The public Pages copy updates when `main` is pushed.
 
-## Privacy policy
-https://therealwiz007.github.io/Wiz-Bill-Box/privacy-policy.html — both copies (`privacy-policy.html`, `app/src/main/assets/privacy-policy.html`) updated and identical (reminders, PDFs, Play update check, export, "no ads in this version; AdMob may come later"). Pages must redeploy after merge to main.
+## Listing
+`fastlane/metadata/android/<locale>/{title,short_description,full_description}.txt` + `changelogs/6.txt` for en-US, hi-IN, es-419, pt-BR, id, ar, ru-RU, tr-TR, vi, fr-FR, de-DE, bn-BD and copies en-AU, en-CA, en-IN, en-GB, es-ES, es-US, pt-PT, fr-CA. Counts in `store-assets/LISTING_COUNTS.md` (en-US title 30, short 79, full 2346, notes 215). 10 locales are machine translation; keywords not autocomplete-verified (`ASO_NOTES.md`).
 
-## ASO content
-`fastlane/metadata/android/en-US/{title,short_description,full_description}.txt` and `hi-IN/...`; counts in `store-assets/LISTING_COUNTS.md` (en title 30/30, short 77/80, full 1160/4000, notes 356/500; hi title 27, short 74, full 1090, notes 243). Release notes: `changelogs/5.txt` per locale. hi-IN is machine translation.
-
-## Known issues / blockers
-- Release cold start on the emulator ~2.1 s (target 1.2 s); measure on a phone. Baseline profile not regenerated.
-- Google sign-in/Drive untested on emulator (SHA-1). Test on the phone first.
-- Splash wordmark branding image not made. Hindi not native-reviewed.
-- Doze can delay reminders by hours (documented in the app).
-- Previous Play state: 1.0.2 (3) published 2026-11-11; 1.1.0 (4) upload status unknown — verify in Play Console.
+## Known issues
+Cold start; Arabic list amount can clip a digit (also before); mono fields reorder in RTL; 2.0.0 phones drop details on edit (update all phones); sounds not auditioned by ear.
 
 ## Release instructions
-Track: Closed testing (groups wiz-apps-dealers / wiz-labs-beta / wiz-labs-reddit). Release name `5 (2.0.0)`. Notes: `fastlane/metadata/android/en-US/changelogs/5.txt` (and hi-IN). Re-check declarations: Data safety (Google account email + user files in the user's own Drive; reminders and PDF bills are new), Ads = No, Notifications permission rationale (warranty reminders), target audience. Graphics: replace icon (`store-assets/icon-512.png`), feature graphic, delete old phone screenshots, upload `screenshots/1–8.png` in order. After the workflow builds, check the AAB versionCode 5 and CN=Wiz Labs signer.
+Track **Production** (as release 5). **Release 5 is still in Production review: wait until it is approved, otherwise release 6 replaces it** (PLAN §13.3). Release name `6 (2.1.0)`. Notes: `fastlane/metadata/android/<locale>/changelogs/6.txt` (all under 500 chars). Declarations unchanged (Ads = No, Data safety unchanged, Drive `drive.file`, POST_NOTIFICATIONS, RECEIVE_BOOT_COMPLETED). Replace the icon in the default listing and every translated listing with its own graphics; replace only screenshots 1 and 8 in the default listing (others unchanged; feature graphic unchanged). Paste titles/shorts/fulls via "Import a file" zip (§13.3), spot-check hi-IN and ar.
 
-## Decisions taken
-See `STATUS.md` ("Decisions taken"). Nothing was asked of the user.
+## Decisions
+See STATUS.md "Decisions taken". Key ones: haptics via `performHapticFeedback` (no VIBRATE permission); settings in SharedPreferences; shared `wiz-update` master restyled to the bottom card; unknown detail keys kept in the `details` map; Play icon variant B.

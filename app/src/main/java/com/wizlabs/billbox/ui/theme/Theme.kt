@@ -66,7 +66,7 @@ val LightPalette = WizPalette(
     good = Color(0xFF16A34A), warn = Color(0xFFC2410C), bad = Color(0xFFCC2020),
 )
 
-/** 12 fixed category tints (same in light and dark). */
+/** 14 fixed category tints (same in light and dark). */
 fun categoryTint(c: com.wizlabs.billbox.model.Category?): Color = when (c) {
     com.wizlabs.billbox.model.Category.ELECTRONICS -> Color(0xFF2563EB)
     com.wizlabs.billbox.model.Category.APPLIANCES -> Color(0xFF0891B2)
@@ -79,6 +79,8 @@ fun categoryTint(c: com.wizlabs.billbox.model.Category?): Color = when (c) {
     com.wizlabs.billbox.model.Category.UTILITIES -> Color(0xFF0D9488)
     com.wizlabs.billbox.model.Category.RESTAURANT -> Color(0xFFE11D48)
     com.wizlabs.billbox.model.Category.TRAVEL -> Color(0xFF4F46E5)
+    com.wizlabs.billbox.model.Category.PHONES -> Color(0xFF0369A1)
+    com.wizlabs.billbox.model.Category.JEWELLERY -> Color(0xFFB45309)
     com.wizlabs.billbox.model.Category.OTHER, null -> Color(0xFF6B7280)
 }
 

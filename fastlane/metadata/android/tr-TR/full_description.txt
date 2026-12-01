@@ -1,0 +1,43 @@
+Android için garanti takibi ve fatura düzenleyici. Wiz Bill Box her fatura, fiş ve garanti belgesini kendi Google Drive'ınızda saklar ve garanti bitmeden önce hatırlatır.
+
+Çamaşır makinesi bozuldu ama fatura yok mu? Faturayı bir kez fotoğraflayın; garanti başvurusu, iade veya vergi için hazır olsun.
+
+GARANTİ TAKİBİ
+• Geçerli, yakında bitecek ve biten garantiler tek bakışta
+• Garanti hatırlatma: bitişten 30, 7 ve 1 gün önce (siz seçersiniz)
+• 6 aydan 5 yıla kadar garanti ya da kendi tarihiniz
+
+FATURA VE FİŞLER
+• Faturayı kamerayla çekin, galeriden seçin veya PDF fatura ekleyin
+• Mağaza, ürün ve tarih yeterli; isterseniz tutar, fatura no, ödeme şekli, kategori ve not ekleyin
+• Garanti koşullarını kendi sözlerinizle yazın, örneğin "5 yıl veya 50.000 km"
+
+HER ALIŞVERİŞE UYGUN BİLGİLER
+• Lastik ve parçalar: plaka, lastik konumu, marka, ebat, kilometre ve takılma tarihi
+• Telefon ve elektronik: marka, model ve seri no veya IMEI
+• Takı: metal, ayar, ağırlık ve ayar damgası (HUID) numarası
+• Bir aracın tüm faturaları bir arada
+
+GOOGLE DRIVE'INIZ, VERİNİZ
+• Her fatura Drive'ım › Wiz Bill Box içinde saklanır
+• Uygulama yalnızca kendi oluşturduğu dosyaları görür (Google drive.file erişimi)
+• Yeni telefonda giriş yapın, her şey geri gelir
+• Çevrimdışı çalışır, internet gelince yükler
+• Giriş yapmadan deneyin
+
+HER FATURAYI HIZLA BULUN
+• Mağaza, ürün, fatura no veya notla arayın
+• 14 kategori; tarihe, tutara veya mağazaya göre sıralama
+• Tüm faturaları CSV olarak dışa aktarın
+• Koyu mod, Hintçe ve tabletlerde iki panelli görünüm
+
+NASIL ÇALIŞIR
+1. Google ile giriş yapın (ya da hesapsız başlayın).
+2. Faturayı çekin ve garanti süresini seçin.
+3. Wiz Bill Box garanti bitmeden hatırlatır.
+
+SIK SORULANLAR
+Faturalarım nerede saklanır? Google Drive'ınızda, Wiz Bill Box klasöründe. Wiz Labs'ın sunucusu yoktur, kopya tutmaz.
+Wiz Labs hesabı gerekir mi? Hayır, Google hesabınız yeter.
+
+Wiz Labs: Wiz Snap Notes, Wiz RingTask, Wiz PDF Master, Wiz Photo Fit, Wiz DNS Changer.

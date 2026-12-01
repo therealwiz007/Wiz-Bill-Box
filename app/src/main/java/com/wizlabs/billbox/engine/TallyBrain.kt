@@ -1,7 +1,7 @@
 package com.wizlabs.billbox.engine
 
 /** How Tally looks. Pure Kotlin (no Android types) so every mapping can be unit-tested. */
-enum class Expression { NEUTRAL, HAPPY, PROUD, CURIOUS, SLEEPY, WORRIED, ALERT, SEARCHING }
+enum class Expression { NEUTRAL, HAPPY, PROUD, CURIOUS, SLEEPY, WORRIED, ALERT, SEARCHING, EXCITED, SURPRISED }
 
 /** What Tally does once when the mood starts (or keeps doing, for [LID_BOB]). */
 enum class Action {
@@ -41,6 +41,9 @@ sealed interface Line {
     data class WarrantiesSoon(val count: Int) : Line
     data class WarrantyEnded(val product: String) : Line
     data object NoMatch : Line
+    data object DetailsSaved : Line
+    data object Milestone : Line
+    data object Restored : Line
     data object Onboard1 : Line
     data object Onboard2 : Line
     data object Onboard3 : Line
@@ -64,12 +67,21 @@ data class TallyContext(
     val justSaved: Boolean = false,
     /** The last upload just finished. */
     val justUploaded: Boolean = false,
+    /** A restore just found bills in Drive on this phone. */
+    val justRestored: Boolean = false,
+    /** The bill just saved is the 10th. */
+    val milestone: Boolean = false,
+    /** The bill just saved is the first with item details. */
+    val firstDetails: Boolean = false,
 )
 
 object TallyBrain {
 
     /** Mood for the Home screen and Settings backup card. First matching rule wins. */
     fun decide(c: TallyContext): Mood = when {
+        c.justRestored -> Mood(Expression.SURPRISED, Action.HOP, Line.Restored)
+        c.justSaved && c.milestone -> Mood(Expression.EXCITED, Action.HOP, Line.Milestone)
+        c.justSaved && c.firstDetails -> Mood(Expression.PROUD, Action.RECEIPT_DROP, Line.DetailsSaved)
         c.justSaved -> Mood(Expression.PROUD, Action.RECEIPT_DROP, Line.Saved)
         c.justUploaded -> Mood(Expression.HAPPY, Action.HOP, Line.SafeInDrive)
         c.searchNoResults -> Mood(Expression.SEARCHING, Action.MAGNIFIER_SWEEP, Line.NoMatch)
@@ -87,6 +99,23 @@ object TallyBrain {
     fun onTap(m: Mood): Mood =
         if (m.expression == Expression.SLEEPY && m.line == Line.EmptyBox) Mood(Expression.CURIOUS, Action.LID_OPEN, Line.EmptyBox)
         else m
+
+    /** Reactions a tap cycles through (at least four). The sleepy empty box wakes up instead on its first tap. */
+    val tapPool: List<Mood> = listOf(
+        Mood(Expression.HAPPY, Action.HOP, null), Mood(Expression.CURIOUS, Action.LID_OPEN, null), Mood(Expression.EXCITED, Action.HOP, null),
+        Mood(Expression.SURPRISED, Action.SHAKE, null), Mood(Expression.PROUD, Action.WAVE, null),
+    )
+
+    /** What Tally shows for the [nth] tap (0-based). [dizzy] = five taps within two seconds. */
+    fun tapMood(base: Mood, nth: Int, dizzy: Boolean): Mood {
+        if (dizzy) return Mood(Expression.SURPRISED, Action.SHAKE, null)
+        val woke = onTap(base)
+        return if (woke != base) woke else tapPool[nth.mod(tapPool.size)]
+    }
+
+    /** Mood after a bill is saved: [total] bills now exist, [withDetails] = it has item details, [firstDetails] = first such bill. */
+    fun afterSave(total: Int, firstDetails: Boolean): Mood =
+        decide(TallyContext(bills = total, signedIn = true, justSaved = true, milestone = total == 10, firstDetails = firstDetails))
 
     /** Onboarding pages 0..2. */
     fun onboarding(page: Int): Mood = when (page) {

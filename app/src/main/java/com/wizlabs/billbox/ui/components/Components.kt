@@ -102,6 +102,8 @@ fun Category?.icon(): ImageVector = when (this) {
     Category.UTILITIES -> Icons.Rounded.Bolt
     Category.RESTAURANT -> Icons.Rounded.Restaurant
     Category.TRAVEL -> Icons.Rounded.Flight
+    Category.PHONES -> Icons.Rounded.Smartphone
+    Category.JEWELLERY -> Icons.Rounded.Diamond
     Category.OTHER, null -> Icons.Rounded.ReceiptLong
 }
 
@@ -112,6 +114,7 @@ fun Category?.label(): String = stringResource(
         Category.GROCERY -> R.string.cat_grocery; Category.FUEL -> R.string.cat_fuel; Category.MEDICAL -> R.string.cat_medical
         Category.CLOTHING -> R.string.cat_clothing; Category.FURNITURE -> R.string.cat_furniture; Category.VEHICLE -> R.string.cat_vehicle
         Category.UTILITIES -> R.string.cat_utilities; Category.RESTAURANT -> R.string.cat_food; Category.TRAVEL -> R.string.cat_travel
+        Category.PHONES -> R.string.cat_phones; Category.JEWELLERY -> R.string.cat_jewellery
         Category.OTHER, null -> R.string.cat_other
     },
 )
@@ -333,7 +336,7 @@ fun EmptyState(
 fun PrimaryButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true, loading: Boolean = false) {
     val c = Wiz.c
     val press = remember { MutableInteractionSource() }
-    val haptics = com.wizlabs.billbox.ui.anim.rememberHaptics()
+    val haptics = com.wizlabs.billbox.ui.motion.rememberWizFeel()
     Button(
         onClick = { haptics.tap(); onClick() }, enabled = enabled && !loading, interactionSource = press,
         modifier = modifier.heightIn(min = 52.dp).pressScale(press, 0.95f), shape = RoundedCornerShape(14.dp),
@@ -360,7 +363,7 @@ fun InfoRow(label: String, value: String, icon: ImageVector? = null, mono: Boole
 @Composable
 fun SmallChip(label: String, selected: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
     val c = Wiz.c
-    val haptics = com.wizlabs.billbox.ui.anim.rememberHaptics()
+    val haptics = com.wizlabs.billbox.ui.motion.rememberWizFeel()
     FilterChip(
         selected = selected, onClick = { haptics.tick(); onClick() }, label = { Text(label, maxLines = 1) }, modifier = modifier,
         leadingIcon = if (selected) {

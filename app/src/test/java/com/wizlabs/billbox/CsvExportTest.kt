@@ -19,7 +19,7 @@ class CsvExportTest {
     @Test fun headerThenOneRowPerBill() {
         val lines = CsvExport.toCsv(listOf(b, b.copy(store = "X"))).trimEnd().split("\r\n")
         assertEquals(3, lines.size)
-        assertEquals(13, CsvExport.HEADER.size)
+        assertEquals(15, CsvExport.HEADER.size)
     }
 
     @Test fun commasQuotesAndNewlinesAreEscaped() {

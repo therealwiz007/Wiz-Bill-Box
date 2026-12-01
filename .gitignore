@@ -11,3 +11,4 @@ release/
 # Signing keys - never commit
 *.jks
 *.keystore
+__pycache__/

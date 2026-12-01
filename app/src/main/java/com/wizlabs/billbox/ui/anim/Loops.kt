@@ -5,7 +5,6 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.os.PowerManager
-import android.view.HapticFeedbackConstants
 import android.view.View
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -189,18 +188,3 @@ fun Modifier.shimmer(color: Color = Color.White.copy(alpha = 0.35f), periodMs: I
         }
     }
 }
-
-/** Haptics for primary actions. */
-class Haptics(private val view: View) {
-    fun tap() { view.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY) }
-    fun tick() { view.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK) }
-    fun confirm() {
-        view.performHapticFeedback(if (android.os.Build.VERSION.SDK_INT >= 30) HapticFeedbackConstants.CONFIRM else HapticFeedbackConstants.LONG_PRESS)
-    }
-    fun reject() {
-        view.performHapticFeedback(if (android.os.Build.VERSION.SDK_INT >= 30) HapticFeedbackConstants.REJECT else HapticFeedbackConstants.LONG_PRESS)
-    }
-}
-
-@Composable
-fun rememberHaptics(): Haptics { val v = LocalView.current; return remember(v) { Haptics(v) } }

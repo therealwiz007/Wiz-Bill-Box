@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 2.1.0: item details, warranty terms, sounds and touch, mascot toggle, rate row. -->
+<resources>
+    <string name="cat_phones">Phones</string>
+    <string name="cat_jewellery">Jewellery</string>
+    <string name="sec_item_details">Item details</string>
+    <string name="item_details_hint_open">Optional. Helps you find this bill later.</string>
+    <string name="d_vehicle_no">Vehicle number</string>
+    <string name="d_part_type">Part</string>
+    <string name="d_tyre_position">Tyre position</string>
+    <string name="d_brand">Brand</string>
+    <string name="d_size">Size / model</string>
+    <string name="d_odometer">Odometer (km)</string>
+    <string name="d_fitted_on">Fitted on</string>
+    <string name="d_model">Model</string>
+    <string name="d_serial">Serial / IMEI</string>
+    <string name="d_item">Item</string>
+    <string name="d_metal">Metal</string>
+    <string name="d_purity">Purity (e.g. 22K)</string>
+    <string name="d_weight">Weight (g)</string>
+    <string name="d_huid">HUID (hallmark)</string>
+    <string name="part_tyre">Tyre</string>
+    <string name="part_battery">Battery</string>
+    <string name="part_service">Service</string>
+    <string name="part_other">Other</string>
+    <string name="pos_front_left">Front left</string>
+    <string name="pos_front_right">Front right</string>
+    <string name="pos_rear_left">Rear left</string>
+    <string name="pos_rear_right">Rear right</string>
+    <string name="pos_spare">Spare</string>
+    <string name="pos_all_four">All four</string>
+    <string name="metal_gold">Gold</string>
+    <string name="metal_silver">Silver</string>
+    <string name="metal_platinum">Platinum</string>
+    <string name="metal_diamond">Diamond</string>
+    <string name="metal_other">Other</string>
+    <string name="err_imei">An IMEI has 15 digits</string>
+    <string name="err_huid">HUID has 6 letters or digits</string>
+    <string name="err_weight">Use a number with up to 3 decimals</string>
+    <string name="f_warranty_terms">Warranty terms</string>
+    <string name="f_warranty_terms_hint">e.g. 5 years or 50,000 km</string>
+    <string name="same_vehicle">Same vehicle</string>
+    <string name="copied">Copied</string>
+    <string name="cd_tyre_diagram">Car seen from above. Selected wheel: %1$s</string>
+    <string name="sec_feel">Sound and touch</string>
+    <string name="sounds_switch">Sounds</string>
+    <string name="sounds_body">Soft chimes for saves and reminders. Silent mode stays silent.</string>
+    <string name="vibration_switch">Vibration</string>
+    <string name="vibration_body">A light tick on key actions.</string>
+    <string name="show_mascot">Show Tally</string>
+    <string name="show_mascot_body">The little filing box on Home and in empty screens.</string>
+    <string name="rate_app">Rate Bill Box</string>
+    <string name="line_details_saved">Details filed. Tidy!</string>
+    <string name="line_milestone">10 bills filed. Wow!</string>
+    <string name="line_restored">Your bills are back!</string>
+</resources>

@@ -1,0 +1,43 @@
+Garantie-Manager und Beleg-Organizer für Android. Wiz Bill Box speichert jede Rechnung, jeden Beleg und jede Garantiekarte in deinem eigenen Google Drive und erinnert dich vor Ablauf der Garantie.
+
+Die Waschmaschine ist kaputt und der Beleg weg? Fotografiere die Rechnung einmal und sie liegt bereit für Garantie, Rückgabe oder Steuer.
+
+GARANTIE IM BLICK
+• Laufende, bald ablaufende und abgelaufene Garantien auf einen Blick
+• Garantie-Erinnerung 30, 7 und 1 Tag vor Ablauf (du wählst)
+• Garantie von 6 Monaten bis 5 Jahren oder eigenes Datum
+
+BELEGE UND RECHNUNGEN
+• Rechnung mit der Kamera fotografieren, Fotos wählen oder PDF hinzufügen
+• Geschäft, Produkt und Datum genügen; Betrag, Rechnungsnummer, Zahlart, Kategorie und Notizen optional
+• Garantiebedingungen in eigenen Worten, zum Beispiel „5 Jahre oder 50.000 km“
+
+DIE RICHTIGEN ANGABEN FÜR JEDEN KAUF
+• Reifen und Teile: Kennzeichen, Reifenposition, Marke, Größe, Kilometerstand und Einbaudatum
+• Handys und Elektronik: Marke, Modell, Seriennummer oder IMEI
+• Schmuck: Metall, Feingehalt, Gewicht und Punzierungsnummer (HUID)
+• Alle Belege eines Fahrzeugs zusammen
+
+DEIN GOOGLE DRIVE, DEINE DATEN
+• Jeder Beleg liegt in Meine Ablage › Wiz Bill Box
+• Die App sieht nur Dateien, die sie selbst angelegt hat (Google drive.file)
+• Auf einem neuen Handy anmelden, alles ist wieder da
+• Funktioniert offline und lädt später hoch
+• Ohne Anmeldung ausprobieren
+
+JEDEN BELEG SCHNELL FINDEN
+• Suche nach Geschäft, Produkt, Rechnungsnummer oder Notiz
+• 14 Kategorien; Sortierung nach Datum, Betrag oder Geschäft
+• Alle Belege als CSV exportieren
+• Dunkelmodus, Hindi und Zwei-Spalten-Ansicht auf Tablets
+
+SO FUNKTIONIERT ES
+1. Mit Google anmelden (oder ohne Konto starten).
+2. Beleg fotografieren und Garantie wählen.
+3. Wiz Bill Box erinnert dich vor Ablauf.
+
+FRAGEN
+Wo liegen meine Belege? In deinem Google Drive im Ordner Wiz Bill Box. Wiz Labs hat keinen Server und speichert keine Kopie.
+Brauche ich ein Wiz-Labs-Konto? Nein, dein Google-Konto reicht.
+
+Wiz Labs: Wiz Snap Notes, Wiz RingTask, Wiz PDF Master, Wiz Photo Fit, Wiz DNS Changer.

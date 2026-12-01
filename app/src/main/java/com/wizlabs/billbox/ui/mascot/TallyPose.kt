@@ -19,6 +19,9 @@ class TallyPose {
     var pupilX = 0f; var pupilY = 0f; var pupilLeftUp = 0f
     var mouth = MOUTH_SMILE
     var brow = 0f; var sweat = 0f
+    /** Eyebrows: lift (negative = up), tilt (positive = inner ends up, worried), extra lift of the left brow only (curious). */
+    var browLift = 0f; var browTilt = 0f; var browLeftUp = 0f
+    var blush = 0f; var sparkle = 0f; var bang = 0f
     var badge = 0f
     var bell = 0f; var bellAngle = 0f
     var mag = 0f; var magX = 0f
@@ -31,16 +34,18 @@ class TallyPose {
     fun update(e: Expression, a: Action, t: Float, burst: Float, loops: Boolean) {
         bodyX = 0f; bodyY = 0f; squash = 0f; lid = -4f; receiptY = 0f; receiptTilt = 8f
         eyeOpen = 1f; eyeR = 3.5f; pupilX = 0f; pupilY = 0.4f; pupilLeftUp = 0f
-        brow = 0f; sweat = 0f; badge = 0f; bell = 0f; bellAngle = 0f; mag = 0f; magX = 0f
+        brow = 0f; sweat = 0f; browLift = 0f; browTilt = 0f; browLeftUp = 0f; blush = 0f; sparkle = 0f; bang = 0f; badge = 0f; bell = 0f; bellAngle = 0f; mag = 0f; magX = 0f
         when (e) {
             Expression.NEUTRAL -> { eyeKind = EYE_ROUND; mouth = MOUTH_SMILE }
-            Expression.HAPPY -> { eyeKind = EYE_HAPPY; mouth = MOUTH_BIG }
-            Expression.PROUD -> { eyeKind = EYE_CONTENT; mouth = MOUTH_SMILE; badge = 1f }
-            Expression.CURIOUS -> { eyeKind = EYE_ROUND; mouth = MOUTH_FLAT; pupilLeftUp = 1.6f; pupilX = 0.6f }
-            Expression.SLEEPY -> { eyeKind = EYE_LINE; mouth = MOUTH_FLAT; lid = 0f }
-            Expression.WORRIED -> { eyeKind = EYE_ROUND; mouth = MOUTH_FROWN; brow = 1f; sweat = 1f; pupilY = 0.9f }
-            Expression.ALERT -> { eyeKind = EYE_ROUND; eyeR = 4.2f; mouth = MOUTH_O; bell = 1f; pupilY = -0.2f }
-            Expression.SEARCHING -> { eyeKind = EYE_ROUND; mouth = MOUTH_FLAT; mag = 1f; pupilX = 1.4f; pupilY = -0.4f }
+            Expression.HAPPY -> { eyeKind = EYE_HAPPY; mouth = MOUTH_BIG; browLift = -0.8f; browTilt = -0.2f; blush = 0.35f }
+            Expression.PROUD -> { eyeKind = EYE_CONTENT; mouth = MOUTH_SMILE; badge = 1f; browLift = -0.9f; browTilt = -0.3f; blush = 0.3f }
+            Expression.CURIOUS -> { eyeKind = EYE_ROUND; mouth = MOUTH_FLAT; pupilLeftUp = 1.6f; pupilX = 0.6f; browLeftUp = -2.2f; browTilt = -0.2f }
+            Expression.SLEEPY -> { eyeKind = EYE_LINE; mouth = MOUTH_FLAT; lid = 0f; browLift = 1.5f; browTilt = 0.9f }
+            Expression.WORRIED -> { eyeKind = EYE_ROUND; mouth = MOUTH_FROWN; brow = 1f; sweat = 1f; pupilY = 0.9f; browTilt = 2.4f; browLift = -0.2f }
+            Expression.ALERT -> { eyeKind = EYE_ROUND; eyeR = 4.2f; mouth = MOUTH_O; bell = 1f; pupilY = -0.2f; browLift = -1.8f; browTilt = 0.5f }
+            Expression.SEARCHING -> { eyeKind = EYE_ROUND; mouth = MOUTH_FLAT; mag = 1f; pupilX = 1.4f; pupilY = -0.4f; browLift = 0.3f; browTilt = -1.2f }
+            Expression.EXCITED -> { eyeKind = EYE_ROUND; eyeR = 4.4f; mouth = MOUTH_BIG; browLift = -2.6f; browTilt = -0.6f; blush = 0.45f; sparkle = 1f; pupilY = -0.3f }
+            Expression.SURPRISED -> { eyeKind = EYE_ROUND; eyeR = 4.7f; mouth = MOUTH_O; browLift = -3.4f; bang = 1f; pupilY = -0.2f }
         }
         // Blink (only while loops run).
         if (loops && e != Expression.SLEEPY && eyeKind == EYE_ROUND) {

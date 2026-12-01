@@ -67,6 +67,7 @@ import com.wizlabs.billbox.engine.Action
 import com.wizlabs.billbox.engine.Expression
 import com.wizlabs.billbox.engine.Line
 import com.wizlabs.billbox.engine.Mood
+import com.wizlabs.billbox.engine.TallyBrain
 import com.wizlabs.billbox.reminders.WarrantyAlarms
 import com.wizlabs.billbox.ui.anim.BackPeek
 import com.wizlabs.billbox.ui.anim.LocalBackPeek
@@ -84,6 +85,9 @@ import com.wizlabs.billbox.ui.screens.HomeScaffold
 import com.wizlabs.billbox.ui.screens.PrivacyScreen
 import com.wizlabs.billbox.ui.screens.SettingsScreen
 import com.wizlabs.billbox.ui.screens.WelcomeScreen
+import com.wizlabs.billbox.ui.motion.LocalWizFeel
+import com.wizlabs.billbox.ui.motion.WizFeel
+import com.wizlabs.billbox.ui.motion.WizSettings
 import com.wizlabs.billbox.ui.theme.Wiz
 import com.wizlabs.billbox.ui.theme.WizTheme
 import com.wizlabs.update.WizUpdate
@@ -92,13 +96,18 @@ import kotlinx.coroutines.delay
 class MainActivity : ComponentActivity() {
     private val vm: AppViewModel by viewModels()
     private var update: WizUpdate? = null
+    private val feel by lazy { WizFeel(this) { window.decorView } }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         installSplashScreen()
         super.onCreate(savedInstanceState)
+        enableEdgeToEdge() // before setContent; the theme-aware bar style below replaces it once the palette is known
+        WizSettings.load(this)
         setContent {
             val data by vm.data.collectAsStateWithLifecycle()
-            CompositionLocalProvider(LocalReduceMotion provides rememberReduceMotion()) {
+            val reduceMotion = rememberReduceMotion()
+            feel.reduceMotion = reduceMotion
+            CompositionLocalProvider(LocalReduceMotion provides reduceMotion, LocalWizFeel provides feel) {
                 WizTheme(data.theme) {
                     val c = Wiz.c
                     LaunchedEffect(c.isDark) {
@@ -107,12 +116,15 @@ class MainActivity : ComponentActivity() {
                         else SystemBarStyle.light(android.graphics.Color.TRANSPARENT, android.graphics.Color.BLACK)
                         enableEdgeToEdge(statusBarStyle = bar, navigationBarStyle = bar)
                     }
-                    ProvideLoopClock { App(vm) }
+                    ProvideLoopClock {
+                        if (BuildConfig.DEBUG && intent.getStringExtra("wiz_route") == "emotions") com.wizlabs.billbox.ui.mascot.EmotionSheet() else App(vm)
+                    }
                 }
             }
         }
         AdsSetup.install(applicationContext)
         update = createWizUpdate(this)
+        BillUi.hideCard = { update?.hideCard() }
         openFrom(intent)
         window.decorView.post { reportFullyDrawn() }
     }
@@ -140,6 +152,8 @@ class MainActivity : ComponentActivity() {
     }
 
     override fun onPause() { update?.onPause(); super.onPause() }
+    /** The sound pool lives only while the app is visible; the next sound loads it again. */
+    override fun onStop() { feel.release(); super.onStop() }
     override fun onDestroy() { update?.onDestroy(); update = null; super.onDestroy() }
 }
 
@@ -193,7 +207,7 @@ private fun App(vm: AppViewModel) {
     val snack = remember { SnackbarHostState() }
     var route by rememberSaveable { mutableStateOf("home") }
     var selectedId by rememberSaveable { mutableStateOf<String?>(null) }
-    var toast by remember { mutableStateOf<Boolean?>(null) }
+    var toast by remember { mutableStateOf<Mood?>(null) }
     val listState = rememberLazyListState() // kept here so the list keeps its scroll position across screens
     val peek = remember { BackPeek() }
     val wide = LocalConfiguration.current.screenWidthDp >= 840
@@ -218,8 +232,20 @@ private fun App(vm: AppViewModel) {
     LaunchedEffect(wide, route) {
         if (wide && route.startsWith("detail:")) { selectedId = route.removePrefix("detail:"); route = "home" }
     }
+    // A restore that found bills: Tally is surprised.
+    LaunchedEffect(sync) { val st = sync; if (st is SyncState.Done && st.restored > 0) toast = TallyBrain.decide(com.wizlabs.billbox.engine.TallyContext(bills = st.restored, signedIn = true, justRestored = true)) }
     LaunchedEffect(toast) { if (toast != null) { delay(2400); toast = null } }
-    BillUi.busy = showWelcome || route == "new" || route.startsWith("edit:")
+    // Rating prompt (PLAN §10): ~600 ms after a real save lands; Play decides whether anything shows. Never with the update card.
+    val activity = androidx.compose.ui.platform.LocalContext.current as? Activity
+    LaunchedEffect(toast) {
+        val m = toast ?: return@LaunchedEffect
+        if (m.line == Line.Restored) return@LaunchedEffect
+        com.wizlabs.update.WizReview.event(activity ?: return@LaunchedEffect, "bill_saved")
+        delay(600)
+        com.wizlabs.update.WizReview.maybeAsk(activity, 5, 3, WizUpdate.wasShownThisProcess(), BuildConfig.DEBUG)
+    }
+    BillUi.busy = showWelcome || route != "home"
+    LaunchedEffect(route) { if (route != "home") BillUi.hideCard?.invoke() }
 
     val knownStores = remember(data.bills) { data.bills.map { it.store }.distinct().sorted() }
 
@@ -238,20 +264,20 @@ private fun App(vm: AppViewModel) {
                                 r == "privacy" -> PrivacyScreen { route = "home" }
                                 r == "settings" -> SettingsScreen(vm, data, sync, signingIn, onBack = { route = "home" }, onSignIn = vm::signIn, onPrivacy = { route = "privacy" })
                                 r == "new" -> BillEditor(vm, null, knownStores, data) { saved ->
-                                    if (saved != null) { toast = true; if (wide) { selectedId = saved.id; route = "home" } else route = "detail:${saved.id}" } else route = "home"
+                                    if (saved != null) { toast = savedMood(vm, saved, wasNew = true); if (wide) { selectedId = saved.id; route = "home" } else route = "detail:${saved.id}" } else route = "home"
                                 }
                                 r.startsWith("edit:") -> {
                                     val b = data.bills.find { it.id == r.removePrefix("edit:") }
                                     if (b == null) LaunchedEffect(Unit) { route = "home" }
                                     else BillEditor(vm, b, knownStores, data) { saved ->
-                                        if (saved != null) toast = true
+                                        if (saved != null) toast = savedMood(vm, saved, wasNew = false)
                                         if (wide) route = "home" else route = "detail:${b.id}"
                                     }
                                 }
                                 r.startsWith("detail:") -> {
                                     val b = data.bills.find { it.id == r.removePrefix("detail:") }
                                     if (b == null) LaunchedEffect(Unit) { route = "home" }
-                                    else BillDetail(vm, b, data, onBack = { route = "home" }, onEdit = { route = "edit:${b.id}" })
+                                    else BillDetail(vm, b, data, onBack = { route = "home" }, onEdit = { route = "edit:${b.id}" }, onOpenBill = { route = "detail:${it.id}" })
                                 }
                                 wide -> TwoPane(vm, data, sync, listState, selectedId, onSelect = { selectedId = it }, onRoute = { route = it })
                                 else -> HomeScaffold(vm, data, sync, listState, onOpen = { route = "detail:${it.id}" }, onAdd = { route = "new" }, onSettings = { route = "settings" })
@@ -262,7 +288,7 @@ private fun App(vm: AppViewModel) {
             }
         }
         SnackbarHost(snack, Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(bottom = if (route == "home" && !showWelcome) 88.dp else 0.dp))
-        toast?.let { SaveToast(signedIn = data.account != null, Modifier.align(Alignment.BottomCenter)) }
+        toast?.let { SaveToast(it, signedIn = data.account != null, Modifier.align(Alignment.BottomCenter)) }
     }
 }
 
@@ -279,7 +305,7 @@ private fun TwoPane(
         }
         Box(Modifier.weight(0.6f).fillMaxSize().border(1.dp, c.line)) {
             val b = data.bills.find { it.id == selectedId }
-            if (b != null) BillDetail(vm, b, data, onBack = { onSelect(null) }, onEdit = { onRoute("edit:${b.id}") }, showBack = false)
+            if (b != null) BillDetail(vm, b, data, onBack = { onSelect(null) }, onEdit = { onRoute("edit:${b.id}") }, showBack = false, onOpenBill = { onSelect(it.id) })
             else Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 EmptyState(
                     Mood(Expression.HAPPY, Action.STILL, null), stringResource(R.string.pick_bill_title), stringResource(R.string.pick_bill_body),
@@ -289,9 +315,16 @@ private fun TwoPane(
     }
 }
 
+/** Tally's mood after a save: excited on the 10th bill, proud on the first bill with item details, proud otherwise. */
+private fun savedMood(vm: AppViewModel, saved: com.wizlabs.billbox.model.Bill, wasNew: Boolean): Mood {
+    val bills = vm.data.value.bills
+    val firstDetails = saved.details.isNotEmpty() && bills.none { it.id != saved.id && it.details.isNotEmpty() }
+    return TallyBrain.afterSave(if (wasNew) bills.size else -1, firstDetails)
+}
+
 /** Tally's save confirmation: a card at the bottom for 2.4 s with the receipt drop. */
 @Composable
-private fun SaveToast(signedIn: Boolean, modifier: Modifier = Modifier) {
+private fun SaveToast(mood: Mood, signedIn: Boolean, modifier: Modifier = Modifier) {
     val c = Wiz.c
     Row(
         modifier.navigationBarsPadding().padding(start = 20.dp, end = 20.dp, bottom = 96.dp).fillMaxWidth()
@@ -299,7 +332,7 @@ private fun SaveToast(signedIn: Boolean, modifier: Modifier = Modifier) {
             .semantics { liveRegion = LiveRegionMode.Polite },
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        Tally(Mood(Expression.PROUD, Action.RECEIPT_DROP, Line.Saved), 48.dp)
-        Text(stringResource(if (signedIn) R.string.toast_saved_drive else R.string.toast_saved_local), color = c.text, style = androidx.compose.material3.MaterialTheme.typography.titleSmall)
+        Tally(mood, 48.dp, sound = false)
+        Text(stringResource(when (mood.line) { Line.Milestone -> R.string.line_milestone; Line.DetailsSaved -> R.string.line_details_saved; Line.Restored -> R.string.line_restored; else -> if (signedIn) R.string.toast_saved_drive else R.string.toast_saved_local }), color = c.text, style = androidx.compose.material3.MaterialTheme.typography.titleSmall)
     }
 }

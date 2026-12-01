@@ -1,27 +1,45 @@
-Lost a bill right when you needed a warranty claim? Wiz Bill Box keeps every
-bill, receipt and warranty in your own Google Drive, and reminds you before a
-warranty ends.
+Warranty tracker and bill organizer for Android. Wiz Bill Box keeps every bill, receipt and warranty card in your own Google Drive, and reminds you before a warranty ends.
 
-SAVE IN SECONDS
-• Snap a bill with the camera, pick photos from the gallery, or add a PDF bill
-• Store, product and date are all you need; add amount (₹), invoice number,
-  GSTIN, payment mode, category and notes if you like
-• Store names you used before are suggested as you type
+The washing machine stopped working and the bill is gone? Snap a bill once and it is there for the warranty claim, the return or the tax file.
 
-YOUR DRIVE, YOUR DATA
-• Each bill is saved to My Drive › Wiz Bill Box in its own folder
-• The app can only see files it created (Google's drive.file access)
-• Sign in on a new phone and every bill comes back
-• Works offline first: bills upload when you are online
-
-NEVER MISS A WARRANTY
+WARRANTY TRACKER
 • See active, expiring and expired warranties at a glance
-• Reminders 30, 7 and 1 day before a warranty ends (you choose)
+• Reminders 30, 7 and 1 day before a warranty ends (you choose which)
+• Warranty from 6 months to 5 years, or set a custom end date
 
-FIND ANY BILL
+BILL AND RECEIPT ORGANIZER
+• Snap a bill with the camera, pick photos from the gallery, or add a PDF bill
+• Store, product and date are all you need; add amount, invoice number, GSTIN, payment mode, category and notes if you like
+• Store names you used before are suggested as you type
+• Write the warranty terms in your own words, for example "5 years or 50,000 km"
+
+THE RIGHT DETAILS FOR EVERY PURCHASE
+• Car and bike parts: vehicle number, tire position (front left, rear right, spare…), brand, size, odometer reading and fitting date
+• Phones and electronics: brand, model and serial or IMEI number
+• Jewelry: metal, purity, weight and hallmark (HUID) number
+• See every part and bill for one vehicle together
+
+YOUR GOOGLE DRIVE, YOUR DATA
+• Each bill is saved to My Drive › Wiz Bill Box in its own folder
+• The app can see only the files it created (Google's drive.file access)
+• Sign in on a new phone and every bill comes back
+• Works offline first: bills upload when you are back online
+• Try it without signing in: bills stay on this phone until you sign in
+
+FIND ANY BILL FAST
 • Search by store, product, invoice number, notes or GSTIN
-• Filter by 12 categories, sort by date, amount or store
+• Filter by 14 categories; sort by date, amount or store
 • Export all bills to a CSV file
+• Dark mode, Hindi, and a two-pane layout on tablets
 
-Made by Wiz Labs. No Wiz Labs account and no Wiz Labs server: your bills
-stay in your Google Drive. No ads are shown in this version.
+HOW IT WORKS
+1. Sign in with Google (or start without it).
+2. Snap the bill and pick the warranty length.
+3. Wiz Bill Box reminds you before the warranty ends.
+
+FAQ
+Where are my bills stored? In your own Google Drive, in a Wiz Bill Box folder. Wiz Labs has no server and keeps no copy.
+Do I need a Wiz Labs account? No. Your Google account is enough.
+What if I change phones? Install Wiz Bill Box, sign in, and your bills sync back.
+
+More from Wiz Labs: Wiz Snap Notes, Wiz RingTask, Wiz PDF Master, Wiz Photo Fit, Wiz DNS Changer.

@@ -96,7 +96,7 @@ import com.wizlabs.billbox.ui.anim.CountUpText
 import com.wizlabs.billbox.ui.anim.Motion
 import com.wizlabs.billbox.ui.anim.enterUp
 import com.wizlabs.billbox.ui.anim.pressScale
-import com.wizlabs.billbox.ui.anim.rememberHaptics
+import com.wizlabs.billbox.ui.motion.rememberWizFeel
 import com.wizlabs.billbox.ui.anim.sharedBoundsHero
 import com.wizlabs.billbox.ui.anim.sharedHero
 import com.wizlabs.billbox.ui.components.BillImage
@@ -162,7 +162,7 @@ fun HomeScaffold(
 ) {
     val c = Wiz.c
     val expanded = listState.expandFab()
-    val haptics = rememberHaptics()
+    val haptics = rememberWizFeel()
     val fabPress = remember { MutableInteractionSource() }
     var errorSheet by remember { mutableStateOf(false) }
     val kind = syncKind(data, sync)
@@ -360,7 +360,7 @@ private fun sortLabel(s: SortBy) = when (s) {
 @Composable
 private fun Segmented(selected: WarrantyFilter, counts: Map<WarrantyFilter, Int>, onSelect: (WarrantyFilter) -> Unit, modifier: Modifier = Modifier) {
     val c = Wiz.c
-    val haptics = rememberHaptics()
+    val haptics = rememberWizFeel()
     Row(modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(c.surface2).padding(3.dp)) {
         WarrantyFilter.entries.forEach { f ->
             val on = f == selected

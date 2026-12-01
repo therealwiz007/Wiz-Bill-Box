@@ -61,6 +61,12 @@ object Icons {
         val Bell: ImageVector by lazy { line("Bell", "M6 17v-6a6 6 0 0 1 12 0v6l1.5 2h-15z M10 21h4", false) }
         val Download: ImageVector by lazy { line("Download", "M12 4v11 M8 11l4 4 4-4 M5 19h14", false) }
         val ChevronRight: ImageVector by lazy { line("ChevronRight", "M9 6l6 6-6 6", true) }
+        val Smartphone: ImageVector by lazy { line("Smartphone", "M7 3h10v18H7z M11 18h2", false) }
+        val Diamond: ImageVector by lazy { line("Diamond", "M7 4h10l4 5-9 11L3 9z M3 9h18 M9.5 4L8 9l4 11 4-11-1.5-5", false) }
+        val ExpandMore: ImageVector by lazy { line("ExpandMore", "M6 9l6 6 6-6", false) }
+        val Star: ImageVector by lazy { line("Star", "M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8 6.8 19.6l1-5.8-4.3-4.1 5.9-.8z", false) }
+        val Volume: ImageVector by lazy { line("Volume", "M4 9.5h3.5L12 6v12l-4.5-3.5H4z M15.5 9a4 4 0 0 1 0 6 M18 7a7 7 0 0 1 0 10", false) }
+        val Vibration: ImageVector by lazy { line("Vibration", "M8 5h8v14H8z M4.5 8v8 M19.5 8v8", false) }
         val Notifications: ImageVector by lazy { line("Notifications", "M6 17v-6a6 6 0 0 1 12 0v6l1.5 2h-15z M10 21h4", false) }
     }
     object AutoMirrored {

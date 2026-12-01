@@ -4,12 +4,13 @@ Wiz Bill Box is a Wiz Labs Android app for saving bills. Take a photo of a bill,
 
 - **Package:** `com.wizlabs.billbox`
 - **Launcher name:** Bill Box
-- **Play title:** Wiz Bill Box: Bills & Warranty
+- **Play title:** Wiz Bill Box: Warranty Tracker
 - **Tech:** Kotlin, Jetpack Compose, Google Identity Services, Drive REST v3
-- **Version:** 2.0.0 (versionCode 5)
+- **Version:** 2.1.0 (versionCode 6)
 
 ## Changelog
 
+- **2.1.0 (6)**: item details (vehicle number, tyre part and position, size, odometer, fitting date; phone brand, model and IMEI / serial; jewellery metal, purity, weight and HUID), warranty terms on every bill, a "Same vehicle" list, search and CSV (`warranty_terms`, `details` appended) cover them, Phones and Jewellery categories; Tally gets 10 emotions with eyebrows, a tap pool and a Show Tally switch; sounds and haptics (`WizFeel`, 17 sounds, 85 KB) with Sounds and Vibration switches; Rate row; bottom update card; edge-to-edge theme cleanup; 12 UI languages (10 machine-translated); 12-locale Play listing; new Play icon (launcher unchanged).
 - **2.0.0 (5)**: "Paper & Emerald" redesign (light-first, dark too, Manrope + IBM Plex Mono), Tally the filing-box mascot, text-free launcher icon, warranty reminders (30 / 7 / 1 day, local notifications), PDF bills, Under warranty / Expiring / Expired filter, CSV export, Hindi, tablet two-pane, ads-ready and ad-SDK-free (`wiz-ads` 0.3 `--no-sdk`), Play update popup (`wiz-update`), `material-icons-extended` removed.
 - 1.1.0 (4): animated vault, rolling numbers, predictive back.
 - 1.0.2 (3), 1.0.1 (2), 1.0.0 (1): first releases.
@@ -28,6 +29,8 @@ Wiz Bill Box is a Wiz Labs Android app for saving bills. Take a photo of a bill,
 - **PDF bills:** add a PDF (up to 15 MB); it is uploaded to the bill's Drive folder, previewed on the first page and opened in your PDF app. `bill.json` gets an optional `files` list (older versions ignore it).
 - **Warranty reminders:** notifications 30, 7 and 1 day before a warranty ends, each switchable in Settings. A daily inexact check at 10:00 local time reads the phone's own bills (no network) and is re-armed after a restart.
 - **Warranty filter and export:** All / Under warranty / Expiring / Expired on Home; Settings › Export writes every bill to a CSV file.
+- **Item details (2.1.0):** optional fields per category (Vehicle, Electronics / Phones, Jewellery) and warranty terms (200 characters) on every bill, stored in `bill.json` under `details` and `warrantyTerms` (unknown keys survive edits; 2.0.0 apps ignore them).
+- **Sound and touch (2.1.0):** short sounds and light haptics for moments (save, delete, toggles, Tally), with Sounds, Vibration and Show Tally switches. Silent mode stays silent; no new permission.
 - **Settings:** account, backup status, open the Drive folder, reminders, warranty window (7–90 days), export, theme (system/light/dark), privacy policy.
 
 ## How the Google Drive storage works

@@ -28,7 +28,7 @@ import com.google.android.play.core.install.model.UpdateAvailability;
  */
 public final class WizUpdate {
     /** Version of the shared package; printed by wiz-update/sync.sh. Never edit the copy inside an app. */
-    public static final String WIZ_UPDATE_VERSION = "1.0";
+    public static final String WIZ_UPDATE_VERSION = "1.1";
 
     public interface Host {
         /** Read at show time, so light/dark is current. */
@@ -93,6 +93,9 @@ public final class WizUpdate {
     }
 
     /** WizReview reads this: no review card in a process that already showed update UI. */
+    /** Hides the card (not the restart bar) when the host leaves its calm screen; it is not shown again in this process. */
+    public void hideCard() { ui.dismissDialog(); }
+
     public static boolean wasShownThisProcess() { return shownThisProcess; }
 
     public void onResume() {
@@ -164,6 +167,8 @@ public final class WizUpdate {
                 promptedThisProcess = true;
                 shownThisProcess = true;
                 ui.showDialog(host.palette(), host.appName(), () -> {
+                    try { return host.barBottomOffsetPx(); } catch (Throwable t) { return 0; }
+                }, () -> {
                     if (flexible) startFlexible(info); else openStore();
                 });
                 break;

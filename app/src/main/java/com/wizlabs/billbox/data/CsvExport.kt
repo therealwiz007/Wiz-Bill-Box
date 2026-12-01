@@ -9,6 +9,8 @@ object CsvExport {
     val HEADER = listOf(
         "Invoice date", "Store", "Product", "Amount (INR)", "Invoice no.", "Category", "Payment mode",
         "Warranty until", "GSTIN", "Notes", "Photos", "PDFs", "Added on",
+        // 2.1.0: appended after the existing columns so spreadsheets keep working.
+        "warranty_terms", "details",
     )
 
     fun toCsv(bills: List<Bill>): String = buildString {
@@ -22,6 +24,7 @@ object CsvExport {
                 b.warrantyUntil?.toString().orEmpty(), b.gstin, b.notes,
                 b.photos.size.toString(), b.files.size.toString(),
                 Instant.ofEpochMilli(b.createdAt).atZone(ZoneOffset.UTC).toLocalDate().toString(),
+                b.warrantyTerms, com.wizlabs.billbox.model.ItemDetails.csv(b.details),
             )))
         }
     }

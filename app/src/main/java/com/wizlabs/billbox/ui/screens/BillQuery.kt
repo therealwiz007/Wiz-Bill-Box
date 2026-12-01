@@ -17,7 +17,7 @@ object BillQuery {
         val q = query.trim().lowercase()
         val filtered = bills.filter { b ->
             (category == null || b.category == category) && matches(b, warranty, windowDays, today) &&
-                (q.isEmpty() || listOf(b.store, b.product, b.invoiceNumber, b.notes, b.gstin, b.category?.label.orEmpty())
+                (q.isEmpty() || listOf(b.store, b.product, b.invoiceNumber, b.notes, b.gstin, b.category?.label.orEmpty()).plus(com.wizlabs.billbox.model.ItemDetails.searchText(b))
                     .any { it.lowercase().contains(q) })
         }
         return when (sort) {

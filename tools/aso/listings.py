@@ -1,0 +1,179 @@
+# Wiz Bill Box listing source (from Opus's listing_draft.py, 2026-12-01). tools/aso/gen_listings.py writes the fastlane files and
+# store-assets/LISTING_COUNTS.md from this. Run: python -I tools/aso/listings.py -> prints counts and FAILS if over a limit.
+# en-US and hi-IN full text are final. The other 10 full texts are machine translation of en-US (full_texts.py), flagged in ASO_NOTES.md.
+import os, sys, unicodedata
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+LIMITS = {"title": 30, "short": 80, "full": 4000, "notes": 500}
+
+EN_FULL = """Warranty tracker and bill organizer for Android. Wiz Bill Box keeps every bill, receipt and warranty card in your own Google Drive, and reminds you before a warranty ends.
+
+The washing machine stopped working and the bill is gone? Snap a bill once and it is there for the warranty claim, the return or the tax file.
+
+WARRANTY TRACKER
+• See active, expiring and expired warranties at a glance
+• Reminders 30, 7 and 1 day before a warranty ends (you choose which)
+• Warranty from 6 months to 5 years, or set a custom end date
+
+BILL AND RECEIPT ORGANIZER
+• Snap a bill with the camera, pick photos from the gallery, or add a PDF bill
+• Store, product and date are all you need; add amount, invoice number, GSTIN, payment mode, category and notes if you like
+• Store names you used before are suggested as you type
+• Write the warranty terms in your own words, for example "5 years or 50,000 km"
+
+THE RIGHT DETAILS FOR EVERY PURCHASE
+• Car and bike parts: vehicle number, tire position (front left, rear right, spare…), brand, size, odometer reading and fitting date
+• Phones and electronics: brand, model and serial or IMEI number
+• Jewelry: metal, purity, weight and hallmark (HUID) number
+• See every part and bill for one vehicle together
+
+YOUR GOOGLE DRIVE, YOUR DATA
+• Each bill is saved to My Drive › Wiz Bill Box in its own folder
+• The app can see only the files it created (Google's drive.file access)
+• Sign in on a new phone and every bill comes back
+• Works offline first: bills upload when you are back online
+• Try it without signing in: bills stay on this phone until you sign in
+
+FIND ANY BILL FAST
+• Search by store, product, invoice number, notes or GSTIN
+• Filter by 14 categories; sort by date, amount or store
+• Export all bills to a CSV file
+• Dark mode, Hindi, and a two-pane layout on tablets
+
+HOW IT WORKS
+1. Sign in with Google (or start without it).
+2. Snap the bill and pick the warranty length.
+3. Wiz Bill Box reminds you before the warranty ends.
+
+FAQ
+Where are my bills stored? In your own Google Drive, in a Wiz Bill Box folder. Wiz Labs has no server and keeps no copy.
+Do I need a Wiz Labs account? No. Your Google account is enough.
+What if I change phones? Install Wiz Bill Box, sign in, and your bills sync back.
+
+More from Wiz Labs: Wiz Snap Notes, Wiz RingTask, Wiz PDF Master, Wiz Photo Fit, Wiz DNS Changer."""
+
+HI_FULL = """वारंटी ट्रैकर और बिल ऑर्गनाइज़र। Wiz Bill Box हर बिल, रसीद और वारंटी कार्ड आपके अपने Google Drive में रखता है, और वारंटी खत्म होने से पहले याद दिलाता है।
+
+वॉशिंग मशीन खराब हो गई और बिल नहीं मिल रहा? बिल की फ़ोटो एक बार लें, वारंटी क्लेम, रिटर्न या टैक्स के समय वह तैयार मिलेगा।
+
+वारंटी ट्रैकर
+• चालू, जल्द खत्म होने वाली और खत्म वारंटी एक नज़र में
+• वारंटी खत्म होने से 30, 7 और 1 दिन पहले रिमाइंडर (आप चुनें)
+• 6 महीने से 5 साल तक की वारंटी, या अपनी तारीख चुनें
+
+बिल और रसीद ऑर्गनाइज़र
+• कैमरे से बिल की फ़ोटो लें, गैलरी से फ़ोटो चुनें, या PDF बिल जोड़ें
+• दुकान, प्रोडक्ट और तारीख काफ़ी है; चाहें तो रकम, इनवॉइस नंबर, GSTIN, पेमेंट मोड, कैटेगरी और नोट जोड़ें
+• पहले लिखे दुकानों के नाम टाइप करते समय सुझाए जाते हैं
+• वारंटी की शर्तें अपने शब्दों में लिखें, जैसे "5 साल या 50,000 km"
+
+हर खरीद की सही जानकारी
+• कार और बाइक के पार्ट: गाड़ी नंबर, टायर की जगह (आगे बाएं, पीछे दाएं, स्टेपनी…), ब्रांड, साइज़, ओडोमीटर रीडिंग और लगाने की तारीख
+• फ़ोन और इलेक्ट्रॉनिक्स: ब्रांड, मॉडल और सीरियल या IMEI नंबर
+• ज्वेलरी: धातु, शुद्धता (कैरेट), वज़न और हॉलमार्क (HUID) नंबर
+• एक गाड़ी के सारे पार्ट और बिल एक साथ देखें
+
+आपका Google Drive, आपका डेटा
+• हर बिल My Drive › Wiz Bill Box में अपने फ़ोल्डर में सेव होता है
+• ऐप सिर्फ़ अपनी बनाई फ़ाइलें देख सकता है (Google की drive.file एक्सेस)
+• नए फ़ोन पर साइन इन करें, सारे बिल वापस आ जाते हैं
+• पहले ऑफ़लाइन: इंटरनेट आने पर बिल अपलोड होते हैं
+• बिना साइन इन के भी आज़माएं: साइन इन तक बिल इसी फ़ोन पर रहते हैं
+
+कोई भी बिल तुरंत खोजें
+• दुकान, प्रोडक्ट, इनवॉइस नंबर, नोट या GSTIN से खोजें
+• 14 कैटेगरी से फ़िल्टर करें; तारीख, रकम या दुकान से क्रम बदलें
+• सारे बिल CSV फ़ाइल में एक्सपोर्ट करें
+• डार्क मोड, हिंदी, और टैबलेट पर दो-पैन लेआउट
+
+कैसे काम करता है
+1. Google से साइन इन करें (या बिना साइन इन शुरू करें)।
+2. बिल की फ़ोटो लें और वारंटी की अवधि चुनें।
+3. वारंटी खत्म होने से पहले Wiz Bill Box याद दिलाता है।
+
+सवाल-जवाब
+मेरे बिल कहाँ रहते हैं? आपके अपने Google Drive में, Wiz Bill Box फ़ोल्डर में। Wiz Labs का कोई सर्वर नहीं है और उसके पास कोई कॉपी नहीं रहती।
+क्या Wiz Labs अकाउंट चाहिए? नहीं। आपका Google अकाउंट काफ़ी है।
+फ़ोन बदलने पर क्या होगा? Wiz Bill Box इंस्टॉल करें, साइन इन करें, और बिल वापस सिंक हो जाते हैं।
+
+Wiz Labs के और ऐप: Wiz Snap Notes, Wiz RingTask, Wiz PDF Master, Wiz Photo Fit, Wiz DNS Changer."""
+
+# locale: title, short, full (None = Sonnet translates), keywords to use in the full text
+L = {
+ "en-US": ("Wiz Bill Box: Warranty Tracker",
+           "Keep bills & receipts in your own Google Drive. Reminders before warranty ends.",
+           EN_FULL, "warranty tracker, bill organizer, receipt organizer, warranty reminder, tire warranty, jewelry bill"),
+ "hi-IN": ("Wiz Bill Box: वारंटी और बिल",
+           "बिल और रसीदें अपने Google Drive में रखें। वारंटी खत्म होने से पहले रिमाइंडर।",
+           HI_FULL, "वारंटी, बिल, रसीद, वारंटी रिमाइंडर, टायर वारंटी, ज्वेलरी बिल"),
+ "es-419": ("Wiz Bill Box: Garantías",
+           "Facturas y tickets en tu Google Drive. Aviso antes de que venza la garantía.",
+           None, "garantía, control de garantías, facturas, tickets de compra, recordatorio de garantía"),
+ "pt-BR": ("Wiz Bill Box: Garantia e Notas",
+           "Notas fiscais e recibos no seu Google Drive. Aviso antes da garantia vencer.",
+           None, "garantia, nota fiscal, recibos, controle de garantia, lembrete de garantia"),
+ "id":    ("Wiz Bill Box: Garansi & Struk",
+           "Simpan struk dan nota di Google Drive Anda. Pengingat sebelum garansi habis.",
+           None, "garansi, struk, nota, kartu garansi, pengingat garansi"),
+ "ar":    ("Wiz Bill Box: الضمان والفواتير",
+           "احفظ الفواتير والإيصالات في Google Drive الخاص بك. تذكير قبل انتهاء الضمان.",
+           None, "الضمان, الفواتير, الإيصالات, بطاقة الضمان, تذكير الضمان"),
+ "ru-RU": ("Wiz Bill Box: Гарантии и чеки",
+           "Храните чеки и счета в своём Google Диске. Напоминание до конца гарантии.",
+           None, "гарантия, чеки, гарантийный талон, хранение чеков, напоминание о гарантии"),
+ "tr-TR": ("Wiz Bill Box: Garanti Takibi",
+           "Fatura ve fişleri Google Drive'ınızda saklayın. Garanti bitmeden hatırlatma.",
+           None, "garanti takibi, fatura, fiş, garanti belgesi, garanti hatırlatma"),
+ "vi":    ("Wiz Bill Box: Quản lý bảo hành",
+           "Lưu hóa đơn và biên lai vào Google Drive của bạn. Nhắc trước khi hết bảo hành.",
+           None, "bảo hành, hóa đơn, biên lai, phiếu bảo hành, nhắc bảo hành"),
+ "fr-FR": ("Wiz Bill Box: Suivi garanties",
+           "Factures et tickets dans votre Google Drive. Rappel avant la fin de garantie.",
+           None, "garantie, factures, tickets de caisse, suivi de garantie, rappel de garantie"),
+ "de-DE": ("Wiz Bill Box: Garantie-Manager",
+           "Belege und Rechnungen in deinem Google Drive. Erinnerung vor Ende der Garantie.",
+           None, "Garantie, Belege, Rechnungen, Kassenbon, Garantie-Erinnerung"),
+ "bn-BD": ("Wiz Bill Box: ওয়ারেন্টি ও বিল",
+           "বিল ও রসিদ নিজের Google Drive-এ রাখুন। ওয়ারেন্টি শেষের আগে রিমাইন্ডার।",
+           None, "ওয়ারেন্টি, বিল, রসিদ, ওয়ারেন্টি কার্ড, ওয়ারেন্টি রিমাইন্ডার"),
+}
+# Copies (same text): en-US -> en-AU, en-CA; en-IN and en-GB = en-US with tire->tyre, Jewelry->Jewellery; es-419 -> es-ES, es-US; pt-BR -> pt-PT; fr-FR -> fr-CA
+
+from full_texts import FULL, NOTES
+L = {k: (v[0], v[1], v[2] if v[2] is not None else FULL[k], v[3]) for k, v in L.items()}
+
+
+def copies():
+    """Every shipped locale folder: (folder, source locale, transform)."""
+    uk = lambda t: t.replace("tire", "tyre").replace("Jewelry", "Jewellery").replace("jewelry", "jewellery")
+    same = lambda t: t
+    out = [(k, k, same) for k in L]
+    out += [("en-AU", "en-US", same), ("en-CA", "en-US", same), ("en-IN", "en-US", uk), ("en-GB", "en-US", uk),
+            ("es-ES", "es-419", same), ("es-US", "es-419", same), ("pt-PT", "pt-BR", same), ("fr-CA", "fr-FR", same)]
+    return out
+
+
+BANNED = ["best", "#1", "top ", "free", "new ", "sale", "no ads", "gratis", "grátis", "gratuit", "kostenlos", "ücretsiz", "miễn phí", "бесплатн", "مجان", "मुफ़्त", "मुफ्त"]
+
+def main():
+    bad = 0
+    print(f"| Locale | Title (30) | Short (80) | Full (4000) |\n|---|---|---|---|")
+    for loc, (t, s, f, _) in L.items():
+        for name, v in (("title", t), ("short", s), ("full", f)):
+            if v is None:
+                continue
+            if unicodedata.normalize("NFC", v) != v:
+                print(f"{loc} {name}: not NFC"); bad += 1
+            if len(v) > LIMITS[name]:
+                print(f"{loc} {name}: {len(v)} > {LIMITS[name]}"); bad += 1
+            if name in ("title", "short"):
+                for w in BANNED:
+                    if w in v.lower():
+                        print(f"{loc} {name}: banned word '{w}'"); bad += 1
+        n = NOTES[loc]
+        if len(n) > LIMITS["notes"]: print(f"{loc} notes: {len(n)} > 500"); bad += 1
+        print(f"| {loc} | {len(t)} | {len(s)} | {len(f)} | {len(n)} |")
+    sys.exit(1 if bad else 0)
+
+if __name__ == "__main__":
+    main()

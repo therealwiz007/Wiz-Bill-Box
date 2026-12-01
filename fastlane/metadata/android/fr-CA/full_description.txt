@@ -1,0 +1,43 @@
+Suivi de garanties et rangement de factures pour Android. Wiz Bill Box garde chaque facture, ticket de caisse et carte de garantie dans votre propre Google Drive, et vous prévient avant la fin de la garantie.
+
+Le lave-linge tombe en panne et la facture a disparu ? Photographiez-la une fois : elle sera prête pour la garantie, le retour ou les impôts.
+
+SUIVI DE GARANTIE
+• Garanties en cours, bientôt finies et terminées d'un coup d'œil
+• Rappel de garantie 30, 7 et 1 jour avant la fin (vous choisissez)
+• Garantie de 6 mois à 5 ans, ou date personnalisée
+
+FACTURES ET TICKETS
+• Photographiez la facture, choisissez des photos ou ajoutez un PDF
+• Magasin, produit et date suffisent ; ajoutez montant, numéro, paiement, catégorie et notes si vous voulez
+• Écrivez les conditions de garantie avec vos mots, par exemple « 5 ans ou 50 000 km »
+
+LES BONNES INFOS POUR CHAQUE ACHAT
+• Pneus et pièces : immatriculation, position du pneu, marque, dimension, kilométrage et date de pose
+• Téléphones et électronique : marque, modèle, numéro de série ou IMEI
+• Bijoux : métal, titre, poids et numéro de poinçon (HUID)
+• Toutes les factures d'un même véhicule réunies
+
+VOTRE GOOGLE DRIVE, VOS DONNÉES
+• Chaque facture est rangée dans Mon Drive › Wiz Bill Box
+• L'appli ne voit que les fichiers qu'elle a créés (accès drive.file de Google)
+• Connectez-vous sur un nouveau téléphone, tout revient
+• Fonctionne hors connexion et envoie plus tard
+• Essayez sans vous connecter
+
+RETROUVEZ VITE UNE FACTURE
+• Recherche par magasin, produit, numéro ou notes
+• 14 catégories ; tri par date, montant ou magasin
+• Export de toutes les factures en CSV
+• Mode sombre, hindi et deux volets sur tablette
+
+COMMENT ÇA MARCHE
+1. Connectez-vous avec Google (ou commencez sans compte).
+2. Photographiez la facture et choisissez la garantie.
+3. Wiz Bill Box vous prévient avant la fin.
+
+QUESTIONS
+Où sont mes factures ? Dans votre Google Drive, dossier Wiz Bill Box. Wiz Labs n'a pas de serveur et ne garde aucune copie.
+Faut-il un compte Wiz Labs ? Non, votre compte Google suffit.
+
+Wiz Labs: Wiz Snap Notes, Wiz RingTask, Wiz PDF Master, Wiz Photo Fit, Wiz DNS Changer.
