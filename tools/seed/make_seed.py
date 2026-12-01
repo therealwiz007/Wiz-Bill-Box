@@ -8,7 +8,7 @@ Usage: python3 tools/seed/make_seed.py <out-dir> [--today YYYY-MM-DD]
 """
 import json, os, subprocess, sys, uuid, datetime, shutil, html, hashlib
 
-CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+CHROME = next((c for c in ["/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "C:/Program Files/Google/Chrome/Application/chrome.exe"] if os.path.exists(c)), "chrome")
 out = sys.argv[1]
 today = datetime.date.fromisoformat(sys.argv[sys.argv.index("--today") + 1]) if "--today" in sys.argv else datetime.date.today()
 os.makedirs(out + "/photos", exist_ok=True); os.makedirs(out + "/docs", exist_ok=True)
@@ -25,6 +25,18 @@ BILLS = [
      [("Samsung WW70T Front Load", 1, 28490)], True),
  ("mixer","Bajaj Store",      "Bajaj Rex 500W Mixer Grinder", -360, 3290, "BJ-25-40552", "APPLIANCES", "CASH",      4, "", "",
      [("Bajaj Rex 500W", 1, 3290)], True),
+ ("tyre", "Apollo Tyres dealer", "Front tyre (195/55 R16)", -16, 5600, "AT-26-33102", "VEHICLE", "UPI", 365*5-16, "29AAFCA7777T1ZV", "Wheel alignment done.",
+     [("Apollo Alnac 195/55 R16", 1, 5600)], True,
+     {"warrantyTerms": "5 years or 50,000 km", "details": {"vehicleNo": "MH 12 AB 1234", "partType": "TYRE", "tyrePosition": "FRONT_LEFT", "brand": "Apollo", "size": "195/55 R16", "odometerKm": "42180", "fittedOn": "@-16"}}),
+ ("tyre2", "Apollo Tyres dealer", "Front tyre, right (195/55 R16)", -16, 5600, "AT-26-33103", "VEHICLE", "UPI", 365*5-16, "", "",
+     [("Apollo Alnac 195/55 R16", 1, 5600)], False,
+     {"warrantyTerms": "5 years or 50,000 km", "details": {"vehicleNo": "MH12AB1234", "partType": "TYRE", "tyrePosition": "FRONT_RIGHT", "brand": "Apollo", "size": "195/55 R16", "odometerKm": "42180", "fittedOn": "@-16"}}),
+ ("gold", "Tanishq", "Gold chain 22K", -40, 78450, "TQ-26-90412", "JEWELLERY", "CARD", None, "29AAACT1234J1Z6", "",
+     [("Gold chain 22K 10.500 g", 1, 78450)], False,
+     {"warrantyTerms": "Lifetime free cleaning", "details": {"item": "Gold chain", "metal": "GOLD", "purity": "22K", "weightG": "10.500", "huid": "A1B2C3"}}),
+ ("mob", "Reliance Digital", "Samsung Galaxy S24", -60, 74999, "RD-26-44120", "PHONES", "EMI", 365-60, "27AABCR5678K1ZQ", "Screen guard fitted.",
+     [("Samsung Galaxy S24 256GB", 1, 74999)], False,
+     {"warrantyTerms": "1 year brand warranty", "details": {"brand": "Samsung", "model": "Galaxy S24", "serial": "356938035643809"}}),
  ("phone","iPlanet",          "iPhone 15 128 GB",           -727, 69900, "IP-24-90113", "ELECTRONICS", "EMI",        -26, "29AAKCI9012L1ZV", "AppleCare not taken.",
      [("iPhone 15 128GB Blue", 1, 69900)], False),
  ("fryer","Vijay Sales",      "Havells Prolife Air Fryer",   -192, 7490, "VS-26-11870", "APPLIANCES", "UPI",         365-192, "27AAACV3456D1Z2", "",
@@ -50,7 +62,7 @@ hr{border:0;border-top:2px dashed #999;margin:18px 0}.row{display:flex;justify-c
 .t{font-weight:700;font-size:32px}.s{font-size:19px;color:#666}
 """
 def receipt_html(b, rot):
-    key, store, product, off, amt, inv, cat, pay, w, gst, notes, items, photo = b
+    key, store, product, off, amt, inv, cat, pay, w, gst, notes, items, photo = b[:13]
     rows = "".join(f"<div class='row'><span>{html.escape(n)}{' x%d'%q if q>1 else ''}</span><span>{p*q:,.2f}</span></div>" for n,q,p in items)
     return f"""<html><head><meta charset='utf-8'><style>{CSS.replace('ROT', str(rot))}</style></head><body><div class='r'>
 <h1>{html.escape(store.upper())}</h1><div class='c'>Tax Invoice · GST included</div>{f"<div class='c'>GSTIN {gst}</div>" if gst else ''}
@@ -62,19 +74,21 @@ def chrome(args): subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--
 
 bills = []; now = int(datetime.datetime.now().timestamp() * 1000)
 for i, b in enumerate(BILLS):
-    key, store, product, off, amt, inv, cat, pay, w, gst, notes, items, photo = b
+    key, store, product, off, amt, inv, cat, pay, w, gst, notes, items, photo = b[:13]
+    extra = b[13] if len(b) > 13 else {}
     bid = uid("bill-" + key); photos = []; files = []
     if photo:
         pid = uid("photo-" + key)
-        h = f"{tmp}/{key}.html"; open(h, "w").write(receipt_html(b, [-2.5, 1.8, -1.2, 2.2][i % 4]))
+        h = f"{tmp}/{key}.html"; open(h, "w", encoding="utf-8").write(receipt_html(b, [-2.5, 1.8, -1.2, 2.2][i % 4]))
         png = f"{tmp}/{key}.png"
         chrome([f"--screenshot={png}", "--window-size=1200,1600", "file://" + h])
-        subprocess.run(["sips", "-s", "format", "jpeg", "-s", "formatOptions", "80", png, "--out", f"{out}/photos/{pid}.jpg"], check=True, capture_output=True)
+        from PIL import Image
+        Image.open(png).convert("RGB").save(f"{out}/photos/{pid}.jpg", quality=80)
         photos.append({"id": pid, "driveId": "demo-" + pid, "localName": pid + ".jpg"})
     if key == "pdf":
         fid = uid("file-" + key)
         h = f"{tmp}/{key}.html"
-        open(h, "w").write(f"""<html><head><meta charset='utf-8'><style>body{{font-family:Helvetica,Arial,sans-serif;margin:48px;color:#222}}
+        open(h, "w", encoding="utf-8").write(f"""<html><head><meta charset='utf-8'><style>body{{font-family:Helvetica,Arial,sans-serif;margin:48px;color:#222}}
 h1{{color:#232f3e;margin:0}}table{{width:100%;border-collapse:collapse;margin-top:24px}}td,th{{border-bottom:1px solid #ddd;padding:10px;text-align:left}}</style></head><body>
 <h1>Tax Invoice</h1><p>Sold by: Appario Retail Pvt Ltd · GSTIN {gst}<br>Invoice No: {inv} · Date: {d(off)}</p>
 <table><tr><th>Item</th><th>Qty</th><th>Amount</th></tr><tr><td>{html.escape(product)}</td><td>1</td><td>₹{amt:,.2f}</td></tr>
@@ -87,11 +101,12 @@ h1{{color:#232f3e;margin:0}}table{{width:100%;border-collapse:collapse;margin-to
         "amount": amt, "invoiceNumber": inv, "category": cat, "paymentMode": pay,
         "warrantyUntil": d(w) if w is not None else None, "gstin": gst, "notes": notes,
         "createdAt": created, "updatedAt": created, "photos": photos, **({"files": files} if files else {}),
+        **({"warrantyTerms": extra["warrantyTerms"], "details": {k: (d(int(v[1:])) if v.startswith("@") else v) for k, v in extra["details"].items()}} if extra else {}),
         "driveFolderId": "demo-f-" + key, "driveJsonId": "demo-j-" + key, "dirty": False,
     })
 data = {"version": 1, "theme": "SYSTEM", "account": {"email": "riya.sharma@gmail.com", "name": "Riya Sharma"}, "rootFolderId": "demo-root",
         "lastSyncAt": now - 120_000, "warrantyReminderDays": 30, "skippedSignIn": False, "pendingDeletes": [], "bills": bills}
-json.dump(data, open(out + "/bills.json", "w"), ensure_ascii=False)
+json.dump(data, open(out + "/bills.json", "w", encoding="utf-8"), ensure_ascii=False)
 open(out + "/demo-mode", "w").write("1")
 shutil.rmtree(tmp)
 print("seed ready:", out, len(bills), "bills")

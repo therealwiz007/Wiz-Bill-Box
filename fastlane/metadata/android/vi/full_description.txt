@@ -1,0 +1,43 @@
+Quản lý bảo hành và lưu hóa đơn cho Android. Wiz Bill Box lưu mọi hóa đơn, biên lai và phiếu bảo hành trong Google Drive của chính bạn, rồi nhắc trước khi hết bảo hành.
+
+Máy giặt hỏng mà mất hóa đơn? Chụp hóa đơn một lần, bạn sẽ có sẵn để bảo hành, đổi trả hoặc khai thuế.
+
+NHẮC BẢO HÀNH
+• Bảo hành còn hạn, sắp hết và đã hết trong một cái nhìn
+• Nhắc bảo hành trước 30, 7 và 1 ngày (bạn chọn)
+• Bảo hành từ 6 tháng đến 5 năm, hoặc ngày tự chọn
+
+HÓA ĐƠN VÀ BIÊN LAI
+• Chụp hóa đơn bằng camera, chọn ảnh từ thư viện hoặc thêm hóa đơn PDF
+• Chỉ cần cửa hàng, sản phẩm và ngày; thêm số tiền, số hóa đơn, cách thanh toán, danh mục và ghi chú nếu muốn
+• Ghi điều kiện bảo hành theo cách của bạn, ví dụ "5 năm hoặc 50.000 km"
+
+THÔNG TIN ĐÚNG CHO TỪNG MÓN ĐỒ
+• Lốp và phụ tùng: biển số, vị trí lốp, hãng, kích cỡ, số km và ngày lắp
+• Điện thoại và đồ điện tử: hãng, kiểu máy, số sê-ri hoặc IMEI
+• Trang sức: kim loại, tuổi vàng, trọng lượng và số dấu kiểm định (HUID)
+• Mọi hóa đơn của một xe nằm cùng nhau
+
+GOOGLE DRIVE CỦA BẠN, DỮ LIỆU CỦA BẠN
+• Mỗi hóa đơn lưu trong Drive của tôi › Wiz Bill Box
+• Ứng dụng chỉ thấy tệp do nó tạo (quyền drive.file của Google)
+• Đăng nhập trên điện thoại mới, mọi thứ trở lại
+• Hoạt động ngoại tuyến, tải lên khi có mạng
+• Dùng thử không cần đăng nhập
+
+TÌM HÓA ĐƠN NHANH
+• Tìm theo cửa hàng, sản phẩm, số hóa đơn hoặc ghi chú
+• 14 danh mục; sắp xếp theo ngày, số tiền hoặc cửa hàng
+• Xuất tất cả ra tệp CSV
+• Chế độ tối, tiếng Hindi và giao diện hai khung trên máy tính bảng
+
+CÁCH HOẠT ĐỘNG
+1. Đăng nhập Google (hoặc bắt đầu không cần tài khoản).
+2. Chụp hóa đơn và chọn thời hạn bảo hành.
+3. Wiz Bill Box nhắc bạn trước khi hết bảo hành.
+
+HỎI ĐÁP
+Hóa đơn của tôi lưu ở đâu? Trong Google Drive của bạn, thư mục Wiz Bill Box. Wiz Labs không có máy chủ và không giữ bản sao.
+Có cần tài khoản Wiz Labs không? Không, tài khoản Google là đủ.
+
+Wiz Labs: Wiz Snap Notes, Wiz RingTask, Wiz PDF Master, Wiz Photo Fit, Wiz DNS Changer.

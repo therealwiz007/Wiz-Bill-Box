@@ -1,0 +1,43 @@
+Control de garantías y organizador de facturas para Android. Wiz Bill Box guarda cada factura, ticket y garantía en tu propio Google Drive y te avisa antes de que venza la garantía.
+
+¿Se averió la lavadora y no encuentras la factura? Fotografía el comprobante una vez y lo tendrás para el reclamo de garantía, la devolución o los impuestos.
+
+CONTROL DE GARANTÍAS
+• Garantías vigentes, por vencer y vencidas de un vistazo
+• Recordatorio de garantía 30, 7 y 1 día antes del vencimiento (tú eliges)
+• Garantía de 6 meses a 5 años, o una fecha propia
+
+FACTURAS Y TICKETS DE COMPRA
+• Fotografía la factura, elige fotos de la galería o agrega una factura en PDF
+• Solo necesitas tienda, producto y fecha; agrega monto, número de factura, forma de pago, categoría y notas si quieres
+• Escribe las condiciones de la garantía con tus palabras, por ejemplo "5 años o 50.000 km"
+
+LOS DATOS CORRECTOS EN CADA COMPRA
+• Neumáticos y repuestos: patente, posición del neumático, marca, medida, kilometraje y fecha de montaje
+• Celulares y electrónicos: marca, modelo y número de serie o IMEI
+• Joyas: metal, pureza, peso y número de sello (HUID)
+• Todas las facturas de un mismo vehículo juntas
+
+TU GOOGLE DRIVE, TUS DATOS
+• Cada factura se guarda en Mi unidad › Wiz Bill Box
+• La app solo ve los archivos que ella creó (acceso drive.file de Google)
+• Inicia sesión en un teléfono nuevo y todo vuelve
+• Funciona sin conexión; se sube cuando vuelve internet
+• Pruébala sin iniciar sesión
+
+ENCUENTRA CUALQUIER FACTURA
+• Busca por tienda, producto, número de factura o notas
+• 14 categorías, orden por fecha, monto o tienda
+• Exporta todo a un archivo CSV
+• Modo oscuro, hindi y diseño de dos paneles en tablets
+
+CÓMO FUNCIONA
+1. Inicia sesión con Google (o empieza sin cuenta).
+2. Fotografía la factura y elige la garantía.
+3. Wiz Bill Box te recuerda antes de que venza.
+
+PREGUNTAS
+¿Dónde se guardan mis facturas? En tu Google Drive, carpeta Wiz Bill Box. Wiz Labs no tiene servidor ni guarda copias.
+¿Necesito una cuenta de Wiz Labs? No, basta tu cuenta de Google.
+
+Wiz Labs: Wiz Snap Notes, Wiz RingTask, Wiz PDF Master, Wiz Photo Fit, Wiz DNS Changer.

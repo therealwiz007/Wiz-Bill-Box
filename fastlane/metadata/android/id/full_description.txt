@@ -1,0 +1,43 @@
+Pencatat garansi dan pengatur struk untuk Android. Wiz Bill Box menyimpan setiap struk, nota, dan kartu garansi di Google Drive Anda sendiri, lalu mengingatkan sebelum garansi habis.
+
+Mesin cuci rusak tetapi struknya hilang? Foto nota sekali saja, dan nota itu siap untuk klaim garansi, retur, atau pajak.
+
+PENGINGAT GARANSI
+• Garansi aktif, hampir habis, dan sudah habis terlihat sekilas
+• Pengingat garansi 30, 7, dan 1 hari sebelum habis (Anda yang memilih)
+• Garansi 6 bulan sampai 5 tahun, atau tanggal sendiri
+
+STRUK DAN NOTA
+• Foto struk dengan kamera, pilih dari galeri, atau tambahkan nota PDF
+• Cukup isi toko, produk, dan tanggal; tambahkan jumlah, nomor nota, cara bayar, kategori, dan catatan bila perlu
+• Tulis syarat garansi dengan kata Anda sendiri, misalnya "5 tahun atau 50.000 km"
+
+DATA YANG TEPAT UNTUK SETIAP PEMBELIAN
+• Ban dan suku cadang: nomor kendaraan, posisi ban, merek, ukuran, jarak tempuh, dan tanggal pemasangan
+• Ponsel dan elektronik: merek, model, dan nomor seri atau IMEI
+• Perhiasan: logam, kadar, berat, dan nomor hallmark (HUID)
+• Semua nota satu kendaraan terkumpul
+
+GOOGLE DRIVE ANDA, DATA ANDA
+• Setiap nota disimpan di Drive Saya › Wiz Bill Box
+• Aplikasi hanya melihat file buatannya sendiri (akses drive.file Google)
+• Masuk di ponsel baru, semua nota kembali
+• Bekerja offline, mengunggah saat online
+• Coba tanpa masuk akun
+
+TEMUKAN NOTA APA PUN
+• Cari berdasarkan toko, produk, nomor nota, atau catatan
+• 14 kategori; urutkan menurut tanggal, jumlah, atau toko
+• Ekspor semua ke file CSV
+• Mode gelap, bahasa Hindi, dan tata letak dua panel di tablet
+
+CARA KERJA
+1. Masuk dengan Google (atau mulai tanpa akun).
+2. Foto nota dan pilih masa garansi.
+3. Wiz Bill Box mengingatkan sebelum garansi habis.
+
+TANYA JAWAB
+Di mana struk saya disimpan? Di Google Drive Anda, folder Wiz Bill Box. Wiz Labs tidak punya server dan tidak menyimpan salinan.
+Perlu akun Wiz Labs? Tidak, akun Google sudah cukup.
+
+Wiz Labs: Wiz Snap Notes, Wiz RingTask, Wiz PDF Master, Wiz Photo Fit, Wiz DNS Changer.
