@@ -81,6 +81,7 @@ import com.wizlabs.billbox.ui.Icons
 import com.wizlabs.billbox.ui.anim.WizBackHandler
 import com.wizlabs.billbox.ui.anim.enterUp
 import com.wizlabs.billbox.ui.motion.rememberWizFeel
+import com.wizlabs.billbox.ui.motion.WizSettings
 import com.wizlabs.billbox.ui.components.IconBadge
 import com.wizlabs.billbox.ui.components.Overline
 import com.wizlabs.billbox.ui.components.PrimaryButton
@@ -276,6 +277,20 @@ fun SettingsScreen(
                 }
             }
 
+            // ---- Sound and touch ----
+            Overline(stringResource(R.string.sec_feel), Modifier.padding(top = 8.dp))
+            WizCard(Modifier.enterUp(6)) {
+                SwitchRow(stringResource(R.string.sounds_switch), WizSettings.sounds, stringResource(R.string.sounds_body)) { on ->
+                    WizSettings.setSounds(context, on); if (on) haptics.toggle(true)
+                }
+                SwitchRow(stringResource(R.string.vibration_switch), WizSettings.vibration, stringResource(R.string.vibration_body)) { on ->
+                    WizSettings.setVibration(context, on); if (on) haptics.haptic(com.wizlabs.billbox.engine.Hap.CLICK)
+                }
+                SwitchRow(stringResource(R.string.show_mascot), WizSettings.showMascot, stringResource(R.string.show_mascot_body)) { on ->
+                    WizSettings.setShowMascot(context, on); haptics.tick()
+                }
+            }
+
             // ---- Appearance ----
             Overline(stringResource(R.string.sec_appearance), Modifier.padding(top = 8.dp))
             WizCard(Modifier.enterUp(6)) {
@@ -288,6 +303,17 @@ fun SettingsScreen(
 
             // ---- About ----
             Overline(stringResource(R.string.sec_about), Modifier.padding(top = 8.dp))
+            WizCard(Modifier.enterUp(7), onClick = {
+                val pkg = context.packageName
+                runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=$pkg"))) }
+                    .recoverCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://play.google.com/store/apps/details?id=$pkg"))) }
+            }) {
+                Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.heightIn(min = 32.dp)) {
+                    Icon(Icons.Rounded.Star, null, tint = c.accentInk)
+                    Spacer(Modifier.width(10.dp))
+                    Text(stringResource(R.string.rate_app), style = MaterialTheme.typography.titleSmall, color = c.text, modifier = Modifier.weight(1f))
+                }
+            }
             WizCard(Modifier.enterUp(7), onClick = onPrivacy) {
                 Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.heightIn(min = 32.dp)) {
                     Icon(Icons.Rounded.Policy, null, tint = c.accentInk)
@@ -319,10 +345,13 @@ fun SettingsScreen(
 }
 
 @Composable
-private fun SwitchRow(label: String, checked: Boolean, onChange: (Boolean) -> Unit) {
+private fun SwitchRow(label: String, checked: Boolean, body: String? = null, onChange: (Boolean) -> Unit) {
     val c = Wiz.c
     Row(Modifier.fillMaxWidth().heightIn(min = 48.dp), verticalAlignment = Alignment.CenterVertically) {
-        Text(label, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge, color = c.text)
+        Column(Modifier.weight(1f).padding(vertical = 4.dp)) {
+            Text(label, style = MaterialTheme.typography.bodyLarge, color = c.text)
+            if (body != null) Text(body, style = MaterialTheme.typography.bodySmall, color = c.muted)
+        }
         Switch(checked, onChange, colors = SwitchDefaults.colors(checkedTrackColor = c.accent, checkedThumbColor = c.onAccent, uncheckedTrackColor = c.surface2, uncheckedBorderColor = c.line, uncheckedThumbColor = c.muted))
     }
 }

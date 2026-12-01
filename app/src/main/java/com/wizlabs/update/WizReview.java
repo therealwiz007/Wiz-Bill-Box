@@ -37,16 +37,25 @@ public final class WizReview {
     }
 
     public static void maybeAsk(final Activity activity, int minEvents, int minActiveDays, boolean updateUiShownThisProcess) {
+        maybeAsk(activity, minEvents, minActiveDays, updateUiShownThisProcess, false);
+    }
+
+    /** [debug] = true: Play's FakeReviewManager and no age / event gate (the update-card rule still holds), so the flow can be checked on an emulator. */
+    public static void maybeAsk(final Activity activity, int minEvents, int minActiveDays, boolean updateUiShownThisProcess, boolean debug) {
         if (inFlight || activity == null || activity.isFinishing() || activity.isDestroyed()) return;
         try {
             final Context app = activity.getApplicationContext();
             final ReviewPrefs prefs = new ReviewPrefs(app);
             long now = System.currentTimeMillis();
             long installedAt = app.getPackageManager().getPackageInfo(app.getPackageName(), 0).firstInstallTime;
-            if (!ReviewPolicy.shouldAsk(now, installedAt, prefs.events(), prefs.activeDays(), minEvents, minActiveDays,
-                    prefs.lastAskAt(), prefs.asks(), updateUiShownThisProcess)) return;
+            boolean ok = debug ? !updateUiShownThisProcess
+                    : ReviewPolicy.shouldAsk(now, installedAt, prefs.events(), prefs.activeDays(), minEvents, minActiveDays,
+                            prefs.lastAskAt(), prefs.asks(), updateUiShownThisProcess);
+            if (!ok) return;
             inFlight = true;
-            final ReviewManager rm = ReviewManagerFactory.create(app);
+            final ReviewManager rm = debug
+                    ? new com.google.android.play.core.review.testing.FakeReviewManager(app)
+                    : ReviewManagerFactory.create(app);
             rm.requestReviewFlow().addOnCompleteListener(req -> {
                 if (!req.isSuccessful() || activity.isFinishing() || activity.isDestroyed()) { inFlight = false; return; }
                 ReviewInfo info = req.getResult();

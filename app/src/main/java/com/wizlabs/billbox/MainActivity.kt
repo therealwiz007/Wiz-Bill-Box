@@ -122,6 +122,7 @@ class MainActivity : ComponentActivity() {
         }
         AdsSetup.install(applicationContext)
         update = createWizUpdate(this)
+        BillUi.hideCard = { update?.hideCard() }
         openFrom(intent)
         window.decorView.post { reportFullyDrawn() }
     }
@@ -232,7 +233,17 @@ private fun App(vm: AppViewModel) {
     // A restore that found bills: Tally is surprised.
     LaunchedEffect(sync) { val st = sync; if (st is SyncState.Done && st.restored > 0) toast = TallyBrain.decide(com.wizlabs.billbox.engine.TallyContext(bills = st.restored, signedIn = true, justRestored = true)) }
     LaunchedEffect(toast) { if (toast != null) { delay(2400); toast = null } }
-    BillUi.busy = showWelcome || route == "new" || route.startsWith("edit:")
+    // Rating prompt (PLAN §10): ~600 ms after a real save lands; Play decides whether anything shows. Never with the update card.
+    val activity = androidx.compose.ui.platform.LocalContext.current as? Activity
+    LaunchedEffect(toast) {
+        val m = toast ?: return@LaunchedEffect
+        if (m.line == Line.Restored) return@LaunchedEffect
+        com.wizlabs.update.WizReview.event(activity ?: return@LaunchedEffect, "bill_saved")
+        delay(600)
+        com.wizlabs.update.WizReview.maybeAsk(activity, 5, 3, WizUpdate.wasShownThisProcess(), BuildConfig.DEBUG)
+    }
+    BillUi.busy = showWelcome || route != "home"
+    LaunchedEffect(route) { if (route != "home") BillUi.hideCard?.invoke() }
 
     val knownStores = remember(data.bills) { data.bills.map { it.store }.distinct().sorted() }
 
@@ -264,7 +275,7 @@ private fun App(vm: AppViewModel) {
                                 r.startsWith("detail:") -> {
                                     val b = data.bills.find { it.id == r.removePrefix("detail:") }
                                     if (b == null) LaunchedEffect(Unit) { route = "home" }
-                                    else BillDetail(vm, b, data, onBack = { route = "home" }, onEdit = { route = "edit:${b.id}" })
+                                    else BillDetail(vm, b, data, onBack = { route = "home" }, onEdit = { route = "edit:${b.id}" }, onOpenBill = { route = "detail:${it.id}" })
                                 }
                                 wide -> TwoPane(vm, data, sync, listState, selectedId, onSelect = { selectedId = it }, onRoute = { route = it })
                                 else -> HomeScaffold(vm, data, sync, listState, onOpen = { route = "detail:${it.id}" }, onAdd = { route = "new" }, onSettings = { route = "settings" })
@@ -292,7 +303,7 @@ private fun TwoPane(
         }
         Box(Modifier.weight(0.6f).fillMaxSize().border(1.dp, c.line)) {
             val b = data.bills.find { it.id == selectedId }
-            if (b != null) BillDetail(vm, b, data, onBack = { onSelect(null) }, onEdit = { onRoute("edit:${b.id}") }, showBack = false)
+            if (b != null) BillDetail(vm, b, data, onBack = { onSelect(null) }, onEdit = { onRoute("edit:${b.id}") }, showBack = false, onOpenBill = { onSelect(it.id) })
             else Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 EmptyState(
                     Mood(Expression.HAPPY, Action.STILL, null), stringResource(R.string.pick_bill_title), stringResource(R.string.pick_bill_body),

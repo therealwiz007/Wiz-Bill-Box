@@ -102,6 +102,10 @@ import com.wizlabs.billbox.model.BillFile
 import com.wizlabs.billbox.model.BillPhoto
 import com.wizlabs.billbox.model.Category
 import com.wizlabs.billbox.model.PaymentMode
+import com.wizlabs.billbox.model.DetailKey
+import com.wizlabs.billbox.model.DetailGroup
+import com.wizlabs.billbox.model.ItemDetails
+import com.wizlabs.billbox.engine.Slot
 import com.wizlabs.billbox.ui.Icons
 import com.wizlabs.billbox.ui.anim.Motion
 import com.wizlabs.billbox.ui.anim.enterUp
@@ -124,7 +128,17 @@ import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneOffset
 
-private enum class DateField { INVOICE, WARRANTY }
+private enum class DateField { INVOICE, WARRANTY, FITTED }
+
+/** Details to store: the category's own fields only, a part with no fitting date gets the invoice date. */
+internal fun cleanedDetails(category: Category?, raw: Map<String, String>, invoice: LocalDate): Map<String, String> {
+    var m = raw.toMutableMap()
+    m[DetailKey.VEHICLE_NO.key]?.let { m[DetailKey.VEHICLE_NO.key] = ItemDetails.cleanVehicleNo(it) }
+    m[DetailKey.WEIGHT_G.key]?.let { w -> ItemDetails.parseWeight(w)?.let { m[DetailKey.WEIGHT_G.key] = ItemDetails.weightText(it) } }
+    if (ItemDetails.groupOf(category) == DetailGroup.VEHICLE && !m[DetailKey.PART_TYPE.key].isNullOrEmpty() && m[DetailKey.FITTED_ON.key].isNullOrEmpty()) m[DetailKey.FITTED_ON.key] = invoice.toString()
+    if (m[DetailKey.PART_TYPE.key] != "TYRE") m.remove(DetailKey.TYRE_POSITION.key)
+    return ItemDetails.cleaned(category, m)
+}
 
 /** GSTIN is 15 characters: 2 digits, 5 letters, 4 digits, a letter, then 3 more. Checked loosely (length + charset). */
 internal fun gstinValid(s: String) = s.isEmpty() || (s.length == 15 && s.all { it.isLetterOrDigit() })
@@ -146,6 +160,9 @@ fun BillEditor(vm: AppViewModel, existing: Bill?, knownStores: List<String>, dat
     var gstin by rememberSaveable { mutableStateOf(existing?.gstin.orEmpty()) }
     var notes by rememberSaveable { mutableStateOf(existing?.notes.orEmpty()) }
     var detailsOpen by rememberSaveable { mutableStateOf(existing != null) }
+    var terms by rememberSaveable { mutableStateOf(existing?.warrantyTerms.orEmpty()) }
+    var itemDetails by rememberSaveable { mutableStateOf<Map<String, String>>(LinkedHashMap(existing?.details ?: emptyMap())) }
+    var itemOpen by rememberSaveable { mutableStateOf(existing?.details?.isNotEmpty() == true) }
     val photos = remember { mutableStateListOf<BillPhoto>().apply { addAll(existing?.photos.orEmpty()) } }
     val docs = remember { mutableStateListOf<BillFile>().apply { addAll(existing?.files.orEmpty()) } }
     val added = remember { mutableStateListOf<String>() } // files imported in this session, removed on cancel
@@ -211,7 +228,7 @@ fun BillEditor(vm: AppViewModel, existing: Bill?, knownStores: List<String>, dat
         existing != null && (store != existing.store || product != existing.product || date != existing.invoiceDate ||
             photos.toList() != existing.photos || docs.toList() != existing.files || notes != existing.notes || amount != amountText ||
             invoiceNo != existing.invoiceNumber || category != existing.category || payment != existing.paymentMode ||
-            warranty != existing.warrantyUntil || gstin != existing.gstin)
+            warranty != existing.warrantyUntil || gstin != existing.gstin || terms != existing.warrantyTerms || itemDetails != existing.details)
 
     fun cancel() {
         added.forEach { vm.photos.delete(it) }
@@ -223,18 +240,21 @@ fun BillEditor(vm: AppViewModel, existing: Bill?, knownStores: List<String>, dat
     val amountBad = amount.isNotBlank() && amountValue == null
     val gstBad = !gstinValid(gstin.trim())
     val required = store.isNotBlank() && product.isNotBlank()
-    val valid = required && !amountBad && !gstBad && importing == 0
+    val itemBad = !detailsValid(category, itemDetails)
+    val valid = required && !amountBad && !gstBad && !itemBad && importing == 0
 
     val haptics = rememberWizFeel()
     fun save() {
-        if (!valid) { showErrors = true; shake++; haptics.reject(); if (gstBad || amountBad) detailsOpen = true; return }
+        if (!valid) { showErrors = true; shake++; haptics.reject(); if (gstBad || amountBad) detailsOpen = true; if (itemBad) itemOpen = true; return }
         val base = existing ?: Bill(store = "", product = "", invoiceDate = date)
         val bill = base.copy(
             store = store.trim(), product = product.trim(), invoiceDate = date, amount = amountValue,
             invoiceNumber = invoiceNo.trim(), category = category, paymentMode = payment, warrantyUntil = warranty,
             gstin = gstin.trim().uppercase(), notes = notes.trim(), photos = photos.toList(), files = docs.toList(),
+            warrantyTerms = terms.trim().take(ItemDetails.TERMS_MAX), details = cleanedDetails(category, itemDetails, date),
         )
         vm.saveBill(bill)
+        haptics.play(Slot.BILL_SAVED)
         // First warranty save: ask once for permission to remind (Android 13+).
         if (warranty != null && !data.notifAsked) {
             vm.notifAsked()
@@ -356,6 +376,29 @@ fun BillEditor(vm: AppViewModel, existing: Bill?, knownStores: List<String>, dat
                 }
             }
 
+            // Item details (2.1.0): opens by itself when the category has fields
+            val group = ItemDetails.groupOf(category)
+            LaunchedEffect(group) { if (group != DetailGroup.NONE) itemOpen = true }
+            if (group != DetailGroup.NONE) {
+                val rot2 by androidx.compose.animation.core.animateFloatAsState(if (itemOpen) 90f else 0f, Motion.smooth(), label = "chev2")
+                Row(
+                    Modifier.fillMaxWidth().padding(top = 8.dp).heightIn(min = 48.dp).clip(RoundedCornerShape(12.dp)).clickable { itemOpen = !itemOpen },
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Overline(stringResource(R.string.sec_item_details), Modifier.weight(1f))
+                    Icon(Icons.Rounded.ChevronRight, null, tint = c.muted, modifier = Modifier.graphicsLayer { rotationZ = rot2 })
+                }
+                AnimatedVisibility(itemOpen, enter = fadeIn(tween(160)) + expandVertically(Motion.smooth()), exit = fadeOut(tween(100)) + shrinkVertically(Motion.smooth())) {
+                    WizCard {
+                        ItemDetailsFields(
+                            category, itemDetails, { k, v -> itemDetails = if (v.isEmpty()) itemDetails - k.key else itemDetails + (k.key to v) }, showErrors,
+                            fittedText = Fmt.date(ItemDetails.fittedOn(Bill(store = "", product = "", invoiceDate = date, details = itemDetails)) ?: date),
+                            onPickFitted = { datePicker = DateField.FITTED },
+                        )
+                    }
+                }
+            }
+
             // Warranty
             Overline(stringResource(R.string.sec_warranty), Modifier.padding(top = 8.dp))
             WizCard {
@@ -379,6 +422,10 @@ fun BillEditor(vm: AppViewModel, existing: Bill?, knownStores: List<String>, dat
                 }
             }
 
+            Field(
+                terms, { terms = it.take(ItemDetails.TERMS_MAX) }, stringResource(R.string.f_warranty_terms), singleLine = false, cap = KeyboardCapitalization.Sentences,
+                support = if (terms.isEmpty()) stringResource(R.string.f_warranty_terms_hint) else "${terms.length}/${ItemDetails.TERMS_MAX}",
+            )
             Field(notes, { notes = it }, stringResource(R.string.f_notes), singleLine = false, cap = KeyboardCapitalization.Sentences)
             Spacer(Modifier.height(24.dp).navigationBarsPadding())
         }
@@ -386,7 +433,7 @@ fun BillEditor(vm: AppViewModel, existing: Bill?, knownStores: List<String>, dat
     }
 
     datePicker?.let { which ->
-        val initial = if (which == DateField.INVOICE) date else (warranty ?: date.plusYears(1))
+        val initial = when (which) { DateField.INVOICE -> date; DateField.WARRANTY -> (warranty ?: date.plusYears(1)); DateField.FITTED -> ItemDetails.fittedOn(Bill(store = "", product = "", invoiceDate = date, details = itemDetails)) ?: date }
         val state = rememberDatePickerState(initialSelectedDateMillis = initial.atStartOfDay(ZoneOffset.UTC).toInstant().toEpochMilli())
         DatePickerDialog(
             onDismissRequest = { datePicker = null },
@@ -394,7 +441,7 @@ fun BillEditor(vm: AppViewModel, existing: Bill?, knownStores: List<String>, dat
                 TextButton(onClick = {
                     state.selectedDateMillis?.let { ms ->
                         val d = Instant.ofEpochMilli(ms).atZone(ZoneOffset.UTC).toLocalDate()
-                        if (which == DateField.INVOICE) date = d else warranty = d
+                        when (which) { DateField.INVOICE -> date = d; DateField.WARRANTY -> warranty = d; DateField.FITTED -> itemDetails = itemDetails + (DetailKey.FITTED_ON.key to d.toString()) }
                     }
                     datePicker = null
                 }) { Text(stringResource(R.string.ok)) }
@@ -439,7 +486,7 @@ private fun AddTile(icon: androidx.compose.ui.graphics.vector.ImageVector, label
     }
 }
 
-/** 12 categories as a 4 x 3 grid of tinted tiles. */
+/** 14 categories as a 4-wide grid of tinted tiles. */
 @Composable
 private fun CategoryGrid(selected: Category?, onPick: (Category) -> Unit) {
     val c = Wiz.c
@@ -462,6 +509,7 @@ private fun CategoryGrid(selected: Category?, onPick: (Category) -> Unit) {
                         Text(cat.label(), style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 0.sp), color = c.text, maxLines = 2, textAlign = androidx.compose.ui.text.style.TextAlign.Center, lineHeight = 12.sp)
                     }
                 }
+                repeat(4 - row.size) { Spacer(Modifier.weight(1f)) }
             }
         }
     }
@@ -469,7 +517,7 @@ private fun CategoryGrid(selected: Category?, onPick: (Category) -> Unit) {
 
 /** Label above, 52 dp tall box, 12 dp corners; mono for numbers. */
 @Composable
-private fun Field(
+internal fun Field(
     value: String, onChange: (String) -> Unit, label: String, modifier: Modifier = Modifier,
     error: Boolean = false, errorText: String = "", keyboard: KeyboardType = KeyboardType.Text, singleLine: Boolean = true,
     cap: KeyboardCapitalization = KeyboardCapitalization.None, mono: Boolean = false, support: String? = null,
@@ -493,7 +541,7 @@ private fun Field(
 }
 
 @Composable
-private fun DateBox(label: String, value: String, onClick: () -> Unit) {
+internal fun DateBox(label: String, value: String, onClick: () -> Unit) {
     val c = Wiz.c
     Column {
         Text(label, style = MaterialTheme.typography.labelLarge, color = c.muted, modifier = Modifier.padding(bottom = 4.dp))

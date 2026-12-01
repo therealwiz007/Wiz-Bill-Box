@@ -2,7 +2,6 @@ package com.wizlabs.update;
 
 import android.animation.ValueAnimator;
 import android.app.Activity;
-import android.app.Dialog;
 import android.content.Context;
 import android.content.res.ColorStateList;
 import android.graphics.Color;
@@ -31,65 +30,70 @@ final class UpdateUi {
     interface BarHost { int extraBottomPx(); }
 
     private final Activity activity;
-    private Dialog dialog;
+    private View card;
     private View bar;
 
     UpdateUi(Activity activity) { this.activity = activity; }
 
-    boolean dialogShowing() { return dialog != null && dialog.isShowing(); }
+    boolean dialogShowing() { return card != null && card.getParent() != null; }
     boolean barShowing() { return bar != null && bar.getParent() != null; }
 
-    /** Always cancelable: Back, a tap outside and "Later" all just close it. */
-    void showDialog(UpdatePalette pal, String appName, final Runnable onUpdate) {
+    /**
+     * PLAN §10: a slim card that slides up 12 dp at the bottom of the host's home screen (above the insets, 16 dp margins,
+     * surface colour + 1 dp line). Never a blocking dialog: "Later" or the swipe-free dismiss both just remove it.
+     */
+    void showDialog(UpdatePalette pal, String appName, final BarHost host, final Runnable onUpdate) {
+        View content = activity.findViewById(android.R.id.content);
+        if (!(content instanceof FrameLayout)) return;
         dismissDialog();
-        final Dialog d = new Dialog(activity);
-        d.requestWindowFeature(Window.FEATURE_NO_TITLE);
-        d.setCancelable(true);
-        d.setCanceledOnTouchOutside(true);
+        LinearLayout b = new LinearLayout(activity);
+        b.setOrientation(LinearLayout.HORIZONTAL);
+        b.setGravity(Gravity.CENTER_VERTICAL);
+        b.setPadding(dp(16), dp(10), dp(10), dp(10));
+        b.setBackground(rounded(pal.surface, pal.line, pal.cornerDp));
+        b.setElevation(dp(4));
+        b.setClickable(true);
 
-        LinearLayout card = new LinearLayout(activity);
-        card.setOrientation(LinearLayout.VERTICAL);
-        int pad = dp(24);
-        card.setPadding(pad, pad, pad, dp(16));
-        card.setBackground(rounded(pal.surface, pal.line, pal.cornerDp));
+        LinearLayout texts = new LinearLayout(activity);
+        texts.setOrientation(LinearLayout.VERTICAL);
+        TextView t1 = text(UpdateStrings.TITLE, 14, pal.text);
+        t1.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        texts.addView(t1);
+        texts.addView(text(UpdateStrings.BODY, 13, pal.muted));
+        texts.addView(text(UpdateStrings.BODY_HI, 12, pal.muted));
+        b.addView(texts, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
 
-        TextView title = text(UpdateStrings.TITLE, 18, pal.text);
-        title.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
-        card.addView(title);
-        TextView body = text(UpdateStrings.body(appName), 14, pal.text);
-        body.setPadding(0, dp(10), 0, 0);
-        card.addView(body);
-        TextView hi = text(UpdateStrings.BODY_HI, 14, pal.muted);
-        hi.setPadding(0, dp(4), 0, 0);
-        card.addView(hi);
-
-        LinearLayout row = new LinearLayout(activity);
-        row.setOrientation(LinearLayout.HORIZONTAL);
-        row.setGravity(Gravity.END | Gravity.CENTER_VERTICAL);
-        row.setPadding(0, dp(18), 0, 0);
         TextView later = button(UpdateStrings.LATER, pal.muted, Color.TRANSPARENT, pal.text);
-        later.setOnClickListener(v -> d.cancel());
+        later.setOnClickListener(v -> dismissDialog());
         TextView update = button(UpdateStrings.UPDATE, pal.onAccent, pal.accent, pal.onAccent);
-        update.setOnClickListener(v -> { d.dismiss(); onUpdate.run(); });
-        LinearLayout.LayoutParams gap = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(48));
-        gap.setMarginStart(dp(8));
-        row.addView(later, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(48)));
-        row.addView(update, gap);
-        card.addView(row);
+        update.setOnClickListener(v -> { dismissDialog(); onUpdate.run(); });
+        LinearLayout.LayoutParams lp2 = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(48));
+        lp2.setMarginStart(dp(4));
+        b.addView(later, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(48)));
+        b.addView(update, lp2);
 
-        d.setContentView(card);
-        Window w = d.getWindow();
-        if (w != null) {
-            w.setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
-            w.addFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND);
-            w.setDimAmount(0.45f);
-            w.setWindowAnimations(0);
-            int screen = activity.getResources().getDisplayMetrics().widthPixels;
-            w.setLayout(Math.min(dp(320), screen - dp(32)), ViewGroup.LayoutParams.WRAP_CONTENT);
+        final FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.BOTTOM);
+        lp.leftMargin = dp(16);
+        lp.rightMargin = dp(16);
+        lp.bottomMargin = dp(16) + systemBottom(activity.getWindow().getDecorView().getRootWindowInsets()) + host.extraBottomPx();
+        b.setOnApplyWindowInsetsListener((v, insets) -> {
+            int m = dp(16) + systemBottom(insets) + host.extraBottomPx();
+            ViewGroup.LayoutParams cur = v.getLayoutParams();
+            if (cur instanceof FrameLayout.LayoutParams && ((FrameLayout.LayoutParams) cur).bottomMargin != m) {
+                ((FrameLayout.LayoutParams) cur).bottomMargin = m;
+                v.setLayoutParams(cur);
+            }
+            return insets;
+        });
+        ((FrameLayout) content).addView(b, lp);
+        b.requestApplyInsets();
+        if (motionOn()) {
+            b.setAlpha(0f);
+            b.setTranslationY(dp(12));
+            b.animate().alpha(1f).translationY(0f).setDuration(220).start();
         }
-        if (motionOn()) { card.setAlpha(0f); card.animate().alpha(1f).setDuration(150).start(); }
-        dialog = d;
-        d.show();
+        card = b;
     }
 
     /** Bottom bar over the content, like a snackbar, clear of the navigation bar and keyboard. */
@@ -145,8 +149,8 @@ final class UpdateUi {
     }
 
     void dismissDialog() {
-        if (dialog != null) { try { dialog.dismiss(); } catch (RuntimeException ignored) { } }
-        dialog = null;
+        if (card != null && card.getParent() instanceof ViewGroup) ((ViewGroup) card.getParent()).removeView(card);
+        card = null;
     }
 
     void hideBar() {
