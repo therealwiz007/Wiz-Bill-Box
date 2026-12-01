@@ -1,16 +1,17 @@
-Warranty tracker and bill organizer for Android. Wiz Bill Box keeps every bill, receipt and warranty card in your own Google Drive, and reminds you before a warranty ends.
+Bill organizer for Android. Wiz Bill Box keeps every bill, receipt and warranty card in your own Google Drive, so you can find any of them in seconds.
 
 The washing machine stopped working and the bill is gone? Snap a bill once and it is there for the warranty claim, the return or the tax file.
 
-WARRANTY TRACKER
-• See active, expiring and expired warranties at a glance
-• Reminders 30, 7 and 1 day before a warranty ends (you choose which)
-• Warranty from 6 months to 5 years, or set a custom end date
-
-BILL AND RECEIPT ORGANIZER
+BILLS AND RECEIPTS
 • Snap a bill with the camera, pick photos from the gallery, or add a PDF bill
 • Store, product and date are all you need; add amount, invoice number, GSTIN, payment mode, category and notes if you like
 • Store names you used before are suggested as you type
+• Filter by 14 categories; sort by date, amount or store
+
+WARRANTY REMINDERS
+• See active, expiring and expired warranties at a glance
+• Reminders 30, 7 and 1 day before a warranty ends (you choose which)
+• Warranty from 6 months to 5 years, or set a custom end date
 • Write the warranty terms in your own words, for example "5 years or 50,000 km"
 
 THE RIGHT DETAILS FOR EVERY PURCHASE
@@ -28,14 +29,13 @@ YOUR GOOGLE DRIVE, YOUR DATA
 
 FIND ANY BILL FAST
 • Search by store, product, invoice number, notes or GSTIN
-• Filter by 14 categories; sort by date, amount or store
 • Export all bills to a CSV file
 • Dark mode, Hindi, and a two-pane layout on tablets
 
 HOW IT WORKS
 1. Sign in with Google (or start without it).
-2. Snap the bill and pick the warranty length.
-3. Wiz Bill Box reminds you before the warranty ends.
+2. Snap the bill; add a warranty length if it has one.
+3. Wiz Bill Box reminds you before a warranty ends.
 
 FAQ
 Where are my bills stored? In your own Google Drive, in a Wiz Bill Box folder. Wiz Labs has no server and keeps no copy.

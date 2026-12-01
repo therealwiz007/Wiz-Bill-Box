@@ -6,19 +6,20 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 LIMITS = {"title": 30, "short": 80, "full": 4000, "notes": 500}
 
-EN_FULL = """Warranty tracker and bill organizer for Android. Wiz Bill Box keeps every bill, receipt and warranty card in your own Google Drive, and reminds you before a warranty ends.
+EN_FULL = """Bill organizer for Android. Wiz Bill Box keeps every bill, receipt and warranty card in your own Google Drive, so you can find any of them in seconds.
 
 The washing machine stopped working and the bill is gone? Snap a bill once and it is there for the warranty claim, the return or the tax file.
 
-WARRANTY TRACKER
-• See active, expiring and expired warranties at a glance
-• Reminders 30, 7 and 1 day before a warranty ends (you choose which)
-• Warranty from 6 months to 5 years, or set a custom end date
-
-BILL AND RECEIPT ORGANIZER
+BILLS AND RECEIPTS
 • Snap a bill with the camera, pick photos from the gallery, or add a PDF bill
 • Store, product and date are all you need; add amount, invoice number, GSTIN, payment mode, category and notes if you like
 • Store names you used before are suggested as you type
+• Filter by 14 categories; sort by date, amount or store
+
+WARRANTY REMINDERS
+• See active, expiring and expired warranties at a glance
+• Reminders 30, 7 and 1 day before a warranty ends (you choose which)
+• Warranty from 6 months to 5 years, or set a custom end date
 • Write the warranty terms in your own words, for example "5 years or 50,000 km"
 
 THE RIGHT DETAILS FOR EVERY PURCHASE
@@ -36,14 +37,13 @@ YOUR GOOGLE DRIVE, YOUR DATA
 
 FIND ANY BILL FAST
 • Search by store, product, invoice number, notes or GSTIN
-• Filter by 14 categories; sort by date, amount or store
 • Export all bills to a CSV file
 • Dark mode, Hindi, and a two-pane layout on tablets
 
 HOW IT WORKS
 1. Sign in with Google (or start without it).
-2. Snap the bill and pick the warranty length.
-3. Wiz Bill Box reminds you before the warranty ends.
+2. Snap the bill; add a warranty length if it has one.
+3. Wiz Bill Box reminds you before a warranty ends.
 
 FAQ
 Where are my bills stored? In your own Google Drive, in a Wiz Bill Box folder. Wiz Labs has no server and keeps no copy.
@@ -100,40 +100,40 @@ Wiz Labs के और ऐप: Wiz Snap Notes, Wiz RingTask, Wiz PDF Master, Wiz
 
 # locale: title, short, full (None = Sonnet translates), keywords to use in the full text
 L = {
- "en-US": ("Wiz Bill Box: Warranty Tracker",
-           "Keep bills & receipts in your own Google Drive. Reminders before warranty ends.",
-           EN_FULL, "warranty tracker, bill organizer, receipt organizer, warranty reminder, tire warranty, jewelry bill"),
- "hi-IN": ("Wiz Bill Box: वारंटी और बिल",
+ "en-US": ("Wiz Bill Box: Bill Organizer",
+           "Save every bill & receipt in your own Google Drive. Warranty reminders included.",
+           EN_FULL, "bill organizer, bill saver, receipt organizer, warranty reminder, tire warranty, jewelry bill"),
+ "hi-IN": ("Wiz Bill Box: बिल ऑर्गनाइज़र",
            "बिल और रसीदें अपने Google Drive में रखें। वारंटी खत्म होने से पहले रिमाइंडर।",
            HI_FULL, "वारंटी, बिल, रसीद, वारंटी रिमाइंडर, टायर वारंटी, ज्वेलरी बिल"),
- "es-419": ("Wiz Bill Box: Garantías",
+ "es-419": ("Wiz Bill Box: Organizador",
            "Facturas y tickets en tu Google Drive. Aviso antes de que venza la garantía.",
            None, "garantía, control de garantías, facturas, tickets de compra, recordatorio de garantía"),
- "pt-BR": ("Wiz Bill Box: Garantia e Notas",
+ "pt-BR": ("Wiz Bill Box: Organizador",
            "Notas fiscais e recibos no seu Google Drive. Aviso antes da garantia vencer.",
            None, "garantia, nota fiscal, recibos, controle de garantia, lembrete de garantia"),
- "id":    ("Wiz Bill Box: Garansi & Struk",
+ "id":    ("Wiz Bill Box: Pengatur Struk",
            "Simpan struk dan nota di Google Drive Anda. Pengingat sebelum garansi habis.",
            None, "garansi, struk, nota, kartu garansi, pengingat garansi"),
- "ar":    ("Wiz Bill Box: الضمان والفواتير",
+ "ar":    ("Wiz Bill Box: منظم الفواتير",
            "احفظ الفواتير والإيصالات في Google Drive الخاص بك. تذكير قبل انتهاء الضمان.",
            None, "الضمان, الفواتير, الإيصالات, بطاقة الضمان, تذكير الضمان"),
- "ru-RU": ("Wiz Bill Box: Гарантии и чеки",
+ "ru-RU": ("Wiz Bill Box: Органайзер чеков",
            "Храните чеки и счета в своём Google Диске. Напоминание до конца гарантии.",
            None, "гарантия, чеки, гарантийный талон, хранение чеков, напоминание о гарантии"),
- "tr-TR": ("Wiz Bill Box: Garanti Takibi",
+ "tr-TR": ("Wiz Bill Box: Fatura Defteri",
            "Fatura ve fişleri Google Drive'ınızda saklayın. Garanti bitmeden hatırlatma.",
            None, "garanti takibi, fatura, fiş, garanti belgesi, garanti hatırlatma"),
- "vi":    ("Wiz Bill Box: Quản lý bảo hành",
+ "vi":    ("Wiz Bill Box: Quản lý hóa đơn",
            "Lưu hóa đơn và biên lai vào Google Drive của bạn. Nhắc trước khi hết bảo hành.",
            None, "bảo hành, hóa đơn, biên lai, phiếu bảo hành, nhắc bảo hành"),
- "fr-FR": ("Wiz Bill Box: Suivi garanties",
+ "fr-FR": ("Wiz Bill Box: Factures",
            "Factures et tickets dans votre Google Drive. Rappel avant la fin de garantie.",
            None, "garantie, factures, tickets de caisse, suivi de garantie, rappel de garantie"),
- "de-DE": ("Wiz Bill Box: Garantie-Manager",
+ "de-DE": ("Wiz Bill Box: Belegordner",
            "Belege und Rechnungen in deinem Google Drive. Erinnerung vor Ende der Garantie.",
            None, "Garantie, Belege, Rechnungen, Kassenbon, Garantie-Erinnerung"),
- "bn-BD": ("Wiz Bill Box: ওয়ারেন্টি ও বিল",
+ "bn-BD": ("Wiz Bill Box: বিল সংগঠক",
            "বিল ও রসিদ নিজের Google Drive-এ রাখুন। ওয়ারেন্টি শেষের আগে রিমাইন্ডার।",
            None, "ওয়ারেন্টি, বিল, রসিদ, ওয়ারেন্টি কার্ড, ওয়ারেন্টি রিমাইন্ডার"),
 }

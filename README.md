@@ -4,7 +4,7 @@ Wiz Bill Box is a Wiz Labs Android app for saving bills. Take a photo of a bill,
 
 - **Package:** `com.wizlabs.billbox`
 - **Launcher name:** Bill Box
-- **Play title:** Wiz Bill Box: Warranty Tracker
+- **Play title:** Wiz Bill Box: Bill Organizer
 - **Tech:** Kotlin, Jetpack Compose, Google Identity Services, Drive REST v3
 - **Version:** 2.1.0 (versionCode 6)
 
