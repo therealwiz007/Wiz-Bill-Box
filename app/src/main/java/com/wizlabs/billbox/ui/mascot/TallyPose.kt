@@ -42,7 +42,7 @@ class TallyPose {
             Expression.CURIOUS -> { eyeKind = EYE_ROUND; mouth = MOUTH_FLAT; pupilLeftUp = 1.6f; pupilX = 0.6f; browLeftUp = -2.2f; browTilt = -0.2f }
             Expression.SLEEPY -> { eyeKind = EYE_LINE; mouth = MOUTH_FLAT; lid = 0f; browLift = 1.5f; browTilt = 0.9f }
             Expression.WORRIED -> { eyeKind = EYE_ROUND; mouth = MOUTH_FROWN; brow = 1f; sweat = 1f; pupilY = 0.9f; browTilt = 2.4f; browLift = -0.2f }
-            Expression.ALERT -> { eyeKind = EYE_ROUND; eyeR = 4.2f; mouth = MOUTH_O; bell = 1f; pupilY = -0.2f; browLift = -1.8f; browTilt = -0.4f }
+            Expression.ALERT -> { eyeKind = EYE_ROUND; eyeR = 4.2f; mouth = MOUTH_O; bell = 1f; pupilY = -0.2f; browLift = -1.8f; browTilt = 0.5f }
             Expression.SEARCHING -> { eyeKind = EYE_ROUND; mouth = MOUTH_FLAT; mag = 1f; pupilX = 1.4f; pupilY = -0.4f; browLift = 0.3f; browTilt = -1.2f }
             Expression.EXCITED -> { eyeKind = EYE_ROUND; eyeR = 4.4f; mouth = MOUTH_BIG; browLift = -2.6f; browTilt = -0.6f; blush = 0.45f; sparkle = 1f; pupilY = -0.3f }
             Expression.SURPRISED -> { eyeKind = EYE_ROUND; eyeR = 4.7f; mouth = MOUTH_O; browLift = -3.4f; bang = 1f; pupilY = -0.2f }

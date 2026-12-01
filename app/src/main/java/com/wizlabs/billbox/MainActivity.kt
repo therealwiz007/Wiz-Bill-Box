@@ -116,7 +116,9 @@ class MainActivity : ComponentActivity() {
                         else SystemBarStyle.light(android.graphics.Color.TRANSPARENT, android.graphics.Color.BLACK)
                         enableEdgeToEdge(statusBarStyle = bar, navigationBarStyle = bar)
                     }
-                    ProvideLoopClock { App(vm) }
+                    ProvideLoopClock {
+                        if (BuildConfig.DEBUG && intent.getStringExtra("wiz_route") == "emotions") com.wizlabs.billbox.ui.mascot.EmotionSheet() else App(vm)
+                    }
                 }
             }
         }

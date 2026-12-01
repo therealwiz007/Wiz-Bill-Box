@@ -81,8 +81,8 @@ fun detailValue(k: DetailKey, raw: String): String = when (k) {
     DetailKey.PART_TYPE -> PartType.entries.firstOrNull { it.name == raw }?.let { partLabel(it) } ?: raw
     DetailKey.TYRE_POSITION -> TyrePosition.entries.firstOrNull { it.name == raw }?.let { positionLabel(it) } ?: raw
     DetailKey.METAL -> Metal.entries.firstOrNull { it.name == raw }?.let { metalLabel(it) } ?: raw
-    DetailKey.ODOMETER -> raw.toLongOrNull()?.let { ItemDetails.groupKm(it) + " km" } ?: raw
-    DetailKey.WEIGHT_G -> raw.toDoubleOrNull()?.let { ItemDetails.weightText(it) + " g" } ?: raw
+    DetailKey.ODOMETER -> raw.toLongOrNull()?.let { ItemDetails.groupKm(it) } ?: raw
+    DetailKey.WEIGHT_G -> raw.toDoubleOrNull()?.let { ItemDetails.weightText(it) } ?: raw
     DetailKey.FITTED_ON -> runCatching { com.wizlabs.billbox.data.Fmt.date(java.time.LocalDate.parse(raw)) }.getOrDefault(raw)
     else -> raw
 }
