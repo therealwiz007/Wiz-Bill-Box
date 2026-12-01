@@ -1,6 +1,6 @@
 # Screenshot captions (default en-US listing; each <= 32 characters)
 Frame: paper #F7F6F2, Manrope 800 headline #111A16, emerald underline. Raw emulator captures are in store-assets/raw/ (1080x2400); framed output store-assets/screenshots/1..8.png (1080x1920).
-1. Warranty tracker in your Drive
+1. Every bill, saved in your Drive
 2. Snap a bill in seconds
 3. Reminders before warranties end   (Tally alert)
 4. Expiring warranties at a glance
