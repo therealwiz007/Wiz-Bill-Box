@@ -6,21 +6,21 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 LIMITS = {"title": 30, "short": 80, "full": 4000, "notes": 500}
 
-EN_FULL = """Bill organizer for Android. Wiz Bill Box keeps every bill, receipt and warranty card in your own Google Drive, so you can find any of them in seconds.
+EN_FULL = """Bill organizer and warranty tracker for Android. Wiz Bill Box keeps every bill and receipt in your own Google Drive and sends a warranty reminder before coverage ends.
 
-The washing machine stopped working and the bill is gone? Snap a bill once and it is there for the warranty claim, the return or the tax file.
+The washing machine stopped working and the bill is gone? Snap a bill once and it is there for the warranty claim, the return or the tax file. One simple bill organizer and receipt organizer for store bills, purchase receipts and warranty cards.
 
-BILLS AND RECEIPTS
-• Snap a bill with the camera, pick photos from the gallery, or add a PDF bill
-• Store, product and date are all you need; add amount, invoice number, GSTIN, payment mode, category and notes if you like
-• Store names you used before are suggested as you type
-• Filter by 14 categories; sort by date, amount or store
-
-WARRANTY REMINDERS
+WARRANTY TRACKER
 • See active, expiring and expired warranties at a glance
-• Reminders 30, 7 and 1 day before a warranty ends (you choose which)
+• Warranty reminder alerts 30, 7 and 1 day before expiry (you choose which)
 • Warranty from 6 months to 5 years, or set a custom end date
 • Write the warranty terms in your own words, for example "5 years or 50,000 km"
+
+BILL AND RECEIPT ORGANIZER
+• Snap a bill with the camera, pick photos from the gallery, or add a PDF bill
+• Store bills and invoices with just the store, product and date; add amount, invoice number, GSTIN, payment mode, category and notes if you like
+• Store names you used before are suggested as you type
+• Filter by 14 categories; sort by date, amount or store
 
 THE RIGHT DETAILS FOR EVERY PURCHASE
 • Car and bike parts: vehicle number, tire position (front left, rear right, spare…), brand, size, odometer reading and fitting date
@@ -29,7 +29,7 @@ THE RIGHT DETAILS FOR EVERY PURCHASE
 • See every part and bill for one vehicle together
 
 YOUR GOOGLE DRIVE, YOUR DATA
-• Each bill is saved to My Drive › Wiz Bill Box in its own folder
+• Backup to Google Drive is optional: sign in with Google and each bill is saved to My Drive › Wiz Bill Box in its own folder
 • The app can see only the files it created (Google's drive.file access)
 • Sign in on a new phone and every bill comes back
 • Works offline first: bills upload when you are back online
@@ -41,12 +41,15 @@ FIND ANY BILL FAST
 • Dark mode, Hindi, and a two-pane layout on tablets
 
 HOW IT WORKS
-1. Sign in with Google (or start without it).
+1. Open Wiz Bill Box. Sign in with Google to back up to your Drive, or start without it.
 2. Snap the bill; add a warranty length if it has one.
-3. Wiz Bill Box reminds you before a warranty ends.
+3. The warranty tracker sends a warranty reminder before the warranty ends.
 
 FAQ
-Where are my bills stored? In your own Google Drive, in a Wiz Bill Box folder. Wiz Labs has no server and keeps no copy.
+What is Wiz Bill Box? A bill organizer, receipt organizer and warranty tracker in one app.
+Is it a bill payment reminder? No. It does not track due dates or payments. It keeps your bills, receipts and warranties, and reminds you before a warranty expires.
+How do I track a warranty expiry date? Add the bill, pick the warranty length or an end date, and keep the 30, 7 and 1 day reminders on.
+Where are my bills stored? On your phone, and in your own Google Drive, in a Wiz Bill Box folder, if you sign in. Wiz Labs has no server and keeps no copy.
 Do I need a Wiz Labs account? No. Your Google account is enough.
 What if I change phones? Install Wiz Bill Box, sign in, and your bills sync back.
 
@@ -54,18 +57,19 @@ More from Wiz Labs: Wiz Snap Notes, Wiz RingTask, Wiz PDF Master, Wiz Photo Fit,
 
 HI_FULL = """वारंटी ट्रैकर और बिल ऑर्गनाइज़र। Wiz Bill Box हर बिल, रसीद और वारंटी कार्ड आपके अपने Google Drive में रखता है, और वारंटी खत्म होने से पहले याद दिलाता है।
 
-वॉशिंग मशीन खराब हो गई और बिल नहीं मिल रहा? बिल की फ़ोटो एक बार लें, वारंटी क्लेम, रिटर्न या टैक्स के समय वह तैयार मिलेगा।
+वॉशिंग मशीन खराब हो गई और बिल नहीं मिल रहा? बिल की फ़ोटो एक बार लें, वारंटी क्लेम, रिटर्न या टैक्स के समय वह तैयार मिलेगा। दुकान के बिल, खरीद की रसीद और वारंटी कार्ड रखने की एक आसान जगह।
 
 वारंटी ट्रैकर
 • चालू, जल्द खत्म होने वाली और खत्म वारंटी एक नज़र में
-• वारंटी खत्म होने से 30, 7 और 1 दिन पहले रिमाइंडर (आप चुनें)
+• वारंटी खत्म होने से 30, 7 और 1 दिन पहले वारंटी रिमाइंडर (आप चुनें)
 • 6 महीने से 5 साल तक की वारंटी, या अपनी तारीख चुनें
+• वारंटी की शर्तें अपने शब्दों में लिखें, जैसे "5 साल या 50,000 km"
 
 बिल और रसीद ऑर्गनाइज़र
 • कैमरे से बिल की फ़ोटो लें, गैलरी से फ़ोटो चुनें, या PDF बिल जोड़ें
 • दुकान, प्रोडक्ट और तारीख काफ़ी है; चाहें तो रकम, इनवॉइस नंबर, GSTIN, पेमेंट मोड, कैटेगरी और नोट जोड़ें
 • पहले लिखे दुकानों के नाम टाइप करते समय सुझाए जाते हैं
-• वारंटी की शर्तें अपने शब्दों में लिखें, जैसे "5 साल या 50,000 km"
+• 14 कैटेगरी से फ़िल्टर करें; तारीख, रकम या दुकान से क्रम बदलें
 
 हर खरीद की सही जानकारी
 • कार और बाइक के पार्ट: गाड़ी नंबर, टायर की जगह (आगे बाएं, पीछे दाएं, स्टेपनी…), ब्रांड, साइज़, ओडोमीटर रीडिंग और लगाने की तारीख
@@ -74,7 +78,7 @@ HI_FULL = """वारंटी ट्रैकर और बिल ऑर्ग
 • एक गाड़ी के सारे पार्ट और बिल एक साथ देखें
 
 आपका Google Drive, आपका डेटा
-• हर बिल My Drive › Wiz Bill Box में अपने फ़ोल्डर में सेव होता है
+• Google Drive में बैकअप वैकल्पिक है: Google से साइन इन करें और हर बिल My Drive › Wiz Bill Box में अपने फ़ोल्डर में सेव होता है
 • ऐप सिर्फ़ अपनी बनाई फ़ाइलें देख सकता है (Google की drive.file एक्सेस)
 • नए फ़ोन पर साइन इन करें, सारे बिल वापस आ जाते हैं
 • पहले ऑफ़लाइन: इंटरनेट आने पर बिल अपलोड होते हैं
@@ -82,17 +86,19 @@ HI_FULL = """वारंटी ट्रैकर और बिल ऑर्ग
 
 कोई भी बिल तुरंत खोजें
 • दुकान, प्रोडक्ट, इनवॉइस नंबर, नोट या GSTIN से खोजें
-• 14 कैटेगरी से फ़िल्टर करें; तारीख, रकम या दुकान से क्रम बदलें
 • सारे बिल CSV फ़ाइल में एक्सपोर्ट करें
 • डार्क मोड, हिंदी, और टैबलेट पर दो-पैन लेआउट
 
 कैसे काम करता है
-1. Google से साइन इन करें (या बिना साइन इन शुरू करें)।
+1. Wiz Bill Box खोलें। Drive में बैकअप के लिए Google से साइन इन करें, या बिना साइन इन शुरू करें।
 2. बिल की फ़ोटो लें और वारंटी की अवधि चुनें।
-3. वारंटी खत्म होने से पहले Wiz Bill Box याद दिलाता है।
+3. वारंटी ट्रैकर वारंटी खत्म होने से पहले याद दिलाता है।
 
 सवाल-जवाब
-मेरे बिल कहाँ रहते हैं? आपके अपने Google Drive में, Wiz Bill Box फ़ोल्डर में। Wiz Labs का कोई सर्वर नहीं है और उसके पास कोई कॉपी नहीं रहती।
+Wiz Bill Box क्या है? बिल ऑर्गनाइज़र, रसीद ऑर्गनाइज़र और वारंटी ट्रैकर, एक ही ऐप में।
+क्या यह बिल पेमेंट रिमाइंडर है? नहीं। यह देय तारीख या भुगतान ट्रैक नहीं करता। यह आपके बिल, रसीदें और वारंटी कार्ड रखता है और वारंटी खत्म होने से पहले याद दिलाता है।
+वारंटी की आखिरी तारीख कैसे ट्रैक करें? बिल जोड़ें, वारंटी की अवधि या आखिरी तारीख चुनें, और 30, 7 और 1 दिन के रिमाइंडर चालू रखें।
+मेरे बिल कहाँ रहते हैं? आपके फ़ोन में, और साइन इन करने पर आपके अपने Google Drive में, Wiz Bill Box फ़ोल्डर में। Wiz Labs का कोई सर्वर नहीं है और उसके पास कोई कॉपी नहीं रहती।
 क्या Wiz Labs अकाउंट चाहिए? नहीं। आपका Google अकाउंट काफ़ी है।
 फ़ोन बदलने पर क्या होगा? Wiz Bill Box इंस्टॉल करें, साइन इन करें, और बिल वापस सिंक हो जाते हैं।
 
@@ -101,11 +107,11 @@ Wiz Labs के और ऐप: Wiz Snap Notes, Wiz RingTask, Wiz PDF Master, Wiz
 # locale: title, short, full (None = Sonnet translates), keywords to use in the full text
 L = {
  "en-US": ("Wiz Bill Box: Bill Organizer",
-           "Save every bill & receipt in your own Google Drive. Warranty reminders included.",
-           EN_FULL, "bill organizer, bill saver, receipt organizer, warranty reminder, tire warranty, jewelry bill"),
+           "Warranty tracker & receipt organizer. Bills kept in your own Google Drive.",
+           EN_FULL, "bill organizer, warranty tracker, receipt organizer, warranty reminder, bill keeper, store bills and invoices"),
  "hi-IN": ("Wiz Bill Box: बिल ऑर्गनाइज़र",
-           "बिल और रसीदें अपने Google Drive में रखें। वारंटी खत्म होने से पहले रिमाइंडर।",
-           HI_FULL, "वारंटी, बिल, रसीद, वारंटी रिमाइंडर, टायर वारंटी, ज्वेलरी बिल"),
+           "वारंटी ट्रैकर और रसीद ऑर्गनाइज़र। बिल आपके अपने Google Drive में।",
+           HI_FULL, "वारंटी ट्रैकर, बिल ऑर्गनाइज़र, रसीद ऑर्गनाइज़र, वारंटी रिमाइंडर, वारंटी कार्ड"),
  "es-419": ("Wiz Bill Box: Organizador",
            "Facturas y tickets en tu Google Drive. Aviso antes de que venza la garantía.",
            None, "garantía, control de garantías, facturas, tickets de compra, recordatorio de garantía"),
