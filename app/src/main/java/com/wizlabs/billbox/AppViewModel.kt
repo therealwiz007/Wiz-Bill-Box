@@ -55,6 +55,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     private val auth = DriveAuth(app)
 
     val data: StateFlow<AppData> = repo.data
+    val loaded: StateFlow<Boolean> = repo.loaded
 
     private val _sync = MutableStateFlow<SyncState>(SyncState.Idle)
     val sync: StateFlow<SyncState> = _sync.asStateFlow()
@@ -97,8 +98,12 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         File(app.filesDir, "demo-mode").exists()
 
     init {
-        if (data.value.account != null) requestSync()
-        WarrantyAlarms.schedule(app, data.value)
+        // File read, first sync and alarm scheduling all run off the main thread; the splash waits for `loaded`.
+        viewModelScope.launch {
+            repo.load()
+            if (data.value.account != null) requestSync()
+            withContext(Dispatchers.IO) { WarrantyAlarms.schedule(app, data.value) }
+        }
     }
 
     // ---- Sign-in ----

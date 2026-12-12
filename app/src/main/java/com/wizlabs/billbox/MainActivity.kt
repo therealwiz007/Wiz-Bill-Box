@@ -99,8 +99,9 @@ class MainActivity : ComponentActivity() {
     private val feel by lazy { WizFeel(this) { window.decorView } }
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        installSplashScreen()
+        val splash = installSplashScreen()
         super.onCreate(savedInstanceState)
+        splash.setKeepOnScreenCondition { !vm.loaded.value }
         enableEdgeToEdge() // before setContent; the theme-aware bar style below replaces it once the palette is known
         WizSettings.load(this)
         setContent {

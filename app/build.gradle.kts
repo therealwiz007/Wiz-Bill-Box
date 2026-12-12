@@ -12,8 +12,8 @@ android {
         applicationId = "com.wizlabs.billbox"
         minSdk = 26
         targetSdk = 36
-        versionCode = 6
-        versionName = "2.1.0"
+        versionCode = 7
+        versionName = "2.2.0"
         // Ship only these 12 locales' resources (drops dozens of unused library translations).
         resourceConfigurations += listOf("en", "hi", "es", "pt-rBR", "in", "ar", "ru", "tr", "vi", "fr", "de", "bn")
     }
@@ -24,7 +24,10 @@ android {
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             val ks = System.getenv("KEYSTORE_FILE")
-            if (!ks.isNullOrBlank()) {
+            if (project.hasProperty("debugSignRelease")) {
+                // Local timing builds only (-PdebugSignRelease): release code, debug key. Never uploaded.
+                signingConfig = signingConfigs.getByName("debug")
+            } else if (!ks.isNullOrBlank()) {
                 signingConfig = signingConfigs.create("release") {
                     storeFile = file(ks)
                     storePassword = System.getenv("KEYSTORE_PASSWORD")
