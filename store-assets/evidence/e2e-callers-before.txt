@@ -1,0 +1,11 @@
+      1 'Lc/q;' 'b' -> setNavigationBarColor
+      1 'Lc/q;' 'b' -> setStatusBarColor
+      1 'Lc/s;' 'b' -> setNavigationBarColor
+      1 'Lc/s;' 'b' -> setStatusBarColor
+      1 'Lcom/google/android/play/core/common/PlayCoreDialogWrapperActivity;' 'onCreate' -> setSystemUiVisibility
+      2 'Lh1/U;' 'P' -> setSystemUiVisibility
+      2 'Lh1/U;' 'Q' -> setSystemUiVisibility
+      2 'Lh1/V;' 'P' -> setSystemUiVisibility
+      2 'Lh1/V;' 'Q' -> setSystemUiVisibility
+      1 'Lh1/v;' 'a' -> setDecorFitsSystemWindows
+      1 'Lo0/c;' 'l0' -> setSystemUiVisibility
