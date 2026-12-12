@@ -77,6 +77,8 @@ data class Bill(
     val details: Map<String, String> = emptyMap(),
     val photos: List<BillPhoto> = emptyList(),
     val files: List<BillFile> = emptyList(),
+    /** 2.2.0: unknown top-level keys of bill.json (JSON text, "" when none), written back unchanged so newer fields are never lost. */
+    val extras: String = "",
     val createdAt: Long = System.currentTimeMillis(),
     val updatedAt: Long = System.currentTimeMillis(),
     // Drive bookkeeping (not shown to the user)

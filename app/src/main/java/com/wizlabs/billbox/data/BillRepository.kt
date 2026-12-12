@@ -199,7 +199,11 @@ class BillRepository(private val store: Store, val photos: Photos, val files: Fi
         }
 
         // The bill details.
-        val json = Codec.billToJson(b).toString(2).toByteArray()
+        // Overlay our fields onto the file already in Drive so fields written by a newer app survive.
+        val remote = b.driveJsonId?.let { id ->
+            runCatching { JSONObject(api.download(id).decodeToString()) }.getOrNull()
+        }
+        val json = Codec.mergeForPush(remote, b).toString(2).toByteArray()
         val props = mapOf("wizKind" to "bill", "billId" to b.id, "updatedAt" to b.updatedAt.toString())
         val jsonId = b.driveJsonId?.let { id ->
             try { api.update(id, "bill.json", "application/json", json, props); id }
