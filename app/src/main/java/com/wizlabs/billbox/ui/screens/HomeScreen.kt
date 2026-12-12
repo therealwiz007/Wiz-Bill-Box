@@ -159,6 +159,7 @@ private fun LazyListState.expandFab(): Boolean {
 fun HomeScaffold(
     vm: AppViewModel, data: AppData, sync: SyncState, listState: LazyListState,
     selectedId: String? = null, onOpen: (Bill) -> Unit, onAdd: () -> Unit, onSettings: () -> Unit,
+    onSummary: () -> Unit = {}, onWarranties: () -> Unit = {},
 ) {
     val c = Wiz.c
     val expanded = listState.expandFab()
@@ -203,7 +204,7 @@ fun HomeScaffold(
         },
     ) { pad ->
         Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
-            HomeScreen(vm, data, sync, pad, listState, selectedId, onOpen = onOpen, onAdd = onAdd, onSignIn = vm::signIn, modifier = Modifier.widthIn(max = 640.dp))
+            HomeScreen(vm, data, sync, pad, listState, selectedId, onOpen = onOpen, onAdd = onAdd, onSignIn = vm::signIn, onSummary = onSummary, onWarranties = onWarranties, modifier = Modifier.widthIn(max = 640.dp))
         }
     }
     if (errorSheet) {
@@ -225,7 +226,7 @@ fun HomeScaffold(
 @Composable
 fun HomeScreen(
     vm: AppViewModel, data: AppData, sync: SyncState, contentPadding: PaddingValues, listState: LazyListState, selectedId: String?,
-    onOpen: (Bill) -> Unit, onAdd: () -> Unit, onSignIn: () -> Unit, modifier: Modifier = Modifier,
+    onOpen: (Bill) -> Unit, onAdd: () -> Unit, onSignIn: () -> Unit, onSummary: () -> Unit = {}, onWarranties: () -> Unit = {}, modifier: Modifier = Modifier,
 ) {
     val c = Wiz.c
     // The intro (cards rising in one after another) plays once per app launch, not on every return.
@@ -282,8 +283,9 @@ fun HomeScreen(
                     Segmented(wf, counts, onSelect = { wf = it }, modifier = Modifier.enterUp(1, intro))
                 }
                 item(key = "stats", contentType = "stats") { StatsRow(data, Modifier.enterUp(2, intro)) }
+                if (!filtering) item(key = "month", contentType = "month-card") { ThisMonthCard(data.bills, onSummary, Modifier.animateItem().enterUp(3, intro)) }
                 if (soon.isNotEmpty() && !filtering) {
-                    item(key = "warranty", contentType = "strip") { WarrantyStrip(vm, soon, onOpen, Modifier.animateItem().enterUp(3, intro)) }
+                    item(key = "warranty", contentType = "strip") { WarrantyStrip(vm, soon, onOpen, onWarranties, Modifier.animateItem().enterUp(3, intro)) }
                 }
                 item(key = "chips", contentType = "chips") {
                     Row(Modifier.enterUp(4, intro), verticalAlignment = Alignment.CenterVertically) {
@@ -413,13 +415,15 @@ private fun StatTile(label: String, value: Double, format: (Double) -> String, m
 
 /** Horizontal cards for warranties ending within the window, with Tally's bell at the header. */
 @Composable
-private fun WarrantyStrip(vm: AppViewModel, soon: List<Bill>, onOpen: (Bill) -> Unit, modifier: Modifier = Modifier) {
+private fun WarrantyStrip(vm: AppViewModel, soon: List<Bill>, onOpen: (Bill) -> Unit, onAll: () -> Unit, modifier: Modifier = Modifier) {
     val c = Wiz.c
     Column(modifier) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).clip(RoundedCornerShape(12.dp)).clickable(onClick = onAll), verticalAlignment = Alignment.CenterVertically) {
             Tally(Mood(Expression.ALERT, Action.BELL_RING, Line.WarrantiesSoon(soon.size)), 40.dp)
             Spacer(Modifier.width(8.dp))
-            Text(pluralStringResource(R.plurals.strip_title, soon.size, soon.size), style = MaterialTheme.typography.titleSmall, color = c.text)
+            Text(pluralStringResource(R.plurals.strip_title, soon.size, soon.size), Modifier.weight(1f), style = MaterialTheme.typography.titleSmall, color = c.text)
+            Text(stringResource(R.string.warr_see_all), style = MaterialTheme.typography.labelLarge, color = c.accentInk)
+            Icon(Icons.Rounded.ChevronRight, null, tint = c.accentInk)
         }
         Spacer(Modifier.height(8.dp))
         LazyRow(horizontalArrangement = Arrangement.spacedBy(10.dp)) {

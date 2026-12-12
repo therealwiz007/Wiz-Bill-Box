@@ -166,7 +166,7 @@ object BuildConfigInfo {
 /** How deep a screen sits; navigating deeper slides forward, shallower slides back. */
 private fun depth(r: String) = when {
     r == "welcome" || r == "home" -> 0
-    r.startsWith("detail:") || r == "settings" -> 1
+    r.startsWith("detail:") || r == "settings" || r == "summary" || r == "warranties" -> 1
     else -> 2
 }
 
@@ -263,6 +263,8 @@ private fun App(vm: AppViewModel) {
                             when {
                                 r == "welcome" -> WelcomeScreen(signingIn, signInError, onSignIn = vm::signIn, onSkip = vm::skipSignIn, onPrivacy = { route = "privacy" })
                                 r == "privacy" -> PrivacyScreen { route = "home" }
+                                r == "summary" -> com.wizlabs.billbox.ui.screens.MonthlyScreen(data, onBack = { route = "home" })
+                                r == "warranties" -> com.wizlabs.billbox.ui.screens.ExpiringScreen(vm, data, onOpen = { b -> if (wide) { selectedId = b.id; route = "home" } else route = "detail:${b.id}" }, onBack = { route = "home" })
                                 r == "settings" -> SettingsScreen(vm, data, sync, signingIn, onBack = { route = "home" }, onSignIn = vm::signIn, onPrivacy = { route = "privacy" })
                                 r == "new" -> BillEditor(vm, null, knownStores, data) { saved ->
                                     if (saved != null) { toast = savedMood(vm, saved, wasNew = true); if (wide) { selectedId = saved.id; route = "home" } else route = "detail:${saved.id}" } else route = "home"
@@ -281,7 +283,7 @@ private fun App(vm: AppViewModel) {
                                     else BillDetail(vm, b, data, onBack = { route = "home" }, onEdit = { route = "edit:${b.id}" }, onOpenBill = { route = "detail:${it.id}" })
                                 }
                                 wide -> TwoPane(vm, data, sync, listState, selectedId, onSelect = { selectedId = it }, onRoute = { route = it })
-                                else -> HomeScaffold(vm, data, sync, listState, onOpen = { route = "detail:${it.id}" }, onAdd = { route = "new" }, onSettings = { route = "settings" })
+                                else -> HomeScaffold(vm, data, sync, listState, onOpen = { route = "detail:${it.id}" }, onAdd = { route = "new" }, onSettings = { route = "settings" }, onSummary = { route = "summary" }, onWarranties = { route = "warranties" })
                             }
                         }
                     }
@@ -302,7 +304,7 @@ private fun TwoPane(
     val c = Wiz.c
     Row(Modifier.fillMaxSize()) {
         Box(Modifier.weight(0.4f).fillMaxSize()) {
-            HomeScaffold(vm, data, sync, listState, selectedId, onOpen = { onSelect(it.id) }, onAdd = { onRoute("new") }, onSettings = { onRoute("settings") })
+            HomeScaffold(vm, data, sync, listState, selectedId, onOpen = { onSelect(it.id) }, onAdd = { onRoute("new") }, onSettings = { onRoute("settings") }, onSummary = { onRoute("summary") }, onWarranties = { onRoute("warranties") })
         }
         Box(Modifier.weight(0.6f).fillMaxSize().border(1.dp, c.line)) {
             val b = data.bills.find { it.id == selectedId }
