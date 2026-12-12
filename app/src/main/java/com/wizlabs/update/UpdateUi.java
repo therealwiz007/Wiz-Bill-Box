@@ -60,7 +60,6 @@ final class UpdateUi {
         t1.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
         texts.addView(t1);
         texts.addView(text(UpdateStrings.BODY, 13, pal.muted));
-        texts.addView(text(UpdateStrings.BODY_HI, 12, pal.muted));
         b.addView(texts, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
 
         TextView later = button(UpdateStrings.LATER, pal.muted, Color.TRANSPARENT, pal.text);
@@ -114,7 +113,6 @@ final class UpdateUi {
         TextView t1 = text(UpdateStrings.BAR, 14, pal.text);
         t1.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
         texts.addView(t1);
-        texts.addView(text(UpdateStrings.BAR_HI, 13, pal.muted));
         if (note != null && !note.isEmpty()) texts.addView(text(note, 13, pal.muted));
         b.addView(texts, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
 
