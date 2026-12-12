@@ -166,7 +166,7 @@ object BuildConfigInfo {
 /** How deep a screen sits; navigating deeper slides forward, shallower slides back. */
 private fun depth(r: String) = when {
     r == "welcome" || r == "home" -> 0
-    r.startsWith("detail:") || r == "settings" || r == "summary" || r == "warranties" -> 1
+    r.startsWith("detail:") || r == "settings" || r == "family" || r == "summary" || r == "warranties" -> 1
     else -> 2
 }
 
@@ -265,7 +265,8 @@ private fun App(vm: AppViewModel) {
                                 r == "privacy" -> PrivacyScreen { route = "home" }
                                 r == "summary" -> com.wizlabs.billbox.ui.screens.MonthlyScreen(data, onBack = { route = "home" })
                                 r == "warranties" -> com.wizlabs.billbox.ui.screens.ExpiringScreen(vm, data, onOpen = { b -> if (wide) { selectedId = b.id; route = "home" } else route = "detail:${b.id}" }, onBack = { route = "home" })
-                                r == "settings" -> SettingsScreen(vm, data, sync, signingIn, onBack = { route = "home" }, onSignIn = vm::signIn, onPrivacy = { route = "privacy" })
+                                r == "family" -> com.wizlabs.billbox.ui.family.MoreWizAppsScreen(onBack = { route = "settings" })
+                                r == "settings" -> SettingsScreen(vm, data, sync, signingIn, onBack = { route = "home" }, onSignIn = vm::signIn, onPrivacy = { route = "privacy" }, onFamily = { route = "family" })
                                 r == "new" -> BillEditor(vm, null, knownStores, data) { saved ->
                                     if (saved != null) { toast = savedMood(vm, saved, wasNew = true); if (wide) { selectedId = saved.id; route = "home" } else route = "detail:${saved.id}" } else route = "home"
                                 }

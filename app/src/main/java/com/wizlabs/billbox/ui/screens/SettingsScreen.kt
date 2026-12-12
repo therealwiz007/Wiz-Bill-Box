@@ -108,7 +108,7 @@ private fun agoText(millis: Long): String {
 @Composable
 fun SettingsScreen(
     vm: AppViewModel, data: AppData, sync: SyncState, signingIn: Boolean,
-    onBack: () -> Unit, onSignIn: () -> Unit, onPrivacy: () -> Unit,
+    onBack: () -> Unit, onSignIn: () -> Unit, onPrivacy: () -> Unit, onFamily: () -> Unit = {},
 ) {
     val c = Wiz.c
     val context = LocalContext.current
@@ -312,6 +312,24 @@ fun SettingsScreen(
                     Icon(Icons.Rounded.Star, null, tint = c.accentInk)
                     Spacer(Modifier.width(10.dp))
                     Text(stringResource(R.string.rate_app), style = MaterialTheme.typography.titleSmall, color = c.text, modifier = Modifier.weight(1f))
+                }
+            }
+            val noMail = stringResource(R.string.feedback_no_mail)
+            WizCard(Modifier.enterUp(7), onClick = {
+                if (!com.wizlabs.billbox.Contact.sendFeedback(context, BuildConfigInfo.versionName(context))) vm.toast(noMail)
+            }) {
+                Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.heightIn(min = 32.dp)) {
+                    Icon(Icons.Rounded.Edit, null, tint = c.accentInk)
+                    Spacer(Modifier.width(10.dp))
+                    Text(stringResource(R.string.send_feedback), style = MaterialTheme.typography.titleSmall, color = c.text, modifier = Modifier.weight(1f))
+                }
+            }
+            WizCard(Modifier.enterUp(7), onClick = onFamily) {
+                Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.heightIn(min = 32.dp)) {
+                    Icon(Icons.Rounded.Devices, null, tint = c.accentInk)
+                    Spacer(Modifier.width(10.dp))
+                    Text(stringResource(R.string.more_wiz_apps), style = MaterialTheme.typography.titleSmall, color = c.text, modifier = Modifier.weight(1f))
+                    Icon(Icons.Rounded.ChevronRight, null, tint = c.muted)
                 }
             }
             WizCard(Modifier.enterUp(7), onClick = onPrivacy) {

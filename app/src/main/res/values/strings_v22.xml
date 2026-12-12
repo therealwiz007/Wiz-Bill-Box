@@ -20,4 +20,23 @@
     <string name="warr_empty_title">Nothing ending soon</string>
     <string name="warr_empty_body">No warranty ends in the next 90 days.</string>
     <string name="warr_see_all">See all</string>
+    <string name="not_now">Not now</string>
+    <string name="open_play">Open</string>
+    <string name="card_share_btn">Share warranty card</string>
+    <string name="card_title">Share warranty card</string>
+    <string name="card_note">A small card with the item and its warranty date. Amounts and photos are only added if you tick them.</string>
+    <string name="card_until">Warranty until</string>
+    <string name="card_footer">Saved with Wiz Bill Box</string>
+    <string name="card_with_amount">Include the amount</string>
+    <string name="card_with_photo">Include the bill photo</string>
+    <string name="card_share_text">My %1$s warranty runs until %2$s. Saved with Wiz Bill Box: %3$s</string>
+    <string name="send_feedback">Send feedback</string>
+    <string name="feedback_no_mail">No mail app found. The address valvetecho77@gmail.com is copied.</string>
+    <string name="more_wiz_apps">More Wiz apps</string>
+    <string name="more_wiz_sub">Other free tools from Wiz Labs</string>
+    <string name="fam_dip">Dip charts for fuel tanks, offline</string>
+    <string name="fam_fuel">Fuel density at 15°C, instant</string>
+    <string name="fam_gpscam">Photos stamped with place and time</string>
+    <string name="fam_pdf">Scan, merge and shrink PDFs</string>
+    <string name="fam_photofit">Photos and signatures sized for exam forms</string>
 </resources>
