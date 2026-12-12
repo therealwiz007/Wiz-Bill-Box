@@ -1,0 +1,9 @@
+widget text light: #111A16 on #FFFFFF = 17.75:1 PASS
+widget muted light: #5B6560 on #FFFFFF = 6.04:1 PASS
+widget accent light: #0B7A55 on #FFFFFF = 5.34:1 PASS
+widget text dark: #F1F4F2 on #141C1A = 15.66:1 PASS
+widget muted dark: #9AA8A2 on #141C1A = 7.02:1 PASS
+widget accent dark: #19C48B on #141C1A = 7.69:1 PASS
+app muted light on white: #5E6B64 on #FFFFFF = 5.58:1 PASS
+app accent light on white: #0B7D57 on #FFFFFF = 5.14:1 PASS
+app muted dark on card: #8FA39A on #141C1A = 6.50:1 PASS
