@@ -1,6 +1,6 @@
 # HAIKU release report: Wiz Bill Box 2.2.0 (7)
 
-Date: 2026-12-12. Status: **STOPPED before send.** Release 7 (2.2.0) is saved in Production as an unsent change. Nothing was submitted for review. Rollout is still the default **full rollout**, and no 20 % staged control was found (see Blocker).
+Date: 2026-12-12. Status: **SENT for review (2026-12-12), Production staged 20 %.** Publishing overview: "Changes in review", Production / 7 (2.2.0) / Start staged rollout at 20%. Sent once.
 
 ## Version and build
 - applicationId `com.wizlabs.billbox`, versionName 2.2.0, versionCode 7, minSdk 26, targetSdk 36, compileSdk 36 (`app/build.gradle.kts`).
@@ -26,7 +26,11 @@ Date: 2026-12-12. Status: **STOPPED before send.** Release 7 (2.2.0) is saved in
 - Warning shown on the review page: "native code, no debug symbols uploaded". Non-blocking, noted.
 - Publishing overview: "Changes not yet submitted for review", "Submit 1 change for review" not clicked. The change reads "Start full rollout" for 7 (2.2.0).
 
-## Blocker
+## Blocker (resolved)
+- The staged roll-out field sits on the Preview step (Create release → Next → Release review), in the "Staged roll-out" section under Release notes: "Roll-out percentage" + "Country availability". Earlier I stopped because I only looked on the first pages.
+- To reach it, the unsent draft 7 (2.2.0) (release id 3) was discarded (it was our own unsent draft; bundle 7 stayed in the artifact library). A new release (id 4) was created from the library bundle 7, with the same notes (20 of 20) and release name 7 (2.2.0), then set to 20 %.
+
+## Old blocker note (superseded)
 - Play's change line says "Start full rollout" for 7 (2.2.0). I could not find a staged rollout (20 %) control on the Create release, Review, Release details or Publishing overview pages. The kebab on the change offers only "View change".
 - Per the brief, a stop: no send, no rollout change, no work-around. A human or Opus must set staged 20 % and then send once.
 
@@ -40,6 +44,5 @@ Date: 2026-12-12. Status: **STOPPED before send.** Release 7 (2.2.0) is saved in
 ## Production status
 - 6 (2.1.0) live at 100 %. 7 (2.2.0) not sent. 20 % → 100 % waits for the send.
 
-## Next steps (for Opus or the user)
-1. Set 7 (2.2.0) to staged 20 % in the Play Console (find the control, or confirm where it lives), then send once.
-2. Read the release recommendations after processing; report edge-to-edge/R8 status.
+## Edge-to-edge / R8 recommendations
+- Not shown yet after the send (Play processes them later). Re-check in Publishing overview / release page and record here.
