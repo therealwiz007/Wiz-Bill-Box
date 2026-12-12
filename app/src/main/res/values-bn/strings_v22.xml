@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not native-reviewed (tools/i18n/locales_v22.py). -->
+<resources>
+    <string name="app_name">Bill Box</string>
+    <string name="app_full_name">Wiz Bill Box</string>
+    <string name="f_gstin_short">GSTIN</string>
+    <string name="pay_upi">UPI</string>
+    <string name="pay_emi">EMI</string>
+    <string name="add_pdf">PDF</string>
+    <string name="empty_checking">Google Drive-এ আপনার বিল খোঁজা হচ্ছে…</string>
+    <string name="pick_bill_title">একটি বিল বাছুন</string>
+    <string name="pick_bill_body">বিস্তারিত দেখতে বাঁ দিকে একটি বিল বাছুন।</string>
+    <string name="pill_uploading_n">আপলোড হচ্ছে %1$d</string>
+    <string name="sync_error_title">Drive-এ পৌঁছানো গেল না</string>
+    <string name="cd_saved_drive">Google Drive-এ সেভ করা আছে</string>
+    <string name="cd_local_only">শুধু এই ফোনে</string>
+    <string name="cd_waiting_upload">আপলোডের অপেক্ষায়</string>
+    <string name="cd_bill_photo">বিলের ছবি</string>
+    <string name="cd_rupees">%1$s টাকা</string>
+    <string name="pdf_too_big">এই PDF ১৫ MB-এর বেশি</string>
+    <string name="pdf_unreadable">এই PDF পড়া গেল না</string>
+    <string name="err_picture">এই ছবি পড়া গেল না</string>
+    <string name="err_no_camera">কোনো ক্যামেরা অ্যাপ পাওয়া যায়নি</string>
+    <string name="err_no_pdf_viewer">PDF খোলার কোনো অ্যাপ নেই</string>
+    <string name="delete_body_drive">এটি এই ফোন থেকে সরে আপনার Google Drive-এর বিনে যাবে (৩০ দিন সেখান থেকে ফিরিয়ে আনা যাবে)।</string>
+    <string name="signout_body">বিল এই ফোন থেকে সরে যায় কিন্তু আপনার Google Drive-এ থাকে। ফিরে পেতে (যেকোনো ফোনে) আবার সাইন ইন করুন।</string>
+    <string name="sign_in_again">সিঙ্ক করতে আবার সাইন ইন করুন</string>
+    <string name="remind_note">ব্যাটারি সেভার চালু থাকলে রিমাইন্ডার কয়েক ঘণ্টা দেরিতে আসতে পারে।</string>
+    <string name="notif_channel_desc">ওয়ারেন্টি শেষ হওয়ার আগে জানায়</string>
+    <string name="msg_signin_incomplete">সাইন ইন সম্পূর্ণ হয়নি</string>
+    <string name="err_not_set_up">এই বিল্ডে Google সাইন-ইন এখনও সেট করা নেই (OAuth ক্লায়েন্ট / SHA-1 নেই)। README দেখুন।</string>
+    <string name="err_signin_failed">Google সাইন-ইন ব্যর্থ (কোড %1$d)</string>
+    <string name="err_drive">Google Drive ত্রুটি</string>
+    <string name="this_month">এই মাস</string>
+    <string name="month_none">এই মাসে এখনও কোনো বিল নেই</string>
+    <string name="month_top">সবচেয়ে বেশি: %1$s</string>
+    <string name="month_open">মাসিক সারাংশ খুলুন</string>
+    <string name="summary_title">মাসিক সারাংশ</string>
+    <string name="summary_by_category">বিভাগ অনুযায়ী</string>
+    <string name="summary_last12">গত ১২ মাস</string>
+    <string name="summary_uncat">বিভাগ নেই</string>
+    <string name="warr_title">শীঘ্রই শেষ হওয়া ওয়ারেন্টি</string>
+    <string name="warr_b30">৩০ দিনের মধ্যে</string>
+    <string name="warr_b90">৩১ থেকে ৯০ দিনের মধ্যে</string>
+    <string name="warr_expired">সম্প্রতি শেষ হয়েছে</string>
+    <string name="warr_empty_title">শীঘ্রই কিছু শেষ হচ্ছে না</string>
+    <string name="warr_empty_body">আগামী ৯০ দিনে কোনো ওয়ারেন্টি শেষ হচ্ছে না।</string>
+    <string name="warr_see_all">সব দেখুন</string>
+    <string name="not_now">এখন নয়</string>
+    <string name="open_play">খুলুন</string>
+    <string name="card_share_btn">ওয়ারেন্টি কার্ড শেয়ার করুন</string>
+    <string name="card_title">ওয়ারেন্টি কার্ড শেয়ার করুন</string>
+    <string name="card_note">পণ্য ও ওয়ারেন্টির তারিখসহ একটি ছোট কার্ড। টাকার অঙ্ক ও ছবি শুধু টিক দিলেই যোগ হয়।</string>
+    <string name="card_until">ওয়ারেন্টি পর্যন্ত</string>
+    <string name="card_footer">Wiz Bill Box-এ সেভ করা</string>
+    <string name="card_with_amount">টাকার অঙ্ক যোগ করুন</string>
+    <string name="card_with_photo">বিলের ছবি যোগ করুন</string>
+    <string name="card_share_text">আমার %1$s-এর ওয়ারেন্টি %2$s পর্যন্ত। Wiz Bill Box-এ সেভ করা: %3$s</string>
+    <string name="send_feedback">মতামত পাঠান</string>
+    <string name="feedback_no_mail">কোনো মেইল অ্যাপ নেই। valvetecho77@gmail.com ঠিকানা কপি হয়েছে।</string>
+    <string name="more_wiz_apps">আরও Wiz অ্যাপ</string>
+    <string name="more_wiz_sub">Wiz Labs-এর অন্যান্য বিনামূল্যের টুল</string>
+    <string name="fam_dip">জ্বালানি ট্যাংকের ডিপ চার্ট, অফলাইনে</string>
+    <string name="fam_fuel">১৫ °C-এ জ্বালানির ঘনত্ব, মুহূর্তে</string>
+    <string name="fam_gpscam">জায়গা ও সময় সহ ছবি</string>
+    <string name="fam_pdf">PDF স্ক্যান, মার্জ ও ছোট করুন</string>
+    <string name="fam_photofit">ফর্মের মাপে ছবি ও সই</string>
+    <string name="widget_desc">যে ওয়ারেন্টি আগে শেষ হবে এবং কত দিন বাকি</string>
+    <string name="widget_label">পরের ওয়ারেন্টি</string>
+    <string name="widget_preview_days">আর ৪২ দিন</string>
+    <string name="widget_none">কোনো ওয়ারেন্টি শেষ হচ্ছে না</string>
+    <string name="widget_none_hint">ওয়ারেন্টি সহ একটি বিল যোগ করুন</string>
+    <string name="widget_today">আজ শেষ</string>
+    <string name="sc_add_short">বিল যোগ</string>
+    <string name="sc_add_long">একটি বিল যোগ করুন</string>
+    <string name="sc_warr_short">ওয়ারেন্টি শেষ</string>
+    <string name="sc_warr_long">শীঘ্রই শেষ হওয়া ওয়ারেন্টি</string>
+    <plurals name="month_bills">
+        <item quantity="one">%1$dটি বিল</item>
+        <item quantity="other">%1$dটি বিল</item>
+    </plurals>
+    <plurals name="widget_days_left">
+        <item quantity="one">আর %1$d দিন</item>
+        <item quantity="other">আর %1$d দিন</item>
+    </plurals>
+    <plurals name="msg_restored">
+        <item quantity="one">Google Drive থেকে %1$dটি বিল ফিরেছে</item>
+        <item quantity="other">Google Drive থেকে %1$dটি বিল ফিরেছে</item>
+    </plurals>
+    <plurals name="waiting_upload">
+        <item quantity="one">%1$dটি বিল আপলোডের অপেক্ষায়</item>
+        <item quantity="other">%1$dটি বিল আপলোডের অপেক্ষায়</item>
+    </plurals>
+    <plurals name="signout_pending">
+        <item quantity="one">%1$dটি বিল এখনও আপলোড হয়নি এবং এই ফোন থেকে হারিয়ে যাবে। পারলে আগে সিঙ্ক করুন।\n\nGoogle Drive-এ থাকা বিল সেখানেই থাকে; ফিরে পেতে আবার সাইন ইন করুন।</item>
+        <item quantity="other">%1$dটি বিল এখনও আপলোড হয়নি এবং এই ফোন থেকে হারিয়ে যাবে। পারলে আগে সিঙ্ক করুন।\n\nGoogle Drive-এ থাকা বিল সেখানেই থাকে; ফিরে পেতে আবার সাইন ইন করুন।</item>
+    </plurals>
+</resources>

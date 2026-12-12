@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not native-reviewed (tools/i18n/locales_v22.py). -->
+<resources>
+    <string name="app_name">Bill Box</string>
+    <string name="app_full_name">Wiz Bill Box</string>
+    <string name="f_gstin_short">GSTIN</string>
+    <string name="pay_upi">UPI</string>
+    <string name="pay_emi">EMI</string>
+    <string name="add_pdf">PDF</string>
+    <string name="empty_checking">Memeriksa nota Anda di Google Drive…</string>
+    <string name="pick_bill_title">Pilih nota</string>
+    <string name="pick_bill_body">Pilih nota di kiri untuk melihat detailnya.</string>
+    <string name="pill_uploading_n">Mengunggah %1$d</string>
+    <string name="sync_error_title">Tidak bisa menghubungi Drive</string>
+    <string name="cd_saved_drive">Tersimpan di Google Drive</string>
+    <string name="cd_local_only">Hanya di ponsel ini</string>
+    <string name="cd_waiting_upload">Menunggu diunggah</string>
+    <string name="cd_bill_photo">Foto nota</string>
+    <string name="cd_rupees">%1$s rupee</string>
+    <string name="pdf_too_big">PDF itu lebih dari 15 MB</string>
+    <string name="pdf_unreadable">PDF itu tidak bisa dibaca</string>
+    <string name="err_picture">Gambar itu tidak bisa dibaca</string>
+    <string name="err_no_camera">Aplikasi kamera tidak ditemukan</string>
+    <string name="err_no_pdf_viewer">Tidak ada aplikasi untuk membuka PDF</string>
+    <string name="delete_body_drive">Akan dihapus dari ponsel ini dan dipindah ke tempat sampah Google Drive Anda (bisa dipulihkan selama 30 hari).</string>
+    <string name="signout_body">Nota dihapus dari ponsel ini tetapi tetap ada di Google Drive Anda. Masuk lagi (di ponsel mana pun) untuk mengembalikannya.</string>
+    <string name="sign_in_again">Masuk lagi untuk sinkronisasi</string>
+    <string name="remind_note">Pengingat bisa terlambat beberapa jam saat Penghemat Baterai aktif.</string>
+    <string name="notif_channel_desc">Memberi tahu sebelum garansi berakhir</string>
+    <string name="msg_signin_incomplete">Proses masuk belum selesai</string>
+    <string name="err_not_set_up">Masuk dengan Google belum disiapkan untuk versi ini (klien OAuth / SHA-1 belum ada). Lihat README.</string>
+    <string name="err_signin_failed">Masuk dengan Google gagal (kode %1$d)</string>
+    <string name="err_drive">Kesalahan Google Drive</string>
+    <string name="this_month">Bulan ini</string>
+    <string name="month_none">Belum ada nota bulan ini</string>
+    <string name="month_top">Teratas: %1$s</string>
+    <string name="month_open">Buka ringkasan bulanan</string>
+    <string name="summary_title">Ringkasan bulanan</string>
+    <string name="summary_by_category">Per kategori</string>
+    <string name="summary_last12">12 bulan terakhir</string>
+    <string name="summary_uncat">Tanpa kategori</string>
+    <string name="warr_title">Garansi segera habis</string>
+    <string name="warr_b30">Dalam 30 hari</string>
+    <string name="warr_b90">Dalam 31 sampai 90 hari</string>
+    <string name="warr_expired">Baru berakhir</string>
+    <string name="warr_empty_title">Tidak ada yang segera habis</string>
+    <string name="warr_empty_body">Tidak ada garansi yang berakhir dalam 90 hari ke depan.</string>
+    <string name="warr_see_all">Lihat semua</string>
+    <string name="not_now">Nanti saja</string>
+    <string name="open_play">Buka</string>
+    <string name="card_share_btn">Bagikan kartu garansi</string>
+    <string name="card_title">Bagikan kartu garansi</string>
+    <string name="card_note">Kartu kecil berisi barang dan tanggal garansinya. Jumlah dan foto hanya ditambahkan jika Anda mencentangnya.</string>
+    <string name="card_until">Garansi sampai</string>
+    <string name="card_footer">Disimpan dengan Wiz Bill Box</string>
+    <string name="card_with_amount">Sertakan jumlahnya</string>
+    <string name="card_with_photo">Sertakan foto nota</string>
+    <string name="card_share_text">Garansi %1$s saya berlaku sampai %2$s. Disimpan dengan Wiz Bill Box: %3$s</string>
+    <string name="send_feedback">Kirim masukan</string>
+    <string name="feedback_no_mail">Tidak ada aplikasi email. Alamat valvetecho77@gmail.com disalin.</string>
+    <string name="more_wiz_apps">Aplikasi Wiz lainnya</string>
+    <string name="more_wiz_sub">Alat gratis lain dari Wiz Labs</string>
+    <string name="fam_dip">Tabel dip tangki BBM, offline</string>
+    <string name="fam_fuel">Massa jenis BBM pada 15 °C, instan</string>
+    <string name="fam_gpscam">Foto dengan cap lokasi dan waktu</string>
+    <string name="fam_pdf">Pindai, gabung, dan kecilkan PDF</string>
+    <string name="fam_photofit">Foto dan tanda tangan pas ukuran formulir</string>
+    <string name="widget_desc">Garansi yang berakhir berikutnya dan sisa harinya</string>
+    <string name="widget_label">Garansi berikutnya</string>
+    <string name="widget_preview_days">Sisa 42 hari</string>
+    <string name="widget_none">Tidak ada garansi berakhir</string>
+    <string name="widget_none_hint">Tambah nota dengan garansi</string>
+    <string name="widget_today">Berakhir hari ini</string>
+    <string name="sc_add_short">Tambah nota</string>
+    <string name="sc_add_long">Tambah satu nota</string>
+    <string name="sc_warr_short">Garansi habis</string>
+    <string name="sc_warr_long">Garansi segera habis</string>
+    <plurals name="month_bills">
+        <item quantity="other">%1$d nota</item>
+    </plurals>
+    <plurals name="widget_days_left">
+        <item quantity="other">Sisa %1$d hari</item>
+    </plurals>
+    <plurals name="msg_restored">
+        <item quantity="other">%1$d nota dipulihkan dari Google Drive</item>
+    </plurals>
+    <plurals name="waiting_upload">
+        <item quantity="other">%1$d nota menunggu diunggah</item>
+    </plurals>
+    <plurals name="signout_pending">
+        <item quantity="other">%1$d nota belum diunggah dan akan hilang dari ponsel ini. Sinkronkan dulu jika bisa.\n\nNota yang sudah ada di Google Drive tetap di sana; masuk lagi untuk mengambilnya.</item>
+    </plurals>
+</resources>

@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not native-reviewed (tools/i18n/locales_v22.py). -->
+<resources>
+    <string name="app_name">Bill Box</string>
+    <string name="app_full_name">Wiz Bill Box</string>
+    <string name="f_gstin_short">GSTIN</string>
+    <string name="pay_upi">UPI</string>
+    <string name="pay_emi">EMI</string>
+    <string name="add_pdf">PDF</string>
+    <string name="empty_checking">Buscando tus facturas en Google Drive…</string>
+    <string name="pick_bill_title">Elige una factura</string>
+    <string name="pick_bill_body">Elige una factura a la izquierda para ver sus datos.</string>
+    <string name="pill_uploading_n">Subiendo %1$d</string>
+    <string name="sync_error_title">No se pudo conectar con Drive</string>
+    <string name="cd_saved_drive">Guardado en Google Drive</string>
+    <string name="cd_local_only">Solo en este teléfono</string>
+    <string name="cd_waiting_upload">Esperando para subir</string>
+    <string name="cd_bill_photo">Foto de la factura</string>
+    <string name="cd_rupees">%1$s rupias</string>
+    <string name="pdf_too_big">Ese PDF supera los 15 MB</string>
+    <string name="pdf_unreadable">No se pudo leer ese PDF</string>
+    <string name="err_picture">No se pudo leer esa imagen</string>
+    <string name="err_no_camera">No se encontró ninguna app de cámara</string>
+    <string name="err_no_pdf_viewer">No hay ninguna app para abrir PDF</string>
+    <string name="delete_body_drive">Se quitará de este teléfono y pasará a la papelera de tu Google Drive (puedes restaurarla desde allí durante 30 días).</string>
+    <string name="signout_body">Las facturas se quitan de este teléfono pero siguen en tu Google Drive. Inicia sesión de nuevo (en cualquier teléfono) para recuperarlas.</string>
+    <string name="sign_in_again">Inicia sesión de nuevo para sincronizar</string>
+    <string name="remind_note">Los recordatorios pueden llegar con unas horas de retraso si el ahorro de batería está activo.</string>
+    <string name="notif_channel_desc">Te avisa antes de que termine una garantía</string>
+    <string name="msg_signin_incomplete">No se completó el inicio de sesión</string>
+    <string name="err_not_set_up">El inicio de sesión de Google aún no está configurado en esta versión (falta el cliente OAuth / SHA-1). Consulta el README.</string>
+    <string name="err_signin_failed">Falló el inicio de sesión de Google (código %1$d)</string>
+    <string name="err_drive">Error de Google Drive</string>
+    <string name="this_month">Este mes</string>
+    <string name="month_none">Aún no hay facturas este mes</string>
+    <string name="month_top">Principal: %1$s</string>
+    <string name="month_open">Abrir resumen mensual</string>
+    <string name="summary_title">Resumen mensual</string>
+    <string name="summary_by_category">Por categoría</string>
+    <string name="summary_last12">Últimos 12 meses</string>
+    <string name="summary_uncat">Sin categoría</string>
+    <string name="warr_title">Garantías por vencer</string>
+    <string name="warr_b30">En 30 días</string>
+    <string name="warr_b90">En 31 a 90 días</string>
+    <string name="warr_expired">Terminadas hace poco</string>
+    <string name="warr_empty_title">Nada vence pronto</string>
+    <string name="warr_empty_body">Ninguna garantía termina en los próximos 90 días.</string>
+    <string name="warr_see_all">Ver todas</string>
+    <string name="not_now">Ahora no</string>
+    <string name="open_play">Abrir</string>
+    <string name="card_share_btn">Compartir tarjeta de garantía</string>
+    <string name="card_title">Compartir tarjeta de garantía</string>
+    <string name="card_note">Una tarjeta pequeña con el artículo y la fecha de su garantía. Importes y fotos solo se añaden si los marcas.</string>
+    <string name="card_until">Garantía hasta</string>
+    <string name="card_footer">Guardado con Wiz Bill Box</string>
+    <string name="card_with_amount">Incluir el importe</string>
+    <string name="card_with_photo">Incluir la foto de la factura</string>
+    <string name="card_share_text">La garantía de mi %1$s dura hasta el %2$s. Guardado con Wiz Bill Box: %3$s</string>
+    <string name="send_feedback">Enviar comentarios</string>
+    <string name="feedback_no_mail">No hay app de correo. Se copió la dirección valvetecho77@gmail.com.</string>
+    <string name="more_wiz_apps">Más apps de Wiz</string>
+    <string name="more_wiz_sub">Otras herramientas gratuitas de Wiz Labs</string>
+    <string name="fam_dip">Tablas de varillaje de tanques, sin conexión</string>
+    <string name="fam_fuel">Densidad del combustible a 15 °C, al instante</string>
+    <string name="fam_gpscam">Fotos con lugar y hora</string>
+    <string name="fam_pdf">Escanea, une y reduce PDF</string>
+    <string name="fam_photofit">Fotos y firmas del tamaño exacto para formularios</string>
+    <string name="widget_desc">La garantía que termina antes y los días que faltan</string>
+    <string name="widget_label">Próxima garantía</string>
+    <string name="widget_preview_days">Faltan 42 días</string>
+    <string name="widget_none">Ninguna garantía por vencer</string>
+    <string name="widget_none_hint">Añade una factura con garantía</string>
+    <string name="widget_today">Termina hoy</string>
+    <string name="sc_add_short">Añadir factura</string>
+    <string name="sc_add_long">Añadir una factura</string>
+    <string name="sc_warr_short">Garantías por vencer</string>
+    <string name="sc_warr_long">Garantías por vencer</string>
+    <plurals name="month_bills">
+        <item quantity="one">%1$d factura</item>
+        <item quantity="other">%1$d facturas</item>
+        <item quantity="many">%1$d facturas</item>
+    </plurals>
+    <plurals name="widget_days_left">
+        <item quantity="one">Falta %1$d día</item>
+        <item quantity="other">Faltan %1$d días</item>
+        <item quantity="many">Faltan %1$d días</item>
+    </plurals>
+    <plurals name="msg_restored">
+        <item quantity="one">Se recuperó %1$d factura de Google Drive</item>
+        <item quantity="other">Se recuperaron %1$d facturas de Google Drive</item>
+        <item quantity="many">Se recuperaron %1$d facturas de Google Drive</item>
+    </plurals>
+    <plurals name="waiting_upload">
+        <item quantity="one">%1$d factura esperando para subir</item>
+        <item quantity="other">%1$d facturas esperando para subir</item>
+        <item quantity="many">%1$d facturas esperando para subir</item>
+    </plurals>
+    <plurals name="signout_pending">
+        <item quantity="one">%1$d factura aún no se ha subido y se perderá de este teléfono. Sincroniza antes si puedes.\n\nLas facturas que ya están en Google Drive siguen allí; inicia sesión de nuevo para recuperarlas.</item>
+        <item quantity="other">%1$d facturas aún no se han subido y se perderán de este teléfono. Sincroniza antes si puedes.\n\nLas facturas que ya están en Google Drive siguen allí; inicia sesión de nuevo para recuperarlas.</item>
+        <item quantity="many">%1$d facturas aún no se han subido y se perderán de este teléfono. Sincroniza antes si puedes.\n\nLas facturas que ya están en Google Drive siguen allí; inicia sesión de nuevo para recuperarlas.</item>
+    </plurals>
+</resources>

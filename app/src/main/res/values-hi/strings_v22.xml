@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not native-reviewed (tools/i18n/locales_v22.py). -->
+<resources>
+    <string name="this_month">इस महीने</string>
+    <string name="month_none">इस महीने अभी कोई बिल नहीं</string>
+    <string name="month_top">सबसे ज़्यादा: %1$s</string>
+    <string name="month_open">मासिक सारांश खोलें</string>
+    <string name="summary_title">मासिक सारांश</string>
+    <string name="summary_by_category">श्रेणी के अनुसार</string>
+    <string name="summary_last12">पिछले 12 महीने</string>
+    <string name="summary_uncat">बिना श्रेणी</string>
+    <string name="warr_title">जल्द खत्म होने वाली वारंटी</string>
+    <string name="warr_b30">30 दिनों में</string>
+    <string name="warr_b90">31 से 90 दिनों में</string>
+    <string name="warr_expired">हाल ही में खत्म</string>
+    <string name="warr_empty_title">जल्द कुछ खत्म नहीं हो रहा</string>
+    <string name="warr_empty_body">अगले 90 दिनों में कोई वारंटी खत्म नहीं हो रही।</string>
+    <string name="warr_see_all">सब देखें</string>
+    <string name="not_now">अभी नहीं</string>
+    <string name="open_play">खोलें</string>
+    <string name="card_share_btn">वारंटी कार्ड शेयर करें</string>
+    <string name="card_title">वारंटी कार्ड शेयर करें</string>
+    <string name="card_note">सामान और वारंटी की तारीख वाला एक छोटा कार्ड। रकम और फ़ोटो तभी जुड़ते हैं जब आप टिक करें।</string>
+    <string name="card_until">वारंटी तक</string>
+    <string name="card_footer">Wiz Bill Box में सेव</string>
+    <string name="card_with_amount">रकम जोड़ें</string>
+    <string name="card_with_photo">बिल की फ़ोटो जोड़ें</string>
+    <string name="card_share_text">मेरे %1$s की वारंटी %2$s तक है। Wiz Bill Box में सेव: %3$s</string>
+    <string name="send_feedback">फ़ीडबैक भेजें</string>
+    <string name="feedback_no_mail">कोई मेल ऐप नहीं मिला। valvetecho77@gmail.com पता कॉपी हो गया।</string>
+    <string name="more_wiz_apps">और Wiz ऐप्स</string>
+    <string name="more_wiz_sub">Wiz Labs के और मुफ़्त टूल</string>
+    <string name="fam_dip">फ्यूल टैंक के डिप चार्ट, ऑफ़लाइन</string>
+    <string name="fam_fuel">15 °C पर ईंधन घनत्व, तुरंत</string>
+    <string name="fam_gpscam">जगह और समय के साथ फ़ोटो</string>
+    <string name="fam_pdf">PDF स्कैन, मर्ज और छोटा करें</string>
+    <string name="fam_photofit">फ़ॉर्म के साइज़ में फ़ोटो और सिग्नेचर</string>
+    <string name="widget_desc">सबसे पहले खत्म होने वाली वारंटी और बचे दिन</string>
+    <string name="widget_label">अगली वारंटी</string>
+    <string name="widget_preview_days">42 दिन बाकी</string>
+    <string name="widget_none">कोई वारंटी खत्म नहीं हो रही</string>
+    <string name="widget_none_hint">वारंटी वाला बिल जोड़ें</string>
+    <string name="widget_today">आज खत्म</string>
+    <string name="sc_add_short">बिल जोड़ें</string>
+    <string name="sc_add_long">एक बिल जोड़ें</string>
+    <string name="sc_warr_short">वारंटी खत्म</string>
+    <string name="sc_warr_long">जल्द खत्म होने वाली वारंटी</string>
+    <plurals name="month_bills">
+        <item quantity="one">%1$d बिल</item>
+        <item quantity="other">%1$d बिल</item>
+    </plurals>
+    <plurals name="widget_days_left">
+        <item quantity="one">%1$d दिन बाकी</item>
+        <item quantity="other">%1$d दिन बाकी</item>
+    </plurals>
+</resources>
