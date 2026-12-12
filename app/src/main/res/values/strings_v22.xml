@@ -39,4 +39,19 @@
     <string name="fam_gpscam">Photos stamped with place and time</string>
     <string name="fam_pdf">Scan, merge and shrink PDFs</string>
     <string name="fam_photofit">Photos and signatures sized for exam forms</string>
+    <string name="widget_desc">The warranty that ends next, and how many days are left</string>
+    <string name="widget_label">Next warranty</string>
+    <string name="widget_preview_item">LG TV 43"</string>
+    <string name="widget_preview_days">42 days left</string>
+    <string name="widget_none">No warranty ending</string>
+    <string name="widget_none_hint">Add a bill with a warranty</string>
+    <string name="widget_today">Ends today</string>
+    <plurals name="widget_days_left">
+        <item quantity="one">%1$d day left</item>
+        <item quantity="other">%1$d days left</item>
+    </plurals>
+    <string name="sc_add_short">Add bill</string>
+    <string name="sc_add_long">Add a bill</string>
+    <string name="sc_warr_short">Warranties ending</string>
+    <string name="sc_warr_long">Warranties ending soon</string>
 </resources>

@@ -138,7 +138,8 @@ class MainActivity : ComponentActivity() {
 
     /** A reminder notification opens its bill. */
     private fun openFrom(i: Intent?) {
-        i?.getStringExtra(WarrantyAlarms.EXTRA_BILL)?.let { vm.requestOpen(it); i.removeExtra(WarrantyAlarms.EXTRA_BILL) }
+        i?.getStringExtra(WarrantyAlarms.EXTRA_BILL)?.let { vm.requestOpen(it); i.removeExtra(WarrantyAlarms.EXTRA_BILL); feel.play(com.wizlabs.billbox.engine.Slot.WARRANTY_BELL) }
+        i?.getStringExtra("route")?.takeIf { it == "new" || it == "warranties" }?.let { vm.requestRoute(it); i.removeExtra("route") }
     }
 
     override fun dispatchTouchEvent(ev: android.view.MotionEvent): Boolean {
@@ -205,6 +206,7 @@ private fun App(vm: AppViewModel) {
     val signingIn by vm.signingIn.collectAsStateWithLifecycle()
     val signInError by vm.signInError.collectAsStateWithLifecycle()
     val openBill by vm.openBill.collectAsStateWithLifecycle()
+    val routeRequest by vm.routeRequest.collectAsStateWithLifecycle()
     val snack = remember { SnackbarHostState() }
     var route by rememberSaveable { mutableStateOf("home") }
     var selectedId by rememberSaveable { mutableStateOf<String?>(null) }
@@ -228,6 +230,11 @@ private fun App(vm: AppViewModel) {
     LaunchedEffect(openBill, data.bills) {
         val id = openBill ?: return@LaunchedEffect
         if (data.bills.any { it.id == id }) { if (wide) { selectedId = id; route = "home" } else route = "detail:$id"; vm.openHandled() }
+    }
+    // A launcher shortcut opens "Add bill" or "Warranties ending soon" (only once the welcome screen is out of the way).
+    LaunchedEffect(routeRequest, showWelcome) {
+        val r = routeRequest ?: return@LaunchedEffect
+        if (!showWelcome) { route = r; vm.routeHandled() }
     }
     // A narrow route carried over to a wide window becomes a selection.
     LaunchedEffect(wide, route) {

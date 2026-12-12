@@ -1,4 +1,9 @@
 <resources>
     <color name="wiz_bg">#F7F6F2</color>
     <color name="splash_ring">#0E9F6E</color>
+    <color name="widget_bg">#FFFFFF</color>
+    <color name="widget_line">#E3E0D6</color>
+    <color name="widget_text">#111A16</color>
+    <color name="widget_muted">#5B6560</color>
+    <color name="widget_accent">#0B7A55</color>
 </resources>

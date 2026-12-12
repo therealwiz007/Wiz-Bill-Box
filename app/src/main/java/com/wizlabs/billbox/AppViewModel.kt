@@ -88,6 +88,12 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     fun requestOpen(id: String?) { _openBill.value = id }
     fun openHandled() { _openBill.value = null }
 
+    /** A screen asked for from outside the app (a launcher shortcut): "new" or "warranties". */
+    private val _routeRequest = MutableStateFlow<String?>(null)
+    val routeRequest: StateFlow<String?> = _routeRequest.asStateFlow()
+    fun requestRoute(r: String?) { _routeRequest.value = r }
+    fun routeHandled() { _routeRequest.value = null }
+
     private var syncJob: Job? = null
 
     /**

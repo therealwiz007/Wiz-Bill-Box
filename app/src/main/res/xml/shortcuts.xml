@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="add_bill" android:enabled="true" android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/sc_add_short" android:shortcutLongLabel="@string/sc_add_long">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="com.wizlabs.billbox" android:targetClass="com.wizlabs.billbox.MainActivity">
+            <extra android:name="route" android:value="new" />
+        </intent>
+    </shortcut>
+    <shortcut android:shortcutId="warranties" android:enabled="true" android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/sc_warr_short" android:shortcutLongLabel="@string/sc_warr_long">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="com.wizlabs.billbox" android:targetClass="com.wizlabs.billbox.MainActivity">
+            <extra android:name="route" android:value="warranties" />
+        </intent>
+    </shortcut>
+</shortcuts>

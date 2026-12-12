@@ -75,7 +75,8 @@ private fun YearMonth.title(): String = format(DateTimeFormatter.ofPattern("MMMM
 fun ThisMonthCard(bills: List<Bill>, onClick: () -> Unit, modifier: Modifier = Modifier) {
     val c = Wiz.c
     val stat = remember(bills) { MonthlySummary.thisMonth(bills) }
-    WizCard(modifier, onClick = onClick) {
+    val feel = com.wizlabs.billbox.ui.motion.rememberWizFeel()
+    WizCard(modifier, onClick = { feel.tick(); onClick() }) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
                 Overline(stringResource(R.string.this_month))
