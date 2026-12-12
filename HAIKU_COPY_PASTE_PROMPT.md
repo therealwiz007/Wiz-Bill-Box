@@ -8,4 +8,4 @@ Chrome profile = Wiz Dev: in the same ToolSearch add mcp__claude-in-chrome__list
 - Production: new release "7 (2.2.0)", **staged 20 %** (6 is live 100 %). Notes from changelogs/7.txt for each locale present. Listing, graphics and title: **do not touch.** Data safety unchanged unless Opus's POLICY_CHECK says otherwise.
 - The submit list must hold only 7 (2.2.0) at 20 %; send ONCE. After the send, read the release's recommendations and report whether the edge-to-edge/R8 items still show (they update after processing; note it if they haven't).
 - Write HAIKU_RELEASE_REPORT.md on main; update the Bill Box row in WIZAPPS_PUBLISHED.md (CRLF).
-- Update the Play store contact email for Bill Box to valvetecho77@gmail.com (user rule 2026-12-12). Before merging, `grep -r blazewizofficial` (excluding build/) must be 0.
+- Update the Play store contact email for Bill Box to valvetecho77@gmail.com (user rule 2026-12-12). Before merging, `grep -r blazewiz[o]fficial` (excluding build/) must be 0.
