@@ -47,7 +47,7 @@ def page(loc):
 <a class="btn" href="{PLAY}">{html.escape(GET[loc])}</a>
 {body(full)}
 <nav>{nav}</nav>
-<footer><a href="{depth}privacy-policy.html">{html.escape(PRIV[loc])}</a> · Wiz Labs</footer>
+<footer><a href="{depth}privacy-policy.html">{html.escape(PRIV[loc])}</a> · <a href="mailto:valvetecho77@gmail.com">valvetecho77@gmail.com</a> · Wiz Labs</footer>
 </main></body></html>
 """
 

@@ -6,10 +6,11 @@ Wiz Bill Box is a Wiz Labs Android app for saving bills. Take a photo of a bill,
 - **Launcher name:** Bill Box
 - **Play title:** Wiz Bill Box: Bill Organizer
 - **Tech:** Kotlin, Jetpack Compose, Google Identity Services, Drive REST v3
-- **Version:** 2.1.0 (versionCode 6)
+- **Version:** 2.2.0 (versionCode 7)
 
 ## Changelog
 
+- **2.2.0 (7)**: This month card + 12-month summary screen, Warranties ending soon list, home-screen widget (next warranty) and app shortcuts, shareable warranty card (amount/photo only if ticked), Send feedback + More Wiz apps in Settings, async data load behind the splash screen, Drive sync keeps unknown `bill.json` keys (mixed-version safe), Compose BOM / activity / core bump for the edge-to-edge Play flag, R8 full mode explicit, all 12 locales complete; contact email valvetecho77@gmail.com. Reading text from bill photos (OCR) NOT included (parser + tests only).
 - **2.1.0 (6)**: item details (vehicle number, tyre part and position, size, odometer, fitting date; phone brand, model and IMEI / serial; jewellery metal, purity, weight and HUID), warranty terms on every bill, a "Same vehicle" list, search and CSV (`warranty_terms`, `details` appended) cover them, Phones and Jewellery categories; Tally gets 10 emotions with eyebrows, a tap pool and a Show Tally switch; sounds and haptics (`WizFeel`, 17 sounds, 85 KB) with Sounds and Vibration switches; Rate row; bottom update card; edge-to-edge theme cleanup; 12 UI languages (10 machine-translated); 12-locale Play listing; new Play icon (launcher unchanged).
 - **2.0.0 (5)**: "Paper & Emerald" redesign (light-first, dark too, Manrope + IBM Plex Mono), Tally the filing-box mascot, text-free launcher icon, warranty reminders (30 / 7 / 1 day, local notifications), PDF bills, Under warranty / Expiring / Expired filter, CSV export, Hindi, tablet two-pane, ads-ready and ad-SDK-free (`wiz-ads` 0.3 `--no-sdk`), Play update popup (`wiz-update`), `material-icons-extended` removed.
 - 1.1.0 (4): animated vault, rolling numbers, predictive back.

@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not native-reviewed (tools/i18n/locales_v22.py). -->
+<resources>
+    <string name="app_name">Bill Box</string>
+    <string name="app_full_name">Wiz Bill Box</string>
+    <string name="f_gstin_short">GSTIN</string>
+    <string name="pay_upi">UPI</string>
+    <string name="pay_emi">EMI</string>
+    <string name="add_pdf">PDF</string>
+    <string name="empty_checking">Faturalarınız Google Drive\'da aranıyor…</string>
+    <string name="pick_bill_title">Bir fatura seçin</string>
+    <string name="pick_bill_body">Ayrıntıları görmek için soldan bir fatura seçin.</string>
+    <string name="pill_uploading_n">Yükleniyor: %1$d</string>
+    <string name="sync_error_title">Drive\'a ulaşılamadı</string>
+    <string name="cd_saved_drive">Google Drive\'a kaydedildi</string>
+    <string name="cd_local_only">Yalnızca bu telefonda</string>
+    <string name="cd_waiting_upload">Yükleme bekliyor</string>
+    <string name="cd_bill_photo">Fatura fotoğrafı</string>
+    <string name="cd_rupees">%1$s rupi</string>
+    <string name="pdf_too_big">Bu PDF 15 MB\'tan büyük</string>
+    <string name="pdf_unreadable">Bu PDF okunamadı</string>
+    <string name="err_picture">Bu resim okunamadı</string>
+    <string name="err_no_camera">Kamera uygulaması bulunamadı</string>
+    <string name="err_no_pdf_viewer">PDF açacak uygulama bulunamadı</string>
+    <string name="delete_body_drive">Bu telefondan kaldırılır ve Google Drive çöp kutusuna taşınır (30 gün içinde oradan geri alabilirsiniz).</string>
+    <string name="signout_body">Faturalar bu telefondan kaldırılır ama Google Drive\'ınızda kalır. Geri almak için (herhangi bir telefonda) tekrar giriş yapın.</string>
+    <string name="sign_in_again">Eşitlemek için tekrar giriş yapın</string>
+    <string name="remind_note">Pil Tasarrufu açıkken hatırlatmalar birkaç saat geç gelebilir.</string>
+    <string name="notif_channel_desc">Garanti bitmeden önce sizi uyarır</string>
+    <string name="msg_signin_incomplete">Giriş tamamlanmadı</string>
+    <string name="err_not_set_up">Bu sürüm için Google girişi henüz kurulmadı (OAuth istemcisi / SHA-1 eksik). README\'ye bakın.</string>
+    <string name="err_signin_failed">Google girişi başarısız (kod %1$d)</string>
+    <string name="err_drive">Google Drive hatası</string>
+    <string name="this_month">Bu ay</string>
+    <string name="month_none">Bu ay henüz fatura yok</string>
+    <string name="month_top">En çok: %1$s</string>
+    <string name="month_open">Aylık özeti aç</string>
+    <string name="summary_title">Aylık özet</string>
+    <string name="summary_by_category">Kategoriye göre</string>
+    <string name="summary_last12">Son 12 ay</string>
+    <string name="summary_uncat">Kategorisiz</string>
+    <string name="warr_title">Yakında biten garantiler</string>
+    <string name="warr_b30">30 gün içinde</string>
+    <string name="warr_b90">31 ile 90 gün içinde</string>
+    <string name="warr_expired">Yakında bitmiş</string>
+    <string name="warr_empty_title">Yakında biten bir şey yok</string>
+    <string name="warr_empty_body">Önümüzdeki 90 günde biten garanti yok.</string>
+    <string name="warr_see_all">Tümünü gör</string>
+    <string name="not_now">Şimdi değil</string>
+    <string name="open_play">Aç</string>
+    <string name="card_share_btn">Garanti kartını paylaş</string>
+    <string name="card_title">Garanti kartını paylaş</string>
+    <string name="card_note">Ürün ve garanti tarihini içeren küçük bir kart. Tutar ve fotoğraf yalnızca işaretlerseniz eklenir.</string>
+    <string name="card_until">Garanti bitişi</string>
+    <string name="card_footer">Wiz Bill Box ile kaydedildi</string>
+    <string name="card_with_amount">Tutarı ekle</string>
+    <string name="card_with_photo">Fatura fotoğrafını ekle</string>
+    <string name="card_share_text">%1$s ürünümün garantisi %2$s tarihine kadar. Wiz Bill Box ile kaydedildi: %3$s</string>
+    <string name="send_feedback">Geri bildirim gönder</string>
+    <string name="feedback_no_mail">E-posta uygulaması yok. valvetecho77@gmail.com adresi kopyalandı.</string>
+    <string name="more_wiz_apps">Diğer Wiz uygulamaları</string>
+    <string name="more_wiz_sub">Wiz Labs\'ın diğer ücretsiz araçları</string>
+    <string name="fam_dip">Yakıt tankı çubuk tabloları, çevrimdışı</string>
+    <string name="fam_fuel">15 °C\'de yakıt yoğunluğu, anında</string>
+    <string name="fam_gpscam">Yer ve zaman damgalı fotoğraflar</string>
+    <string name="fam_pdf">PDF tara, birleştir, küçült</string>
+    <string name="fam_photofit">Formlar için tam boyutta fotoğraf ve imza</string>
+    <string name="widget_desc">Sıradaki biten garanti ve kalan gün sayısı</string>
+    <string name="widget_label">Sıradaki garanti</string>
+    <string name="widget_preview_days">42 gün kaldı</string>
+    <string name="widget_none">Biten garanti yok</string>
+    <string name="widget_none_hint">Garantili bir fatura ekleyin</string>
+    <string name="widget_today">Bugün bitiyor</string>
+    <string name="sc_add_short">Fatura ekle</string>
+    <string name="sc_add_long">Fatura ekle</string>
+    <string name="sc_warr_short">Biten garantiler</string>
+    <string name="sc_warr_long">Yakında biten garantiler</string>
+    <plurals name="month_bills">
+        <item quantity="one">%1$d fatura</item>
+        <item quantity="other">%1$d fatura</item>
+    </plurals>
+    <plurals name="widget_days_left">
+        <item quantity="one">%1$d gün kaldı</item>
+        <item quantity="other">%1$d gün kaldı</item>
+    </plurals>
+    <plurals name="msg_restored">
+        <item quantity="one">Google Drive\'dan %1$d fatura geri yüklendi</item>
+        <item quantity="other">Google Drive\'dan %1$d fatura geri yüklendi</item>
+    </plurals>
+    <plurals name="waiting_upload">
+        <item quantity="one">%1$d fatura yüklenmeyi bekliyor</item>
+        <item quantity="other">%1$d fatura yüklenmeyi bekliyor</item>
+    </plurals>
+    <plurals name="signout_pending">
+        <item quantity="one">%1$d fatura henüz yüklenmedi ve bu telefondan silinecek. Mümkünse önce eşitleyin.\n\nGoogle Drive\'daki faturalar orada kalır; geri almak için tekrar giriş yapın.</item>
+        <item quantity="other">%1$d fatura henüz yüklenmedi ve bu telefondan silinecek. Mümkünse önce eşitleyin.\n\nGoogle Drive\'daki faturalar orada kalır; geri almak için tekrar giriş yapın.</item>
+    </plurals>
+</resources>

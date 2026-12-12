@@ -1,0 +1,14 @@
+      1 'LA1/i;' 'e' -> setDecorFitsSystemWindows
+      1 'LA1/i;' 'e' -> setSystemUiVisibility
+      1 'LA1/i;' 'f' -> setDecorFitsSystemWindows
+      1 'Lc/n;' 'b' -> setNavigationBarColor
+      1 'Lc/n;' 'b' -> setStatusBarColor
+      1 'Lc/p;' 'b' -> setNavigationBarColor
+      1 'Lc/p;' 'b' -> setStatusBarColor
+      1 'Lc/r;' 'b' -> setNavigationBarColor
+      1 'Lc/r;' 'b' -> setStatusBarColor
+      1 'Lcom/google/android/play/core/common/PlayCoreDialogWrapperActivity;' 'onCreate' -> setSystemUiVisibility
+      1 'Lj1/f;' 'F' -> setSystemUiVisibility
+      2 'Lz1/d0;' 'x' -> setSystemUiVisibility
+      2 'Lz1/d0;' 'y' -> setSystemUiVisibility
+      2 'Lz1/e0;' 'C' -> setSystemUiVisibility

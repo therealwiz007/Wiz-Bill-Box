@@ -28,7 +28,7 @@ import com.google.android.play.core.install.model.UpdateAvailability;
  */
 public final class WizUpdate {
     /** Version of the shared package; printed by wiz-update/sync.sh. Never edit the copy inside an app. */
-    public static final String WIZ_UPDATE_VERSION = "1.1";
+    public static final String WIZ_UPDATE_VERSION = "1.2";
 
     public interface Host {
         /** Read at show time, so light/dark is current. */

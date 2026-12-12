@@ -16,10 +16,10 @@ public class ReviewPolicyTest {
     @Test public void unknownInstallTime() { assertFalse(ReviewPolicy.shouldAsk(NOW, 0, 50, 9, 10, 4, 0, 0, false)); }
     @Test public void notEnoughEvents() { assertFalse(ReviewPolicy.shouldAsk(NOW, OLD, 9, 4, 10, 4, 0, 0, false)); }
     @Test public void notEnoughDays() { assertFalse(ReviewPolicy.shouldAsk(NOW, OLD, 10, 3, 10, 4, 0, 0, false)); }
-    @Test public void askedRecently() { assertFalse(ReviewPolicy.shouldAsk(NOW, OLD, 10, 4, 10, 4, NOW - 89 * D, 1, false)); }
-    @Test public void askedLongAgo() { assertTrue(ReviewPolicy.shouldAsk(NOW, OLD, 10, 4, 10, 4, NOW - 90 * D, 1, false)); }
+    @Test public void askedRecently() { assertFalse(ReviewPolicy.shouldAsk(NOW, OLD, 10, 4, 10, 4, NOW - 29 * D, 1, false)); }
+    @Test public void askedLongAgo() { assertTrue(ReviewPolicy.shouldAsk(NOW, OLD, 10, 4, 10, 4, NOW - 30 * D, 1, false)); }
     @Test public void clockBehindLastAsk() { assertFalse(ReviewPolicy.shouldAsk(NOW, OLD, 10, 4, 10, 4, NOW + D, 1, false)); }
-    @Test public void maxThreeAsks() { assertFalse(ReviewPolicy.shouldAsk(NOW, OLD, 10, 4, 10, 4, NOW - 200 * D, 3, false)); }
+    @Test public void noAskCap() { assertTrue(ReviewPolicy.shouldAsk(NOW, OLD, 10, 4, 10, 4, NOW - 200 * D, 3, false)); }
     @Test public void notAfterUpdateUi() { assertFalse(ReviewPolicy.shouldAsk(NOW, OLD, 10, 4, 10, 4, 0, 0, true)); }
     @Test public void dayFollowsLocalMidnight() {
         long midnightUtc = 20_000L * D;

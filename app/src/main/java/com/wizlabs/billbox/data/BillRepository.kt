@@ -33,8 +33,20 @@ data class SyncResult(val uploaded: Int, val restored: Int, val removed: Int)
  */
 class BillRepository(private val store: Store, val photos: Photos, val files: Files) {
 
-    private val _data = MutableStateFlow(store.load())
+    private val _data = MutableStateFlow(AppData())
     val data: StateFlow<AppData> = _data.asStateFlow()
+
+    private val _loaded = MutableStateFlow(false)
+    /** False until the phone's file has been read (off the main thread); the splash stays up until then. */
+    val loaded: StateFlow<Boolean> = _loaded.asStateFlow()
+
+    /** Reads the local file on the IO dispatcher. Safe to call once; edits made before it finishes are not possible (splash is up). */
+    suspend fun load() {
+        if (_loaded.value) return
+        val d = withContext(Dispatchers.IO) { store.load() }
+        _data.value = d
+        _loaded.value = true
+    }
 
     private val syncLock = Mutex()
 
@@ -199,7 +211,11 @@ class BillRepository(private val store: Store, val photos: Photos, val files: Fi
         }
 
         // The bill details.
-        val json = Codec.billToJson(b).toString(2).toByteArray()
+        // Overlay our fields onto the file already in Drive so fields written by a newer app survive.
+        val remote = b.driveJsonId?.let { id ->
+            runCatching { JSONObject(api.download(id).decodeToString()) }.getOrNull()
+        }
+        val json = Codec.mergeForPush(remote, b).toString(2).toByteArray()
         val props = mapOf("wizKind" to "bill", "billId" to b.id, "updatedAt" to b.updatedAt.toString())
         val jsonId = b.driveJsonId?.let { id ->
             try { api.update(id, "bill.json", "application/json", json, props); id }

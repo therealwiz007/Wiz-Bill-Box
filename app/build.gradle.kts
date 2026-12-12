@@ -12,8 +12,8 @@ android {
         applicationId = "com.wizlabs.billbox"
         minSdk = 26
         targetSdk = 36
-        versionCode = 6
-        versionName = "2.1.0"
+        versionCode = 7
+        versionName = "2.2.0"
         // Ship only these 12 locales' resources (drops dozens of unused library translations).
         resourceConfigurations += listOf("en", "hi", "es", "pt-rBR", "in", "ar", "ru", "tr", "vi", "fr", "de", "bn")
     }
@@ -24,7 +24,10 @@ android {
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             val ks = System.getenv("KEYSTORE_FILE")
-            if (!ks.isNullOrBlank()) {
+            if (project.hasProperty("debugSignRelease")) {
+                // Local timing builds only (-PdebugSignRelease): release code, debug key. Never uploaded.
+                signingConfig = signingConfigs.getByName("debug")
+            } else if (!ks.isNullOrBlank()) {
                 signingConfig = signingConfigs.create("release") {
                     storeFile = file(ks)
                     storePassword = System.getenv("KEYSTORE_PASSWORD")
@@ -44,15 +47,16 @@ android {
 }
 
 dependencies {
-    val composeBom = platform("androidx.compose:compose-bom:2025.02.00")
+    val composeBom = platform("androidx.compose:compose-bom:2026.06.01")
     implementation(composeBom)
-    implementation("androidx.activity:activity-compose:1.10.1")
+    implementation("androidx.activity:activity-compose:1.13.0")
     implementation("androidx.lifecycle:lifecycle-runtime-compose:2.8.7")
     implementation("androidx.lifecycle:lifecycle-viewmodel-ktx:2.8.7")
     implementation("androidx.compose.ui:ui")
     implementation("androidx.compose.ui:ui-tooling-preview")
     implementation("androidx.compose.material3:material3")
-    implementation("androidx.core:core-splashscreen:1.0.1")
+    implementation("androidx.core:core-splashscreen:1.2.0")
+    implementation("androidx.core:core-ktx:1.17.0")
     implementation("androidx.exifinterface:exifinterface:1.4.0")
     implementation("androidx.tracing:tracing:1.2.0")
     // Installs the bundled baseline profiles (Compose + app) on sideloaded installs too: faster start, smoother first scrolls.

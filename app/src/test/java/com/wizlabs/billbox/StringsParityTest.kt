@@ -38,6 +38,18 @@ class StringsParityTest {
         }
     }
 
+    @Test fun everyEnglishStringAndPluralExistsInEveryLocale() {
+        val plural = Regex("""<plurals name="([a-z_0-9]+)"""")
+        fun plurals(dir: String) = res.resolve(dir).listFiles { f -> f.name.startsWith("strings") && f.name.endsWith(".xml") }.orEmpty()
+            .flatMap { f -> plural.findAll(f.readText()).map { it.groupValues[1] }.toList() }.toSet()
+        val enKeys = res.resolve("values").listFiles { f -> f.name.startsWith("strings") }.orEmpty()
+            .flatMap { f -> Regex("""<string name="([a-z_0-9]+)"([^>]*)>""").findAll(f.readText()).filter { !it.groupValues[2].contains("translatable=\"false\"") }.map { it.groupValues[1] }.toList() }.toSet()
+        for (l in locales) {
+            assertTrue("$l is missing strings ${enKeys - read(l).keys}", read(l).keys.containsAll(enKeys))
+            assertTrue("$l is missing plurals ${plurals("values") - plurals(l)}", plurals(l).containsAll(plurals("values")))
+        }
+    }
+
     @Test fun noUnescapedApostrophes() {
         for (l in locales) for ((k, v) in read(l)) v.forEachIndexed { i, ch ->
             assertTrue("$l: $k has an unescaped apostrophe", ch != 39.toChar() || (i > 0 && v[i - 1] == 92.toChar()))

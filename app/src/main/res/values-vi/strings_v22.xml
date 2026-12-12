@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not native-reviewed (tools/i18n/locales_v22.py). -->
+<resources>
+    <string name="app_name">Bill Box</string>
+    <string name="app_full_name">Wiz Bill Box</string>
+    <string name="f_gstin_short">GSTIN</string>
+    <string name="pay_upi">UPI</string>
+    <string name="pay_emi">EMI</string>
+    <string name="add_pdf">PDF</string>
+    <string name="empty_checking">Đang tìm hóa đơn của bạn trên Google Drive…</string>
+    <string name="pick_bill_title">Chọn một hóa đơn</string>
+    <string name="pick_bill_body">Chọn một hóa đơn bên trái để xem chi tiết.</string>
+    <string name="pill_uploading_n">Đang tải lên %1$d</string>
+    <string name="sync_error_title">Không kết nối được Drive</string>
+    <string name="cd_saved_drive">Đã lưu trong Google Drive</string>
+    <string name="cd_local_only">Chỉ trên điện thoại này</string>
+    <string name="cd_waiting_upload">Đang chờ tải lên</string>
+    <string name="cd_bill_photo">Ảnh hóa đơn</string>
+    <string name="cd_rupees">%1$s rupee</string>
+    <string name="pdf_too_big">PDF này lớn hơn 15 MB</string>
+    <string name="pdf_unreadable">Không đọc được PDF này</string>
+    <string name="err_picture">Không đọc được ảnh này</string>
+    <string name="err_no_camera">Không tìm thấy ứng dụng camera</string>
+    <string name="err_no_pdf_viewer">Không có ứng dụng mở PDF</string>
+    <string name="delete_body_drive">Hóa đơn sẽ bị xóa khỏi điện thoại này và chuyển vào thùng rác Google Drive (khôi phục được trong 30 ngày).</string>
+    <string name="signout_body">Hóa đơn bị xóa khỏi điện thoại này nhưng vẫn còn trong Google Drive. Đăng nhập lại (trên bất kỳ điện thoại nào) để lấy lại.</string>
+    <string name="sign_in_again">Đăng nhập lại để đồng bộ</string>
+    <string name="remind_note">Khi bật Tiết kiệm pin, nhắc nhở có thể đến trễ vài giờ.</string>
+    <string name="notif_channel_desc">Báo trước khi bảo hành hết hạn</string>
+    <string name="msg_signin_incomplete">Chưa hoàn tất đăng nhập</string>
+    <string name="err_not_set_up">Chưa thiết lập đăng nhập Google cho bản này (thiếu OAuth client / SHA-1). Xem README.</string>
+    <string name="err_signin_failed">Đăng nhập Google thất bại (mã %1$d)</string>
+    <string name="err_drive">Lỗi Google Drive</string>
+    <string name="this_month">Tháng này</string>
+    <string name="month_none">Tháng này chưa có hóa đơn</string>
+    <string name="month_top">Nhiều nhất: %1$s</string>
+    <string name="month_open">Mở tổng kết tháng</string>
+    <string name="summary_title">Tổng kết theo tháng</string>
+    <string name="summary_by_category">Theo danh mục</string>
+    <string name="summary_last12">12 tháng gần đây</string>
+    <string name="summary_uncat">Chưa phân loại</string>
+    <string name="warr_title">Bảo hành sắp hết</string>
+    <string name="warr_b30">Trong 30 ngày</string>
+    <string name="warr_b90">Trong 31 đến 90 ngày</string>
+    <string name="warr_expired">Mới hết hạn</string>
+    <string name="warr_empty_title">Chưa có gì sắp hết hạn</string>
+    <string name="warr_empty_body">Không có bảo hành nào hết hạn trong 90 ngày tới.</string>
+    <string name="warr_see_all">Xem tất cả</string>
+    <string name="not_now">Để sau</string>
+    <string name="open_play">Mở</string>
+    <string name="card_share_btn">Chia sẻ thẻ bảo hành</string>
+    <string name="card_title">Chia sẻ thẻ bảo hành</string>
+    <string name="card_note">Thẻ nhỏ gồm món đồ và ngày bảo hành. Số tiền và ảnh chỉ được thêm nếu bạn chọn.</string>
+    <string name="card_until">Bảo hành đến</string>
+    <string name="card_footer">Lưu bằng Wiz Bill Box</string>
+    <string name="card_with_amount">Kèm số tiền</string>
+    <string name="card_with_photo">Kèm ảnh hóa đơn</string>
+    <string name="card_share_text">Bảo hành %1$s của tôi đến %2$s. Lưu bằng Wiz Bill Box: %3$s</string>
+    <string name="send_feedback">Gửi phản hồi</string>
+    <string name="feedback_no_mail">Không có ứng dụng email. Đã sao chép địa chỉ valvetecho77@gmail.com.</string>
+    <string name="more_wiz_apps">Thêm ứng dụng Wiz</string>
+    <string name="more_wiz_sub">Các công cụ miễn phí khác của Wiz Labs</string>
+    <string name="fam_dip">Bảng đo bồn nhiên liệu, ngoại tuyến</string>
+    <string name="fam_fuel">Tỷ trọng nhiên liệu ở 15 °C, tức thì</string>
+    <string name="fam_gpscam">Ảnh đóng dấu vị trí và thời gian</string>
+    <string name="fam_pdf">Quét, gộp và nén PDF</string>
+    <string name="fam_photofit">Ảnh và chữ ký đúng cỡ cho biểu mẫu</string>
+    <string name="widget_desc">Bảo hành hết hạn kế tiếp và số ngày còn lại</string>
+    <string name="widget_label">Bảo hành kế tiếp</string>
+    <string name="widget_preview_days">Còn 42 ngày</string>
+    <string name="widget_none">Không có bảo hành sắp hết</string>
+    <string name="widget_none_hint">Thêm hóa đơn có bảo hành</string>
+    <string name="widget_today">Hết hạn hôm nay</string>
+    <string name="sc_add_short">Thêm hóa đơn</string>
+    <string name="sc_add_long">Thêm một hóa đơn</string>
+    <string name="sc_warr_short">Bảo hành sắp hết</string>
+    <string name="sc_warr_long">Bảo hành sắp hết</string>
+    <plurals name="month_bills">
+        <item quantity="other">%1$d hóa đơn</item>
+    </plurals>
+    <plurals name="widget_days_left">
+        <item quantity="other">Còn %1$d ngày</item>
+    </plurals>
+    <plurals name="msg_restored">
+        <item quantity="other">Đã khôi phục %1$d hóa đơn từ Google Drive</item>
+    </plurals>
+    <plurals name="waiting_upload">
+        <item quantity="other">%1$d hóa đơn đang chờ tải lên</item>
+    </plurals>
+    <plurals name="signout_pending">
+        <item quantity="other">%1$d hóa đơn chưa tải lên và sẽ mất khỏi điện thoại này. Hãy đồng bộ trước nếu có thể.\n\nHóa đơn đã có trong Google Drive vẫn còn đó; đăng nhập lại để lấy về.</item>
+    </plurals>
+</resources>

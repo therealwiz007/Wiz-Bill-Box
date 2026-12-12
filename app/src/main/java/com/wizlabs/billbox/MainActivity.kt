@@ -99,8 +99,9 @@ class MainActivity : ComponentActivity() {
     private val feel by lazy { WizFeel(this) { window.decorView } }
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        installSplashScreen()
+        val splash = installSplashScreen()
         super.onCreate(savedInstanceState)
+        splash.setKeepOnScreenCondition { !vm.loaded.value }
         enableEdgeToEdge() // before setContent; the theme-aware bar style below replaces it once the palette is known
         WizSettings.load(this)
         setContent {
@@ -137,7 +138,8 @@ class MainActivity : ComponentActivity() {
 
     /** A reminder notification opens its bill. */
     private fun openFrom(i: Intent?) {
-        i?.getStringExtra(WarrantyAlarms.EXTRA_BILL)?.let { vm.requestOpen(it); i.removeExtra(WarrantyAlarms.EXTRA_BILL) }
+        i?.getStringExtra(WarrantyAlarms.EXTRA_BILL)?.let { vm.requestOpen(it); i.removeExtra(WarrantyAlarms.EXTRA_BILL); feel.play(com.wizlabs.billbox.engine.Slot.WARRANTY_BELL) }
+        i?.getStringExtra("route")?.takeIf { it == "new" || it == "warranties" }?.let { vm.requestRoute(it); i.removeExtra("route") }
     }
 
     override fun dispatchTouchEvent(ev: android.view.MotionEvent): Boolean {
@@ -165,7 +167,7 @@ object BuildConfigInfo {
 /** How deep a screen sits; navigating deeper slides forward, shallower slides back. */
 private fun depth(r: String) = when {
     r == "welcome" || r == "home" -> 0
-    r.startsWith("detail:") || r == "settings" -> 1
+    r.startsWith("detail:") || r == "settings" || r == "family" || r == "summary" || r == "warranties" -> 1
     else -> 2
 }
 
@@ -204,6 +206,7 @@ private fun App(vm: AppViewModel) {
     val signingIn by vm.signingIn.collectAsStateWithLifecycle()
     val signInError by vm.signInError.collectAsStateWithLifecycle()
     val openBill by vm.openBill.collectAsStateWithLifecycle()
+    val routeRequest by vm.routeRequest.collectAsStateWithLifecycle()
     val snack = remember { SnackbarHostState() }
     var route by rememberSaveable { mutableStateOf("home") }
     var selectedId by rememberSaveable { mutableStateOf<String?>(null) }
@@ -227,6 +230,11 @@ private fun App(vm: AppViewModel) {
     LaunchedEffect(openBill, data.bills) {
         val id = openBill ?: return@LaunchedEffect
         if (data.bills.any { it.id == id }) { if (wide) { selectedId = id; route = "home" } else route = "detail:$id"; vm.openHandled() }
+    }
+    // A launcher shortcut opens "Add bill" or "Warranties ending soon" (only once the welcome screen is out of the way).
+    LaunchedEffect(routeRequest, showWelcome) {
+        val r = routeRequest ?: return@LaunchedEffect
+        if (!showWelcome) { route = r; vm.routeHandled() }
     }
     // A narrow route carried over to a wide window becomes a selection.
     LaunchedEffect(wide, route) {
@@ -262,7 +270,10 @@ private fun App(vm: AppViewModel) {
                             when {
                                 r == "welcome" -> WelcomeScreen(signingIn, signInError, onSignIn = vm::signIn, onSkip = vm::skipSignIn, onPrivacy = { route = "privacy" })
                                 r == "privacy" -> PrivacyScreen { route = "home" }
-                                r == "settings" -> SettingsScreen(vm, data, sync, signingIn, onBack = { route = "home" }, onSignIn = vm::signIn, onPrivacy = { route = "privacy" })
+                                r == "summary" -> com.wizlabs.billbox.ui.screens.MonthlyScreen(data, onBack = { route = "home" })
+                                r == "warranties" -> com.wizlabs.billbox.ui.screens.ExpiringScreen(vm, data, onOpen = { b -> if (wide) { selectedId = b.id; route = "home" } else route = "detail:${b.id}" }, onBack = { route = "home" })
+                                r == "family" -> com.wizlabs.billbox.ui.family.MoreWizAppsScreen(onBack = { route = "settings" })
+                                r == "settings" -> SettingsScreen(vm, data, sync, signingIn, onBack = { route = "home" }, onSignIn = vm::signIn, onPrivacy = { route = "privacy" }, onFamily = { route = "family" })
                                 r == "new" -> BillEditor(vm, null, knownStores, data) { saved ->
                                     if (saved != null) { toast = savedMood(vm, saved, wasNew = true); if (wide) { selectedId = saved.id; route = "home" } else route = "detail:${saved.id}" } else route = "home"
                                 }
@@ -280,7 +291,7 @@ private fun App(vm: AppViewModel) {
                                     else BillDetail(vm, b, data, onBack = { route = "home" }, onEdit = { route = "edit:${b.id}" }, onOpenBill = { route = "detail:${it.id}" })
                                 }
                                 wide -> TwoPane(vm, data, sync, listState, selectedId, onSelect = { selectedId = it }, onRoute = { route = it })
-                                else -> HomeScaffold(vm, data, sync, listState, onOpen = { route = "detail:${it.id}" }, onAdd = { route = "new" }, onSettings = { route = "settings" })
+                                else -> HomeScaffold(vm, data, sync, listState, onOpen = { route = "detail:${it.id}" }, onAdd = { route = "new" }, onSettings = { route = "settings" }, onSummary = { route = "summary" }, onWarranties = { route = "warranties" })
                             }
                         }
                     }
@@ -301,7 +312,7 @@ private fun TwoPane(
     val c = Wiz.c
     Row(Modifier.fillMaxSize()) {
         Box(Modifier.weight(0.4f).fillMaxSize()) {
-            HomeScaffold(vm, data, sync, listState, selectedId, onOpen = { onSelect(it.id) }, onAdd = { onRoute("new") }, onSettings = { onRoute("settings") })
+            HomeScaffold(vm, data, sync, listState, selectedId, onOpen = { onSelect(it.id) }, onAdd = { onRoute("new") }, onSettings = { onRoute("settings") }, onSummary = { onRoute("summary") }, onWarranties = { onRoute("warranties") })
         }
         Box(Modifier.weight(0.6f).fillMaxSize().border(1.dp, c.line)) {
             val b = data.bills.find { it.id == selectedId }

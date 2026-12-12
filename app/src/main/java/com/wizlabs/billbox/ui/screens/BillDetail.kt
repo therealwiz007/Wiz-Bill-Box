@@ -117,9 +117,11 @@ fun BillDetail(vm: AppViewModel, bill: Bill, data: AppData, onBack: () -> Unit, 
     var confirmDelete by remember { mutableStateOf(false) }
     val haptics = rememberWizFeel()
     var viewer by remember { mutableStateOf<Int?>(null) }
+    var shareCard by remember { mutableStateOf(false) }
     if (showBack) WizBackHandler("detail:${bill.id}", onBack = onBack)
     val noViewer = stringResource(R.string.err_no_pdf_viewer)
 
+    if (shareCard) com.wizlabs.billbox.ui.share.ShareCardSheet(vm, bill) { shareCard = false }
     Scaffold(
         containerColor = c.bg,
         topBar = {
@@ -204,7 +206,7 @@ fun BillDetail(vm: AppViewModel, bill: Bill, data: AppData, onBack: () -> Unit, 
                 CountUpText(it, { v -> Fmt.rupees(v) }, MaterialTheme.typography.displaySmall.merge(Numeric), c.text, Modifier.enterUp(1).semantics { contentDescription = words })
             }
 
-            bill.warrantyUntil?.let { w -> WarrantyCard(bill, w, data, Modifier.enterUp(2)) }
+            bill.warrantyUntil?.let { w -> WarrantyCard(bill, w, data, Modifier.enterUp(2), onShareCard = { shareCard = true }) }
 
             WizCard(Modifier.enterUp(3)) {
                 InfoRow(stringResource(R.string.f_store_short), bill.store, Icons.Rounded.Storefront)
@@ -305,7 +307,7 @@ private fun ActionButton(icon: androidx.compose.ui.graphics.vector.ImageVector, 
 
 /** Days-left ring, end date and which reminders are on. */
 @Composable
-private fun WarrantyCard(bill: Bill, w: java.time.LocalDate, data: AppData, modifier: Modifier) {
+private fun WarrantyCard(bill: Bill, w: java.time.LocalDate, data: AppData, modifier: Modifier, onShareCard: () -> Unit) {
     val c = Wiz.c
     val st = WarrantyStatus.of(w, windowDays = data.warrantyReminderDays)
     val total = java.time.temporal.ChronoUnit.DAYS.between(bill.invoiceDate, w).coerceAtLeast(30)
@@ -328,6 +330,11 @@ private fun WarrantyCard(bill: Bill, w: java.time.LocalDate, data: AppData, modi
                     style = MaterialTheme.typography.labelMedium, color = c.muted,
                 )
             }
+        }
+        androidx.compose.material3.TextButton(onClick = onShareCard, Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+            Icon(Icons.Rounded.Share, null, tint = c.accentInk, modifier = Modifier.size(18.dp))
+            Spacer(Modifier.width(8.dp))
+            Text(stringResource(R.string.card_share_btn), color = c.accentInk, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold)
         }
     }
 }

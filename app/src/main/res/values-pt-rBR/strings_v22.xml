@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not native-reviewed (tools/i18n/locales_v22.py). -->
+<resources>
+    <string name="app_name">Bill Box</string>
+    <string name="app_full_name">Wiz Bill Box</string>
+    <string name="f_gstin_short">GSTIN</string>
+    <string name="pay_upi">UPI</string>
+    <string name="pay_emi">EMI</string>
+    <string name="add_pdf">PDF</string>
+    <string name="empty_checking">Procurando suas notas no Google Drive…</string>
+    <string name="pick_bill_title">Escolha uma nota</string>
+    <string name="pick_bill_body">Escolha uma nota à esquerda para ver os detalhes.</string>
+    <string name="pill_uploading_n">Enviando %1$d</string>
+    <string name="sync_error_title">Não foi possível acessar o Drive</string>
+    <string name="cd_saved_drive">Salvo no Google Drive</string>
+    <string name="cd_local_only">Só neste celular</string>
+    <string name="cd_waiting_upload">Aguardando envio</string>
+    <string name="cd_bill_photo">Foto da nota</string>
+    <string name="cd_rupees">%1$s rupias</string>
+    <string name="pdf_too_big">Esse PDF tem mais de 15 MB</string>
+    <string name="pdf_unreadable">Não foi possível ler esse PDF</string>
+    <string name="err_picture">Não foi possível ler essa imagem</string>
+    <string name="err_no_camera">Nenhum app de câmera encontrado</string>
+    <string name="err_no_pdf_viewer">Nenhum app para abrir PDFs</string>
+    <string name="delete_body_drive">Será removida deste celular e movida para a lixeira do seu Google Drive (você pode restaurar por 30 dias).</string>
+    <string name="signout_body">As notas saem deste celular mas continuam no seu Google Drive. Entre de novo (em qualquer celular) para recuperá-las.</string>
+    <string name="sign_in_again">Entre de novo para sincronizar</string>
+    <string name="remind_note">Os lembretes podem chegar algumas horas atrasados com a Economia de bateria ativa.</string>
+    <string name="notif_channel_desc">Avisa antes de uma garantia acabar</string>
+    <string name="msg_signin_incomplete">O login não foi concluído</string>
+    <string name="err_not_set_up">O login do Google ainda não está configurado nesta versão (falta o cliente OAuth / SHA-1). Veja o README.</string>
+    <string name="err_signin_failed">Falha no login do Google (código %1$d)</string>
+    <string name="err_drive">Erro do Google Drive</string>
+    <string name="this_month">Este mês</string>
+    <string name="month_none">Ainda não há notas neste mês</string>
+    <string name="month_top">Maior: %1$s</string>
+    <string name="month_open">Abrir resumo mensal</string>
+    <string name="summary_title">Resumo mensal</string>
+    <string name="summary_by_category">Por categoria</string>
+    <string name="summary_last12">Últimos 12 meses</string>
+    <string name="summary_uncat">Sem categoria</string>
+    <string name="warr_title">Garantias a vencer</string>
+    <string name="warr_b30">Em até 30 dias</string>
+    <string name="warr_b90">Em 31 a 90 dias</string>
+    <string name="warr_expired">Terminadas há pouco</string>
+    <string name="warr_empty_title">Nada vence em breve</string>
+    <string name="warr_empty_body">Nenhuma garantia termina nos próximos 90 dias.</string>
+    <string name="warr_see_all">Ver todas</string>
+    <string name="not_now">Agora não</string>
+    <string name="open_play">Abrir</string>
+    <string name="card_share_btn">Compartilhar cartão de garantia</string>
+    <string name="card_title">Compartilhar cartão de garantia</string>
+    <string name="card_note">Um cartão simples com o item e a data da garantia. Valores e fotos só entram se você marcar.</string>
+    <string name="card_until">Garantia até</string>
+    <string name="card_footer">Salvo com o Wiz Bill Box</string>
+    <string name="card_with_amount">Incluir o valor</string>
+    <string name="card_with_photo">Incluir a foto da nota</string>
+    <string name="card_share_text">A garantia do meu %1$s vai até %2$s. Salvo com o Wiz Bill Box: %3$s</string>
+    <string name="send_feedback">Enviar feedback</string>
+    <string name="feedback_no_mail">Nenhum app de e-mail. O endereço valvetecho77@gmail.com foi copiado.</string>
+    <string name="more_wiz_apps">Mais apps Wiz</string>
+    <string name="more_wiz_sub">Outras ferramentas gratuitas da Wiz Labs</string>
+    <string name="fam_dip">Tabelas de régua de tanques, offline</string>
+    <string name="fam_fuel">Densidade do combustível a 15 °C, na hora</string>
+    <string name="fam_gpscam">Fotos com local e hora</string>
+    <string name="fam_pdf">Escaneie, una e reduza PDFs</string>
+    <string name="fam_photofit">Fotos e assinaturas no tamanho exato dos formulários</string>
+    <string name="widget_desc">A garantia que termina primeiro e quantos dias faltam</string>
+    <string name="widget_label">Próxima garantia</string>
+    <string name="widget_preview_days">Faltam 42 dias</string>
+    <string name="widget_none">Nenhuma garantia a vencer</string>
+    <string name="widget_none_hint">Adicione uma nota com garantia</string>
+    <string name="widget_today">Termina hoje</string>
+    <string name="sc_add_short">Adicionar nota</string>
+    <string name="sc_add_long">Adicionar uma nota</string>
+    <string name="sc_warr_short">Garantias a vencer</string>
+    <string name="sc_warr_long">Garantias a vencer</string>
+    <plurals name="month_bills">
+        <item quantity="one">%1$d nota</item>
+        <item quantity="other">%1$d notas</item>
+        <item quantity="many">%1$d notas</item>
+    </plurals>
+    <plurals name="widget_days_left">
+        <item quantity="one">Falta %1$d dia</item>
+        <item quantity="other">Faltam %1$d dias</item>
+        <item quantity="many">Faltam %1$d dias</item>
+    </plurals>
+    <plurals name="msg_restored">
+        <item quantity="one">%1$d nota restaurada do Google Drive</item>
+        <item quantity="other">%1$d notas restauradas do Google Drive</item>
+        <item quantity="many">%1$d notas restauradas do Google Drive</item>
+    </plurals>
+    <plurals name="waiting_upload">
+        <item quantity="one">%1$d nota aguardando envio</item>
+        <item quantity="other">%1$d notas aguardando envio</item>
+        <item quantity="many">%1$d notas aguardando envio</item>
+    </plurals>
+    <plurals name="signout_pending">
+        <item quantity="one">%1$d nota ainda não foi enviada e será perdida deste celular. Sincronize antes, se puder.\n\nAs notas que já estão no Google Drive continuam lá; entre de novo para recuperá-las.</item>
+        <item quantity="other">%1$d notas ainda não foram enviadas e serão perdidas deste celular. Sincronize antes, se puder.\n\nAs notas que já estão no Google Drive continuam lá; entre de novo para recuperá-las.</item>
+        <item quantity="many">%1$d notas ainda não foram enviadas e serão perdidas deste celular. Sincronize antes, se puder.\n\nAs notas que já estão no Google Drive continuam lá; entre de novo para recuperá-las.</item>
+    </plurals>
+</resources>

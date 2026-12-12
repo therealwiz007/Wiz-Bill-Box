@@ -34,6 +34,7 @@ object WarrantyAlarms {
 
     /** Schedules the next check, or cancels it when no reminder is on or no bill has a warranty. */
     fun schedule(context: Context, data: AppData = load(context)) {
+        WarrantyWidget.refresh(context, data)
         val am = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
         val pi = checkIntent(context)
         val needed = WarrantyScheduler.enabledOffsets(data).isNotEmpty() && data.bills.any { it.warrantyUntil != null }

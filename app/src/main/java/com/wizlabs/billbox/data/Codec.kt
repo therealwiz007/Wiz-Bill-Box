@@ -20,6 +20,12 @@ object Codec {
 
     /** The portable form of a bill: what goes into Drive. No phone-specific file names. */
     fun billToJson(b: Bill): JSONObject = JSONObject().apply {
+        // 2.2.0: keys written by a newer app that this version does not know are carried through untouched.
+        // Known keys are written after them, so an extra can never shadow a real field.
+        if (b.extras.isNotBlank()) runCatching {
+            val x = JSONObject(b.extras)
+            x.keys().forEach { k -> if (k !in KNOWN_KEYS) put(k, x.get(k)) }
+        }
         put("format", FORMAT)
         put("app", APP)
         put("id", b.id)
@@ -76,7 +82,45 @@ object Codec {
         driveFolderId = o.optStringOrNull("driveFolderId"),
         driveJsonId = o.optStringOrNull("driveJsonId"),
         dirty = o.optBoolean("dirty", false),
+        extras = extrasFrom(o),
     )
+
+    /** Every top-level key this version writes or keeps locally. Anything else is somebody else's field. */
+    val KNOWN_KEYS: Set<String> = setOf(
+        "format", "app", "id", "store", "product", "invoiceDate", "amount", "invoiceNumber", "category", "paymentMode",
+        "warrantyUntil", "gstin", "notes", "warrantyTerms", "details", "createdAt", "updatedAt", "photos", "files",
+        "driveFolderId", "driveJsonId", "dirty",
+    )
+
+    private fun extrasFrom(o: JSONObject): String {
+        val x = JSONObject()
+        o.keys().forEach { k -> if (k !in KNOWN_KEYS) x.put(k, o.get(k)) }
+        return if (x.length() == 0) "" else x.toString()
+    }
+
+    /**
+     * What to upload when bill.json already exists in Drive: start from the remote file, overwrite the fields this
+     * version owns with the phone's values (removing optional ones the phone does not have), and keep every other key
+     * of the remote file. A writer that does not know a newer field therefore never wipes it.
+     */
+    fun mergeForPush(remote: JSONObject?, b: Bill): JSONObject {
+        val mine = billToJson(b)
+        if (remote == null) return mine
+        val out = JSONObject(remote.toString())
+        listOf("warrantyTerms", "details", "files").forEach { out.remove(it) }
+        mine.keys().forEach { k -> out.put(k, mine.get(k)) }
+        // Nested unknown keys: a photo or file entry keeps the fields of the remote entry it replaces.
+        listOf("photos", "files").forEach { arrKey ->
+            val remoteArr = remote.optJSONArray(arrKey) ?: return@forEach
+            val outArr = out.optJSONArray(arrKey) ?: return@forEach
+            for (i in 0 until outArr.length()) {
+                val mineObj = outArr.optJSONObject(i) ?: continue
+                val before = remoteArr.objects().firstOrNull { it.optString("id") == mineObj.optString("id") } ?: continue
+                before.keys().forEach { k -> if (!mineObj.has(k)) mineObj.put(k, before.get(k)) }
+            }
+        }
+        return out
+    }
 
     /** Every key is kept (even ones this version does not know) so a later field survives an edit here. */
     private fun detailsFrom(d: JSONObject?): Map<String, String> {

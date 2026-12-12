@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not native-reviewed (tools/i18n/locales_v22.py). -->
+<resources>
+    <string name="app_name">Bill Box</string>
+    <string name="app_full_name">Wiz Bill Box</string>
+    <string name="f_gstin_short">GSTIN</string>
+    <string name="pay_upi">UPI</string>
+    <string name="pay_emi">EMI</string>
+    <string name="add_pdf">PDF</string>
+    <string name="empty_checking">Belege werden in Google Drive gesucht…</string>
+    <string name="pick_bill_title">Beleg auswählen</string>
+    <string name="pick_bill_body">Wählen Sie links einen Beleg, um Details zu sehen.</string>
+    <string name="pill_uploading_n">Lade %1$d hoch</string>
+    <string name="sync_error_title">Drive nicht erreichbar</string>
+    <string name="cd_saved_drive">In Google Drive gespeichert</string>
+    <string name="cd_local_only">Nur auf diesem Telefon</string>
+    <string name="cd_waiting_upload">Wartet auf Upload</string>
+    <string name="cd_bill_photo">Belegfoto</string>
+    <string name="cd_rupees">%1$s Rupien</string>
+    <string name="pdf_too_big">Dieses PDF ist größer als 15 MB</string>
+    <string name="pdf_unreadable">Dieses PDF ließ sich nicht lesen</string>
+    <string name="err_picture">Dieses Bild ließ sich nicht lesen</string>
+    <string name="err_no_camera">Keine Kamera-App gefunden</string>
+    <string name="err_no_pdf_viewer">Keine App zum Öffnen von PDFs</string>
+    <string name="delete_body_drive">Der Beleg wird von diesem Telefon entfernt und in den Papierkorb Ihres Google Drive verschoben (30 Tage lang wiederherstellbar).</string>
+    <string name="signout_body">Belege werden von diesem Telefon entfernt, bleiben aber in Ihrem Google Drive. Melden Sie sich erneut an (auf jedem Telefon), um sie zurückzuholen.</string>
+    <string name="sign_in_again">Zum Synchronisieren erneut anmelden</string>
+    <string name="remind_note">Bei aktivem Energiesparmodus können Erinnerungen einige Stunden zu spät kommen.</string>
+    <string name="notif_channel_desc">Warnt Sie, bevor eine Garantie abläuft</string>
+    <string name="msg_signin_incomplete">Die Anmeldung wurde nicht abgeschlossen</string>
+    <string name="err_not_set_up">Die Google-Anmeldung ist für diese Version noch nicht eingerichtet (OAuth-Client / SHA-1 fehlt). Siehe README.</string>
+    <string name="err_signin_failed">Google-Anmeldung fehlgeschlagen (Code %1$d)</string>
+    <string name="err_drive">Google-Drive-Fehler</string>
+    <string name="this_month">Diesen Monat</string>
+    <string name="month_none">Diesen Monat noch keine Belege</string>
+    <string name="month_top">Meist: %1$s</string>
+    <string name="month_open">Monatsübersicht öffnen</string>
+    <string name="summary_title">Monatsübersicht</string>
+    <string name="summary_by_category">Nach Kategorie</string>
+    <string name="summary_last12">Letzte 12 Monate</string>
+    <string name="summary_uncat">Ohne Kategorie</string>
+    <string name="warr_title">Garantien laufen bald ab</string>
+    <string name="warr_b30">Innerhalb von 30 Tagen</string>
+    <string name="warr_b90">In 31 bis 90 Tagen</string>
+    <string name="warr_expired">Kürzlich abgelaufen</string>
+    <string name="warr_empty_title">Nichts läuft bald ab</string>
+    <string name="warr_empty_body">In den nächsten 90 Tagen läuft keine Garantie ab.</string>
+    <string name="warr_see_all">Alle ansehen</string>
+    <string name="not_now">Nicht jetzt</string>
+    <string name="open_play">Öffnen</string>
+    <string name="card_share_btn">Garantiekarte teilen</string>
+    <string name="card_title">Garantiekarte teilen</string>
+    <string name="card_note">Eine kleine Karte mit Artikel und Garantiedatum. Beträge und Fotos kommen nur dazu, wenn Sie sie ankreuzen.</string>
+    <string name="card_until">Garantie bis</string>
+    <string name="card_footer">Gespeichert mit Wiz Bill Box</string>
+    <string name="card_with_amount">Betrag einfügen</string>
+    <string name="card_with_photo">Belegfoto einfügen</string>
+    <string name="card_share_text">Die Garantie für mein %1$s läuft bis %2$s. Gespeichert mit Wiz Bill Box: %3$s</string>
+    <string name="send_feedback">Feedback senden</string>
+    <string name="feedback_no_mail">Keine Mail-App gefunden. Die Adresse valvetecho77@gmail.com wurde kopiert.</string>
+    <string name="more_wiz_apps">Weitere Wiz-Apps</string>
+    <string name="more_wiz_sub">Weitere kostenlose Tools von Wiz Labs</string>
+    <string name="fam_dip">Peiltabellen für Tanks, offline</string>
+    <string name="fam_fuel">Kraftstoffdichte bei 15 °C, sofort</string>
+    <string name="fam_gpscam">Fotos mit Ort und Zeit</string>
+    <string name="fam_pdf">PDFs scannen, zusammenführen, verkleinern</string>
+    <string name="fam_photofit">Fotos und Unterschriften in Formulargröße</string>
+    <string name="widget_desc">Die als Nächstes ablaufende Garantie und die Resttage</string>
+    <string name="widget_label">Nächste Garantie</string>
+    <string name="widget_preview_days">Noch 42 Tage</string>
+    <string name="widget_none">Keine ablaufende Garantie</string>
+    <string name="widget_none_hint">Beleg mit Garantie hinzufügen</string>
+    <string name="widget_today">Läuft heute ab</string>
+    <string name="sc_add_short">Beleg hinzufügen</string>
+    <string name="sc_add_long">Einen Beleg hinzufügen</string>
+    <string name="sc_warr_short">Garantien</string>
+    <string name="sc_warr_long">Garantien laufen bald ab</string>
+    <plurals name="month_bills">
+        <item quantity="one">%1$d Beleg</item>
+        <item quantity="other">%1$d Belege</item>
+    </plurals>
+    <plurals name="widget_days_left">
+        <item quantity="one">Noch %1$d Tag</item>
+        <item quantity="other">Noch %1$d Tage</item>
+    </plurals>
+    <plurals name="msg_restored">
+        <item quantity="one">%1$d Beleg aus Google Drive wiederhergestellt</item>
+        <item quantity="other">%1$d Belege aus Google Drive wiederhergestellt</item>
+    </plurals>
+    <plurals name="waiting_upload">
+        <item quantity="one">%1$d Beleg wartet auf Upload</item>
+        <item quantity="other">%1$d Belege warten auf Upload</item>
+    </plurals>
+    <plurals name="signout_pending">
+        <item quantity="one">%1$d Beleg wurde noch nicht hochgeladen und geht auf diesem Telefon verloren. Synchronisieren Sie vorher, wenn möglich.\n\nBelege, die schon in Google Drive liegen, bleiben dort; melden Sie sich erneut an, um sie zurückzuholen.</item>
+        <item quantity="other">%1$d Belege wurden noch nicht hochgeladen und gehen auf diesem Telefon verloren. Synchronisieren Sie vorher, wenn möglich.\n\nBelege, die schon in Google Drive liegen, bleiben dort; melden Sie sich erneut an, um sie zurückzuholen.</item>
+    </plurals>
+</resources>

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 2.2.0: monthly summary, warranties ending, widget, shortcuts, photo reading, share card, feedback, family. -->
+    <string name="this_month">This month</string>
+    <string name="month_none">No bills this month yet</string>
+    <string name="month_top">Top: %1$s</string>
+    <string name="month_open">Open monthly summary</string>
+    <plurals name="month_bills">
+        <item quantity="one">%1$d bill</item>
+        <item quantity="other">%1$d bills</item>
+    </plurals>
+    <string name="summary_title">Monthly summary</string>
+    <string name="summary_by_category">By category</string>
+    <string name="summary_last12">Last 12 months</string>
+    <string name="summary_uncat">No category</string>
+    <string name="warr_title">Warranties ending soon</string>
+    <string name="warr_b30">Within 30 days</string>
+    <string name="warr_b90">In 31 to 90 days</string>
+    <string name="warr_expired">Ended recently</string>
+    <string name="warr_empty_title">Nothing ending soon</string>
+    <string name="warr_empty_body">No warranty ends in the next 90 days.</string>
+    <string name="warr_see_all">See all</string>
+    <string name="not_now">Not now</string>
+    <string name="open_play">Open</string>
+    <string name="card_share_btn">Share warranty card</string>
+    <string name="card_title">Share warranty card</string>
+    <string name="card_note">A small card with the item and its warranty date. Amounts and photos are only added if you tick them.</string>
+    <string name="card_until">Warranty until</string>
+    <string name="card_footer">Saved with Wiz Bill Box</string>
+    <string name="card_with_amount">Include the amount</string>
+    <string name="card_with_photo">Include the bill photo</string>
+    <string name="card_share_text">My %1$s warranty runs until %2$s. Saved with Wiz Bill Box: %3$s</string>
+    <string name="send_feedback">Send feedback</string>
+    <string name="feedback_no_mail">No mail app found. The address valvetecho77@gmail.com is copied.</string>
+    <string name="more_wiz_apps">More Wiz apps</string>
+    <string name="more_wiz_sub">Other free tools from Wiz Labs</string>
+    <string name="fam_dip">Dip charts for fuel tanks, offline</string>
+    <string name="fam_fuel">Fuel density at 15°C, instant</string>
+    <string name="fam_gpscam">Photos stamped with place and time</string>
+    <string name="fam_pdf">Scan, merge and shrink PDFs</string>
+    <string name="fam_photofit">Photos and signatures sized for exam forms</string>
+    <string name="widget_desc">The warranty that ends next, and how many days are left</string>
+    <string name="widget_label">Next warranty</string>
+    <string name="widget_preview_item" translatable="false">LG TV 43"</string>
+    <string name="widget_preview_days">42 days left</string>
+    <string name="widget_none">No warranty ending</string>
+    <string name="widget_none_hint">Add a bill with a warranty</string>
+    <string name="widget_today">Ends today</string>
+    <plurals name="widget_days_left">
+        <item quantity="one">%1$d day left</item>
+        <item quantity="other">%1$d days left</item>
+    </plurals>
+    <string name="sc_add_short">Add bill</string>
+    <string name="sc_add_long">Add a bill</string>
+    <string name="sc_warr_short">Warranties ending</string>
+    <string name="sc_warr_long">Warranties ending soon</string>
+</resources>
