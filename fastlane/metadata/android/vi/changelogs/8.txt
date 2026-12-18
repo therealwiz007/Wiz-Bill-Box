@@ -1,0 +1,1 @@
+Mới: chạm «Điền số tiền và ngày từ ảnh» khi thêm hóa đơn. Ảnh được đọc ngay trên điện thoại, không tải lên đâu cả, và bạn kiểm tra trước khi lưu.

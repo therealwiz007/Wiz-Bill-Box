@@ -1,0 +1,1 @@
+New: tap “Fill amount and date from photo” when you add a bill. It reads the photo on your phone, nothing is uploaded, and you check it before saving.

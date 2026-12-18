@@ -18,6 +18,7 @@ WARRANTY TRACKER
 
 BILL AND RECEIPT ORGANIZER
 • Snap a bill with the camera, pick photos from the gallery, or add a PDF bill
+• Fill the amount and date from the bill photo: it is read on your phone, nothing is uploaded, and you check it before saving
 • Store bills and invoices with just the store, product and date; add amount, invoice number, GSTIN, payment mode, category and notes if you like
 • Store names you used before are suggested as you type
 • Filter by 14 categories; sort by date, amount or store
@@ -74,6 +75,7 @@ HI_FULL = """बिल खो गया तो वारंटी भी गई?
 
 बिल और रसीद ऑर्गनाइज़र
 • कैमरे से बिल की फ़ोटो लें, गैलरी से फ़ोटो चुनें, या PDF बिल जोड़ें
+• बिल की फ़ोटो से रकम और तारीख भरें: फ़ोटो आपके फ़ोन पर पढ़ी जाती है, कुछ अपलोड नहीं होता, और सेव से पहले आप जाँच लेते हैं
 • दुकान, प्रोडक्ट और तारीख काफ़ी है; चाहें तो रकम, इनवॉइस नंबर, GSTIN, पेमेंट मोड, कैटेगरी और नोट जोड़ें
 • पहले लिखे दुकानों के नाम टाइप करते समय सुझाए जाते हैं
 • 14 कैटेगरी से फ़िल्टर करें; तारीख, रकम या दुकान से क्रम बदलें

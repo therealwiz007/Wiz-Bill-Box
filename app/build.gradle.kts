@@ -12,8 +12,8 @@ android {
         applicationId = "com.wizlabs.billbox"
         minSdk = 26
         targetSdk = 36
-        versionCode = 7
-        versionName = "2.2.0"
+        versionCode = 8
+        versionName = "2.3.0"
         // Ship only these 12 locales' resources (drops dozens of unused library translations).
         resourceConfigurations += listOf("en", "hi", "es", "pt-rBR", "in", "ar", "ru", "tr", "vi", "fr", "de", "bn")
     }

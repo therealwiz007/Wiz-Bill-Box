@@ -10,6 +10,7 @@ WARRANTY TRACKER
 
 BILL AND RECEIPT ORGANIZER
 • Snap a bill with the camera, pick photos from the gallery, or add a PDF bill
+• Fill the amount and date from the bill photo: it is read on your phone, nothing is uploaded, and you check it before saving
 • Store bills and invoices with just the store, product and date; add amount, invoice number, GSTIN, payment mode, category and notes if you like
 • Store names you used before are suggested as you type
 • Filter by 14 categories; sort by date, amount or store
