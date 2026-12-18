@@ -1,0 +1,1 @@
+Novedad: toca «Rellenar importe y fecha desde la foto» al añadir una factura. Lee la foto en tu teléfono, no se sube nada y tú la revisas antes de guardar.

@@ -75,6 +75,12 @@
     <string name="sc_add_long">Добавить чек</string>
     <string name="sc_warr_short">Гарантии</string>
     <string name="sc_warr_long">Скоро закончатся гарантии</string>
+    <string name="scan_button">Заполнить сумму и дату по фото</string>
+    <string name="scan_reading">Читаю чек…</string>
+    <string name="scan_found">Найдено: %1$s, дата %2$s. Проверьте перед сохранением.</string>
+    <string name="scan_found_amount">Найдена сумма: %1$s. Проверьте перед сохранением.</string>
+    <string name="scan_found_date">Найдена дата: %1$s. Проверьте перед сохранением.</string>
+    <string name="scan_none">Не удалось прочитать сумму и дату. Введите их сами.</string>
     <plurals name="month_bills">
         <item quantity="one">%1$d чек</item>
         <item quantity="few">%1$d чека</item>

@@ -29,16 +29,21 @@ object ReceiptParser {
             // "TOTAL" on one line, the number on the next
             return lines.getOrNull(i + 1)?.takeIf { skipKeys.find(it) == null }?.let { numbersIn(it).lastOrNull() }
         }
+        // The biggest number that is marked as money or has paise.
+        fun biggestMoney(): Double? = lines.filter { skipKeys.find(it) == null }.flatMap { l ->
+            val marked = currency.containsMatchIn(l)
+            number.findAll(l).filter { marked || it.groupValues[1].contains('.') }.mapNotNull { it.groupValues[1].replace(",", "").toDoubleOrNull() }.toList()
+        }.filter { it > 0 }.maxOrNull()
+
         for (keys in listOf(strongKeys, weakKeys)) {
             val hits = lines.indices.filter { keys.containsMatchIn(lines[it]) && (keys === strongKeys || skipKeys.find(lines[it]) == null) }
             // The last "total" on a receipt is usually the final one.
             hits.reversed().forEach { i -> valueFor(i)?.let { return it } }
+            // A "Grand total" label with no number beside it: text readers often return the labels as one column and the numbers as another.
+            // The grand total is the biggest amount on the bill, so do not let a weak word like "paid" pick the first number of that column.
+            if (keys === strongKeys && hits.isNotEmpty()) biggestMoney()?.let { return it }
         }
-        // No keyword: the biggest number that is marked as money or has paise.
-        return lines.filter { skipKeys.find(it) == null }.flatMap { l ->
-            val marked = currency.containsMatchIn(l)
-            number.findAll(l).filter { marked || it.groupValues[1].contains('.') }.mapNotNull { it.groupValues[1].replace(",", "").toDoubleOrNull() }.toList()
-        }.filter { it > 0 }.maxOrNull()
+        return biggestMoney()
     }
 
     private val monthNames = Month.entries.associateBy { it.getDisplayName(java.time.format.TextStyle.SHORT, Locale.ENGLISH).lowercase().trimEnd('.') } +

@@ -45,6 +45,12 @@
     <string name="sc_add_long">एक बिल जोड़ें</string>
     <string name="sc_warr_short">वारंटी खत्म</string>
     <string name="sc_warr_long">जल्द खत्म होने वाली वारंटी</string>
+    <string name="scan_button">फ़ोटो से रकम और तारीख भरें</string>
+    <string name="scan_reading">बिल पढ़ा जा रहा है…</string>
+    <string name="scan_found">%1$s मिला, तारीख %2$s। सेव करने से पहले जाँच लें।</string>
+    <string name="scan_found_amount">रकम मिली: %1$s। सेव करने से पहले जाँच लें।</string>
+    <string name="scan_found_date">तारीख मिली: %1$s। सेव करने से पहले जाँच लें।</string>
+    <string name="scan_none">रकम या तारीख पढ़ी नहीं जा सकी। खुद भरें।</string>
     <plurals name="month_bills">
         <item quantity="one">%1$d बिल</item>
         <item quantity="other">%1$d बिल</item>

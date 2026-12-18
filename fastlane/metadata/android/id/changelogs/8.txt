@@ -1,0 +1,1 @@
+Baru: ketuk «Isi jumlah dan tanggal dari foto» saat menambah nota. Foto dibaca di ponsel Anda, tidak ada yang diunggah, dan Anda memeriksanya sebelum menyimpan.
