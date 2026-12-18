@@ -75,6 +75,12 @@
     <string name="sc_add_long">Ajouter une facture</string>
     <string name="sc_warr_short">Garanties</string>
     <string name="sc_warr_long">Garanties bientôt finies</string>
+    <string name="scan_button">Remplir montant et date depuis la photo</string>
+    <string name="scan_reading">Lecture de la facture…</string>
+    <string name="scan_found">Trouvé : %1$s le %2$s. Vérifiez avant d\'enregistrer.</string>
+    <string name="scan_found_amount">Montant trouvé : %1$s. Vérifiez avant d\'enregistrer.</string>
+    <string name="scan_found_date">Date trouvée : %1$s. Vérifiez avant d\'enregistrer.</string>
+    <string name="scan_none">Impossible de lire un montant ou une date. Saisissez-les.</string>
     <plurals name="month_bills">
         <item quantity="one">%1$d facture</item>
         <item quantity="other">%1$d factures</item>

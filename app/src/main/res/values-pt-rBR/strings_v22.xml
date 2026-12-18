@@ -75,6 +75,12 @@
     <string name="sc_add_long">Adicionar uma nota</string>
     <string name="sc_warr_short">Garantias a vencer</string>
     <string name="sc_warr_long">Garantias a vencer</string>
+    <string name="scan_button">Preencher valor e data pela foto</string>
+    <string name="scan_reading">Lendo a nota…</string>
+    <string name="scan_found">Encontrado %1$s em %2$s. Confira antes de salvar.</string>
+    <string name="scan_found_amount">Valor encontrado: %1$s. Confira antes de salvar.</string>
+    <string name="scan_found_date">Data encontrada: %1$s. Confira antes de salvar.</string>
+    <string name="scan_none">Não foi possível ler valor nem data. Digite você mesmo.</string>
     <plurals name="month_bills">
         <item quantity="one">%1$d nota</item>
         <item quantity="other">%1$d notas</item>

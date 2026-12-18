@@ -70,6 +70,13 @@ dependencies {
     implementation("com.google.android.play:app-update:2.1.0")
     implementation("com.google.android.play:review:2.0.2")
 
+    // On-device receipt text reader. Bundled model (works offline and on the very first scan; nothing is downloaded or uploaded).
+    implementation("com.google.mlkit:text-recognition:16.0.1")
+    implementation("com.google.android.gms:play-services-mlkit-text-recognition-common:19.1.1")
+    // ML Kit pulls older appcompat/fragment whose archives are not in the offline cache; the newer ones are.
+    implementation("androidx.appcompat:appcompat:1.7.1")
+    implementation("androidx.fragment:fragment:1.8.9")
+
     debugImplementation("androidx.compose.ui:ui-tooling")
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.json:json:20240303")

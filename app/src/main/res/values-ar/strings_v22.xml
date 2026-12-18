@@ -75,6 +75,12 @@
     <string name="sc_add_long">إضافة فاتورة</string>
     <string name="sc_warr_short">ضمانات تنتهي</string>
     <string name="sc_warr_long">ضمانات تنتهي قريبًا</string>
+    <string name="scan_button">تعبئة المبلغ والتاريخ من الصورة</string>
+    <string name="scan_reading">جارٍ قراءة الفاتورة…</string>
+    <string name="scan_found">تم العثور على %1$s بتاريخ %2$s. راجعه قبل الحفظ.</string>
+    <string name="scan_found_amount">المبلغ المكتشف: %1$s. راجعه قبل الحفظ.</string>
+    <string name="scan_found_date">التاريخ المكتشف: %1$s. راجعه قبل الحفظ.</string>
+    <string name="scan_none">تعذّرت قراءة مبلغ أو تاريخ. اكتبهما بنفسك.</string>
     <plurals name="month_bills">
         <item quantity="zero">لا فواتير</item>
         <item quantity="one">فاتورة واحدة</item>

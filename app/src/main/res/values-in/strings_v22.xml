@@ -75,6 +75,12 @@
     <string name="sc_add_long">Tambah satu nota</string>
     <string name="sc_warr_short">Garansi habis</string>
     <string name="sc_warr_long">Garansi segera habis</string>
+    <string name="scan_button">Isi jumlah dan tanggal dari foto</string>
+    <string name="scan_reading">Membaca nota…</string>
+    <string name="scan_found">Ditemukan %1$s pada %2$s. Periksa sebelum menyimpan.</string>
+    <string name="scan_found_amount">Jumlah ditemukan: %1$s. Periksa sebelum menyimpan.</string>
+    <string name="scan_found_date">Tanggal ditemukan: %1$s. Periksa sebelum menyimpan.</string>
+    <string name="scan_none">Jumlah dan tanggal tidak terbaca. Silakan isi sendiri.</string>
     <plurals name="month_bills">
         <item quantity="other">%1$d nota</item>
     </plurals>
