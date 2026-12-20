@@ -1,6 +1,6 @@
-Lost the bill, lost the warranty? Wiz Bill Box is a warranty tracker and bill organizer for Android. Snap each bill once, keep it in your own Google Drive, and get a warranty reminder before coverage ends.
+Bill keeper and warranty tracker for Android. Wiz Bill Box saves every bill and receipt in your own Google Drive and sends a warranty reminder before coverage ends.
 
-When the washing machine, AC, phone or tyre fails, the bill is the proof. Wiz Bill Box is a simple receipt organizer for store bills, GST invoices, purchase receipts and warranty cards, so the warranty claim, the return or the tax file is one search away.
+Lost the bill, lost the warranty? Snap each bill and warranty card once. When the washing machine, AC, phone or tyre fails, the bill is the proof, and one search finds it for the warranty claim, the return or the tax file. A simple bill organizer and receipt organizer for store bills, GST invoices, purchase receipts and warranty cards.
 
 WARRANTY TRACKER
 • See active, expiring and expired warranties at a glance
@@ -10,9 +10,7 @@ WARRANTY TRACKER
 
 BILL AND RECEIPT ORGANIZER
 • Snap a bill with the camera, pick photos from the gallery, or add a PDF bill
-• Fill the amount and date from the bill photo: it is read on your phone, nothing is uploaded, and you check it before saving
 • Store bills and invoices with just the store, product and date; add amount, invoice number, GSTIN, payment mode, category and notes if you like
-• Store names you used before are suggested as you type
 • Filter by 14 categories; sort by date, amount or store
 
 THE RIGHT DETAILS FOR EVERY PURCHASE
@@ -26,7 +24,6 @@ YOUR GOOGLE DRIVE, YOUR DATA
 • The app can see only the files it created (Google's drive.file access)
 • Sign in on a new phone and every bill comes back
 • Works offline first: bills upload when you are back online
-• Try it without signing in: bills stay on this phone until you sign in
 
 MADE FOR INDIAN HOUSEHOLDS
 • Keep the warranty card and purchase bill for your AC, fridge, washing machine, TV, mobile phone and laptop together
@@ -38,7 +35,6 @@ MADE FOR INDIAN HOUSEHOLDS
 FIND ANY BILL FAST
 • Search by store, product, invoice number, notes or GSTIN
 • Export all bills to a CSV file
-• Dark mode, Hindi, and a two-pane layout on tablets
 
 HOW IT WORKS
 1. Open Wiz Bill Box. Sign in with Google to back up to your Drive, or start without it.
@@ -46,11 +42,14 @@ HOW IT WORKS
 3. The warranty tracker sends a warranty reminder before the warranty ends.
 
 FAQ
-What is Wiz Bill Box? A bill organizer, receipt organizer and warranty tracker in one app.
+What is Wiz Bill Box? A bill keeper, bill organizer, receipt organizer and warranty tracker in one app.
 Is it a bill payment reminder? No. It does not track due dates or payments. It keeps your bills, receipts and warranties, and reminds you before a warranty expires.
+How do I keep a warranty card on my phone? Snap the warranty card with the bill, pick the warranty length, and Wiz Bill Box reminds you before it ends.
+Where can I save purchase bills and receipts? In Wiz Bill Box: on your phone, and in your own Google Drive if you sign in.
+Can I keep tyre, car and bike bills? Yes. Add the vehicle number, tyre position, size, odometer reading and fitting date, and see every part and bill for one vehicle together.
 How do I track a warranty expiry date? Add the bill, pick the warranty length or an end date, and keep the 30, 7 and 1 day reminders on.
 Where are my bills stored? On your phone, and in your own Google Drive, in a Wiz Bill Box folder, if you sign in. Wiz Labs has no server and keeps no copy.
 Do I need a Wiz Labs account? No. Your Google account is enough.
 What if I change phones? Install Wiz Bill Box, sign in, and your bills sync back.
 
-More from Wiz Labs: Wiz Dip Charts, Wiz Fuel Density, Wiz GPS Camera, Wiz PDF Master, Wiz Photo Fit.
+More from Wiz Labs: Wiz PDF Master, Wiz Snap Notes, Wiz RingTask, Wiz Photo Fit, Wiz DNS Changer.
