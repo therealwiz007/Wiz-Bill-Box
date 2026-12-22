@@ -95,6 +95,8 @@ import androidx.core.content.FileProvider
 import com.wizlabs.billbox.AppViewModel
 import com.wizlabs.billbox.R
 import com.wizlabs.billbox.data.Fmt
+import com.wizlabs.billbox.data.ReceiptReader
+import com.wizlabs.billbox.engine.ReceiptParser
 import com.wizlabs.billbox.engine.WarrantyStatus
 import com.wizlabs.billbox.model.AppData
 import com.wizlabs.billbox.model.Bill
@@ -223,6 +225,30 @@ fun BillEditor(vm: AppViewModel, existing: Bill?, knownStores: List<String>, dat
         runCatching { camera.launch(uri) }.onFailure { vm.toast(noCamera) }
     }
 
+    var scanning by remember { mutableStateOf(false) }
+    fun scanPhoto() {
+        val name = photos.firstOrNull()?.localName ?: return
+        scanning = true
+        scope.launch {
+            val text = ReceiptReader.read(vm.photos, name)
+            scanning = false
+            val r = text?.let { ReceiptParser.parse(it) }
+            // Only blank fields are filled; the user checks everything before saving.
+            val amt = r?.amount?.takeIf { amount.isBlank() }
+            val day = r?.date?.takeIf { existing == null }
+            if (amt != null) amount = Fmt.money(amt).replace(",", "")
+            if (day != null) date = day
+            vm.toast(
+                when {
+                    amt != null && day != null -> context.getString(R.string.scan_found, Fmt.rupees(amt), Fmt.date(day))
+                    amt != null -> context.getString(R.string.scan_found_amount, Fmt.rupees(amt))
+                    day != null -> context.getString(R.string.scan_found_date, Fmt.date(day))
+                    else -> context.getString(R.string.scan_none)
+                }
+            )
+        }
+    }
+
     val amountText = existing?.amount?.let { Fmt.money(it).replace(",", "") } ?: ""
     val changed = existing == null && (store.isNotBlank() || product.isNotBlank() || photos.isNotEmpty() || docs.isNotEmpty()) ||
         existing != null && (store != existing.store || product != existing.product || date != existing.invoiceDate ||
@@ -325,6 +351,11 @@ fun BillEditor(vm: AppViewModel, existing: Bill?, knownStores: List<String>, dat
                 }
             }
             if (docs.isNotEmpty()) Text(docs.joinToString(" · ") { it.name }, style = MaterialTheme.typography.labelMedium, color = c.muted, maxLines = 2, overflow = TextOverflow.Ellipsis)
+
+            if (photos.isNotEmpty()) SmallChip(
+                stringResource(if (scanning) R.string.scan_reading else R.string.scan_button), false,
+                { if (!scanning) scanPhoto() },
+            )
 
             // Required details
             Overline(stringResource(R.string.sec_basics), Modifier.padding(top = 8.dp))

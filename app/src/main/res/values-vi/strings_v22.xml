@@ -75,6 +75,12 @@
     <string name="sc_add_long">Thêm một hóa đơn</string>
     <string name="sc_warr_short">Bảo hành sắp hết</string>
     <string name="sc_warr_long">Bảo hành sắp hết</string>
+    <string name="scan_button">Điền số tiền và ngày từ ảnh</string>
+    <string name="scan_reading">Đang đọc hóa đơn…</string>
+    <string name="scan_found">Tìm thấy %1$s ngày %2$s. Hãy kiểm tra trước khi lưu.</string>
+    <string name="scan_found_amount">Tìm thấy số tiền: %1$s. Hãy kiểm tra trước khi lưu.</string>
+    <string name="scan_found_date">Tìm thấy ngày: %1$s. Hãy kiểm tra trước khi lưu.</string>
+    <string name="scan_none">Không đọc được số tiền hoặc ngày. Hãy tự nhập.</string>
     <plurals name="month_bills">
         <item quantity="other">%1$d hóa đơn</item>
     </plurals>

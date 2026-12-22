@@ -1,3 +1,11 @@
+# 2.3.0 work in progress (2026-12-18): growth + OCR
+- OCR "Fill amount and date from photo" (BillEditor chip, `data/ReceiptReader.kt`, `engine/ReceiptParser.kt`): **bundled** ML Kit `com.google.mlkit:text-recognition:16.0.1` chosen by the user. The unbundled Play-services variant could not download its model on the emulator and would fail on a first offline scan. Cost: release AAB 5.0 MB -> 24.2 MB (Play serves per-ABI splits), release APK 2.7 MB -> 45 MB universal.
+- Offline-cache pins in `app/build.gradle.kts`: `play-services-mlkit-text-recognition-common:19.1.1`, `appcompat:1.7.1`, `fragment:1.8.9`; one online warm-up build was needed.
+- Emulator check (API 35, synthetic receipt): date 12 Nov 2026 and amount 69108.20 filled correctly. Parser fix for two-column text (labels first, numbers after) + test; 163 tests, 0 failures. NOT tested: real camera photos of printed bills, low light, Hindi bills.
+- ASO: en/hi listings rewritten (title `Wiz Bill Box: Warranty Tracker`), 8 India-language listings (`tools/aso/india_listings.py`, machine translation), 8 site guides (`guides/`), `marketing/` kit. The listing text does not claim a "scanner" until 2.3.0 ships; add it to the short description then.
+- Version bumped to 2.3.0 (8); `changelogs/8.txt` in 28 locale folders (`tools/aso/release_notes_8.py`). Review prompt (WizReview, 5 uses / 3 days, never with update card) and the warranty-card share button already exist and were left unchanged. NOT done: "More Wiz apps" tile in the other 5 Wiz apps (separate repos). Signed AAB must come from CI; local AAB is unsigned (24.2 MB).
+
+---
 # STATUS: Wiz Bill Box 2.2.0 (7), branch `feat/bill-box-2.2.0` (from main c554171)
 
 ## Drift from the handoff (2026-12-12)

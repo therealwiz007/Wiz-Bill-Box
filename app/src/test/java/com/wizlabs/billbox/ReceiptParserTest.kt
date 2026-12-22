@@ -45,4 +45,12 @@ class ReceiptParserTest {
     @Test fun invalidDayIsSkipped() { assertNull(ReceiptParser.date("31/02/2026", today)) }
     @Test fun phoneNumbersAreNotAmounts() { assertNull(ReceiptParser.amount("Tel 9876543210\nGSTIN 22AAAAA0000A1Z5")) }
     @Test fun emptyIsEmpty() { assertTrue(ReceiptParser.parse("", today).isEmpty) }
+
+    @Test fun columnLayoutLabelsThenNumbersPicksTheGrandTotal() {
+        // What the on-device reader returned for a real two-column bill: labels first, numbers after.
+        val text = "CROMA ELECTRONICS\nGSTIN 27ABCDE1234F1Z5\nInvoice No: INV-20458\nDate: 12/11/2026\nSamsung 55in TV\nCGST 9%\nSGST 9%\nDiscount\nGrand Total\nPaid by UPI\n58,990.00\n5,309.10\n5,309.10\n-500.00\nRs. 69,108.20"
+        val r = ReceiptParser.parse(text, java.time.LocalDate.of(2026, 12, 18))
+        assertEquals(69108.20, r.amount!!, 0.001)
+        assertEquals(java.time.LocalDate.of(2026, 11, 12), r.date)
+    }
 }

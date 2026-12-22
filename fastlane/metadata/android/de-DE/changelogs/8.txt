@@ -1,0 +1,1 @@
+Neu: Tippe beim Hinzufügen eines Belegs auf „Betrag und Datum aus dem Foto übernehmen“. Das Foto wird auf deinem Handy gelesen, nichts wird hochgeladen, und du prüfst vor dem Speichern.

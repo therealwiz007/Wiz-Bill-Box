@@ -75,6 +75,12 @@
     <string name="sc_add_long">Einen Beleg hinzufügen</string>
     <string name="sc_warr_short">Garantien</string>
     <string name="sc_warr_long">Garantien laufen bald ab</string>
+    <string name="scan_button">Betrag und Datum aus dem Foto übernehmen</string>
+    <string name="scan_reading">Beleg wird gelesen…</string>
+    <string name="scan_found">Gefunden: %1$s am %2$s. Vor dem Speichern prüfen.</string>
+    <string name="scan_found_amount">Betrag gefunden: %1$s. Vor dem Speichern prüfen.</string>
+    <string name="scan_found_date">Datum gefunden: %1$s. Vor dem Speichern prüfen.</string>
+    <string name="scan_none">Betrag oder Datum nicht lesbar. Bitte selbst eintragen.</string>
     <plurals name="month_bills">
         <item quantity="one">%1$d Beleg</item>
         <item quantity="other">%1$d Belege</item>

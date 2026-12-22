@@ -5,6 +5,8 @@ Run from the repo root: python -I tools/build_site.py"""
 import html, os, re, sys
 sys.path.insert(0, "tools/aso")
 from listings import L
+sys.path.insert(0, "tools")
+from articles import ARTICLES
 BASE = "https://therealwiz007.github.io/Wiz-Bill-Box/"
 PLAY = "https://play.google.com/store/apps/details?id=com.wizlabs.billbox"
 PAGES = {"en-US": "", "hi-IN": "hi/", "es-419": "es/", "pt-BR": "pt-br/", "id": "id/", "ar": "ar/", "ru-RU": "ru/", "tr-TR": "tr/", "vi": "vi/", "fr-FR": "fr/", "de-DE": "de/", "bn-BD": "bn/"}
@@ -47,12 +49,17 @@ def page(loc):
 <a class="btn" href="{PLAY}">{html.escape(GET[loc])}</a>
 {body(full)}
 <nav>{nav}</nav>
-<footer><a href="{depth}privacy-policy.html">{html.escape(PRIV[loc])}</a> · <a href="mailto:valvetecho77@gmail.com">valvetecho77@gmail.com</a> · Wiz Labs</footer>
+<footer><a href="{depth}guides/">Guides</a> · <a href="{depth}privacy-policy.html">{html.escape(PRIV[loc])}</a> · <a href="mailto:valvetecho77@gmail.com">valvetecho77@gmail.com</a> · Wiz Labs</footer>
 </main></body></html>
 """
 
-for loc, folder in PAGES.items():
-    if folder: os.makedirs(folder.rstrip("/"), exist_ok=True)
-    open(folder + "index.html", "w", encoding="utf8", newline="\n").write(page(loc))
-open("sitemap.xml", "w", encoding="utf8", newline="\n").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.w3.org/2006/sitemap/0.9">\n' + "".join(f"<url><loc>{BASE}{f}</loc></url>\n" for f in PAGES.values()) + "</urlset>\n")
-print("site pages:", len(PAGES))
+def main():
+    for loc, folder in PAGES.items():
+        if folder: os.makedirs(folder.rstrip("/"), exist_ok=True)
+        open(folder + "index.html", "w", encoding="utf8", newline="\n").write(page(loc))
+    urls = list(PAGES.values()) + ["guides/"] + [f"guides/{a['slug']}/" for a in ARTICLES]
+    open("sitemap.xml", "w", encoding="utf8", newline="\n").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.w3.org/2006/sitemap/0.9">\n' + "".join(f"<url><loc>{BASE}{f}</loc></url>\n" for f in urls) + "</urlset>\n")
+    print("site pages:", len(PAGES), "guides:", len(ARTICLES))
+
+if __name__ == "__main__":
+    main()

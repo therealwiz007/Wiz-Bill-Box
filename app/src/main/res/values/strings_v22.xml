@@ -54,4 +54,10 @@
     <string name="sc_add_long">Add a bill</string>
     <string name="sc_warr_short">Warranties ending</string>
     <string name="sc_warr_long">Warranties ending soon</string>
+    <string name="scan_button">Fill amount and date from photo</string>
+    <string name="scan_reading">Reading the bill…</string>
+    <string name="scan_found">Found %1$s on %2$s. Check it before saving.</string>
+    <string name="scan_found_amount">Found amount %1$s. Check it before saving.</string>
+    <string name="scan_found_date">Found date %1$s. Check it before saving.</string>
+    <string name="scan_none">Couldn\'t read an amount or date. Please type them.</string>
 </resources>

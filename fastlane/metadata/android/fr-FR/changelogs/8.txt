@@ -1,0 +1,1 @@
+Nouveau : touchez « Remplir montant et date depuis la photo » en ajoutant une facture. La photo est lue sur votre téléphone, rien n'est envoyé et vous vérifiez avant d'enregistrer.

@@ -75,6 +75,12 @@
     <string name="sc_add_long">একটি বিল যোগ করুন</string>
     <string name="sc_warr_short">ওয়ারেন্টি শেষ</string>
     <string name="sc_warr_long">শীঘ্রই শেষ হওয়া ওয়ারেন্টি</string>
+    <string name="scan_button">ছবি থেকে পরিমাণ ও তারিখ ভরুন</string>
+    <string name="scan_reading">বিল পড়া হচ্ছে…</string>
+    <string name="scan_found">%1$s পাওয়া গেছে, তারিখ %2$s। সেভ করার আগে দেখে নিন।</string>
+    <string name="scan_found_amount">পরিমাণ পাওয়া গেছে: %1$s। সেভ করার আগে দেখে নিন।</string>
+    <string name="scan_found_date">তারিখ পাওয়া গেছে: %1$s। সেভ করার আগে দেখে নিন।</string>
+    <string name="scan_none">পরিমাণ বা তারিখ পড়া যায়নি। নিজে লিখুন।</string>
     <plurals name="month_bills">
         <item quantity="one">%1$dটি বিল</item>
         <item quantity="other">%1$dটি বিল</item>
