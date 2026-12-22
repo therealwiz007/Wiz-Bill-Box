@@ -127,3 +127,10 @@
 - NOT TESTED: tapping a reminder opens the bill; reboot re-arm; picking a PDF via the system picker (seeded PDFs only); camera capture; tablet two-pane; RTL (`ar`); 200 % font; TalkBack; reduce-motion run; API 26/29 devices; icon on real launchers/themed icons.
 - NOT DONE: splash branding wordmark image (needs vector text; the splash shows the animated icon only). `baseline-prof.txt` not regenerated. Release cold-start target (see above). Native review of Hindi.
 - Tablet/other-locale screenshots: none made (none existed).
+
+## KPIs 2026-12-22 (Haiku pull)
+
+| Date | Production (live) | Alpha / closed | Review / publishing | Installs 28 d (card) | Device acq. 28 d | Conversion 90 d | Avg rating | Crash | ANR | Vitals recs | Gaps |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-22 | 8 (2.3.0) 100 % since Dec 18, install base 66.67 % | 5 (2.0.0) 0.00 % | no unpublished changes | 4 | 3 (-84 %) | 39.34 % | n/a | n/a | n/a | 3: edge-to-edge display / deprecated edge-to-edge APIs / R8 | |
+
