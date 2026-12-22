@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 2.4.0: bills with due dates, backup file, currency, Due soon widget. -->
+    <string name="due_title">Bills due</string>
+    <string name="due_open_cd">Open bills due</string>
+    <string name="due_strip">Due soon</string>
+    <string name="due_add">Add due bill</string>
+    <string name="due_new">New due bill</string>
+    <string name="due_edit">Edit due bill</string>
+    <string name="due_f_name">Bill name (electricity, rent, EMI…)</string>
+    <string name="due_f_date">Due date</string>
+    <string name="due_f_repeat">Repeats</string>
+    <string name="due_rep_none">Once</string>
+    <string name="due_rep_monthly">Monthly</string>
+    <string name="due_rep_quarterly">Every 3 months</string>
+    <string name="due_rep_yearly">Yearly</string>
+    <string name="due_mark_paid">Mark paid</string>
+    <string name="due_undo">Undo last payment</string>
+    <string name="due_overdue">Overdue</string>
+    <string name="due_overdue_yday">Overdue since yesterday</string>
+    <string name="due_today_short">Due today</string>
+    <string name="due_tomorrow_short">Due tomorrow</string>
+    <string name="due_sec_upcoming">Coming up</string>
+    <string name="due_sec_paid">Paid</string>
+    <string name="due_empty_title">No bills due</string>
+    <string name="due_empty_body">Add electricity, rent or a subscription. Tally reminds you before it\'s due.</string>
+    <string name="due_history">Payment history</string>
+    <string name="due_history_none">No payments yet</string>
+    <string name="due_paid_on">Paid %1$s · was due %2$s</string>
+    <string name="due_due_on">Due %1$s</string>
+    <string name="due_paid_msg">Marked paid</string>
+    <string name="due_paid_next_msg">Marked paid. Next due %1$s</string>
+    <string name="due_delete_title">Delete this bill?</string>
+    <string name="due_delete_body">Its payment history goes too. Your saved bills and warranties are not affected.</string>
+    <string name="due_to_pay">To pay: %1$s</string>
+    <string name="due_notif_today">Bill due today</string>
+    <string name="due_notif_tomorrow">Bill due tomorrow</string>
+    <string name="due_notif_soon">Bill due soon</string>
+    <string name="due_channel">Bill due dates</string>
+    <string name="due_channel_desc">Reminds you 3 days before, the day before and on the day a bill is due</string>
+    <string name="due_remind_switch">Bill due reminders</string>
+    <string name="due_remind_sub">3 days before, the day before and on the day, at 10:00</string>
+    <string name="cur_title">Currency</string>
+    <string name="cur_body">Only changes how amounts look. Nothing is converted.</string>
+    <string name="bak_title">Backup file</string>
+    <string name="bak_save">Save backup file</string>
+    <string name="bak_save_sub">One ZIP with your bills, due bills and photos. Works offline, no sign-in.</string>
+    <string name="bak_restore">Restore from backup file</string>
+    <string name="bak_restore_sub">Adds what is in the file. Nothing is deleted.</string>
+    <string name="bak_restore_title">Restore this backup?</string>
+    <string name="bak_restore_body">Bills and due bills in the file are added. A bill you already have is only replaced by a newer copy.</string>
+    <string name="bak_restore_go">Restore</string>
+    <string name="bak_saved">Backup saved</string>
+    <string name="bak_failed">Couldn\'t save the backup</string>
+    <string name="bak_restored">Backup restored</string>
+    <string name="bak_bad">That file isn\'t a Wiz Bill Box backup</string>
+    <string name="widget_due_label">Due soon</string>
+    <string name="widget_due_desc">The next bills due and the warranty that ends next</string>
+    <string name="widget_due_none">Nothing due soon</string>
+    <string name="widget_due_none_hint">Add a bill with a due date</string>
+    <string name="sc_due_short">Add due bill</string>
+    <string name="sc_due_long">Add a bill with a due date</string>
+    <string name="widget_due_pv1" translatable="false">Electricity</string>
+    <string name="widget_due_pv1w" translatable="false">3 days</string>
+    <string name="widget_due_pv2" translatable="false">House rent</string>
+    <string name="widget_due_pv2w" translatable="false">9 days</string>
+    <string name="widget_due_pv3" translatable="false">LG TV 43"</string>
+    <string name="widget_due_pv3w" translatable="false">42 days</string>
+</resources>

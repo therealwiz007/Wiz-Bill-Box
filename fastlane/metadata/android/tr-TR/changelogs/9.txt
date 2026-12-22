@@ -1,0 +1,1 @@
+Yeni: vade tarihli faturalar. Elektrik, kira veya taksit ekleyin, aylık, 3 ayda bir ya da yıllık tekrarlayın, vadeden 3 gün önce, 1 gün önce ve o gün hatırlatma alın, Ödendi'ye dokunun. Ayrıca: Yakında vade ana ekran widget'ı, giriş yapmadan kaydedip geri yüklenen yedek dosyası ve para birimi seçimi.

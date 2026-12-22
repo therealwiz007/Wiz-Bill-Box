@@ -1,3 +1,33 @@
+# STATUS: Wiz Bill Box 2.4.0 (9), branch `feat/billbox-2.4.0` (from `aso/keyword-round-2026-12-20` tip 2344416)
+
+## Drift from the handoff (2026-12-23)
+- main is stale (2.2.0); the 2.3.0 OCR work and the 2026-12-20 keyword round live on the aso branch, so the feature branch is cut from it. Haiku merges aso + feature branch into main.
+- Local store is ONE JSON file (`bills.json`), no Room: "DB migration additive" = new JSON keys with defaults (old files load, tested).
+
+## Decisions taken (no questions asked)
+- Due bills are a separate list (`DueBill`), named "due bills" in UI, so they never mix with receipt "bills" or warranties.
+- Repeat: Once / Monthly / Quarterly / Yearly with an anchor day (31 Jan -> 28 Feb -> 31 Mar). Mark paid rolls to the next date, keeps a payment history, Undo last payment.
+- Reminders reuse the daily 10:00 check: 3 days, 1 day, day-of; own channel `bill_due`; Settings switch; permission asked once on first due bill.
+- UI text is plural-free (number + shared "days" word, "Due today/tomorrow", "Overdue since yesterday").
+- Drive: all due bills in one `due-bills.json` (appProperties wizKind=dueBills), merged by id, newer updatedAt wins, tombstones for deletes. Sync failure never blocks bill sync. Sign out keeps due bills + currency (device-local).
+- Currency: INR default, label only (no conversion); INR keeps Indian grouping, others use phone locale. 10 currencies.
+- Backup: ZIP (`backup.json` + photos + docs), zip-slip safe, never overwrites existing media, restore only adds or replaces with newer.
+- Rating N=5 tier: success moments = bill saved and due bill Paid.
+- WizEdgeToEdge copied from PDF Master replaces enableEdgeToEdge.
+- Large font fixes: filter tabs 2x2, stat values capped at 1.3x, due cards stack the amount under the name, Arabic amount no longer clipped, RTL amount isolated.
+- Mock GPS skipped in "More Wiz apps" (no icon art).
+- Standard rows picked: S5, S6c, S10, S11, S12 (existing). Standard debt: S1/S2/S2h mascot+sound polish, S4 audit, premium bar, TalkBack, tablet layout, API 26 run, pseudo-locales, PDF export, subscription-specific UI.
+
+## Results (2026-12-23)
+- 207 unit tests, 0 failures (163 old + 44 new). Release APK 43.15 MB (all ABIs, debug-signed local), AAB 23.24 MB (was 24.2). Release-code cold start on emulator median 730 ms (686-945).
+- Emulator wiz35 API 35: upgrade from 2.3.0 data kept 14 bills; due list states, Mark paid, Undo, reminder notification, widget, backup save+restore, dark, ar RTL, font 2.0. dumpsys versionName 2.4.0 / versionCode 9 after every install. Shots: `store-assets/qa/2026-12-22/`.
+- Edge-to-edge: app source = 0 deprecated calls; remaining in built APK are LIBRARY-INTERNAL (androidx.core, Play core).
+
+## NOT DONE / NOT TESTED
+- Live Drive sync of `due-bills.json` (airplane mode, demo-mode file; merge unit-tested only). Real phone, API 26, tablet, TalkBack, en-XA/ar-XB, permission-denied path, reduce motion, rotate. 10 languages of the new strings and 18 of the release notes are machine translation, not native-reviewed. Baseline profile not regenerated.
+- Listing text still says "Is it a bill payment reminder? No. It does not track due dates or payments." (full_description + Pages FAQ). Now false. Left unedited per handoff; Opus to rewrite.
+
+---
 # 2.3.0 work in progress (2026-12-18): growth + OCR
 - OCR "Fill amount and date from photo" (BillEditor chip, `data/ReceiptReader.kt`, `engine/ReceiptParser.kt`): **bundled** ML Kit `com.google.mlkit:text-recognition:16.0.1` chosen by the user. The unbundled Play-services variant could not download its model on the emulator and would fail on a first offline scan. Cost: release AAB 5.0 MB -> 24.2 MB (Play serves per-ABI splits), release APK 2.7 MB -> 45 MB universal.
 - Offline-cache pins in `app/build.gradle.kts`: `play-services-mlkit-text-recognition-common:19.1.1`, `appcompat:1.7.1`, `fragment:1.8.9`; one online warm-up build was needed.
@@ -127,3 +157,10 @@
 - NOT TESTED: tapping a reminder opens the bill; reboot re-arm; picking a PDF via the system picker (seeded PDFs only); camera capture; tablet two-pane; RTL (`ar`); 200 % font; TalkBack; reduce-motion run; API 26/29 devices; icon on real launchers/themed icons.
 - NOT DONE: splash branding wordmark image (needs vector text; the splash shows the animated icon only). `baseline-prof.txt` not regenerated. Release cold-start target (see above). Native review of Hindi.
 - Tablet/other-locale screenshots: none made (none existed).
+
+## KPIs 2026-12-22 (Haiku pull)
+
+| Date | Production (live) | Alpha / closed | Review / publishing | Installs 28 d (card) | Device acq. 28 d | Conversion 90 d | Avg rating | Crash | ANR | Vitals recs | Gaps |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-22 | 8 (2.3.0) 100 % since Dec 18, install base 66.67 % | 5 (2.0.0) 0.00 % | no unpublished changes | 4 | 3 (-84 %) | 39.34 % | n/a | n/a | n/a | 3: edge-to-edge display / deprecated edge-to-edge APIs / R8 | |
+

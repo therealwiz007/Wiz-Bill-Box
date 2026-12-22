@@ -1,0 +1,1 @@
+Neu: Rechnungen mit Fälligkeitsdatum. Strom, Miete oder Rate hinzufügen, monatlich, alle 3 Monate oder jährlich wiederholen, 3 Tage vorher, am Vortag und am Tag selbst erinnert werden und „Bezahlt“ tippen. Außerdem: Widget „Bald fällig“, Sicherungsdatei ohne Anmeldung speichern und wiederherstellen, Währung wählbar.

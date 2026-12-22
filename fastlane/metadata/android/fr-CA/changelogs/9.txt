@@ -1,0 +1,1 @@
+Nouveau : des factures avec échéance. Ajoutez l'électricité, le loyer ou une mensualité, répétez-la chaque mois, tous les 3 mois ou chaque année, recevez un rappel 3 jours avant, la veille et le jour même, puis touchez Payée. Aussi : widget « Bientôt à payer », fichier de sauvegarde sans connexion et choix de la devise.

@@ -1,0 +1,1 @@
+Novedad: facturas con fecha de vencimiento. Añade la luz, el alquiler o una cuota, repítela cada mes, cada 3 meses o cada año, recibe avisos 3 días antes, el día anterior y el mismo día, y toca Pagada. Además: widget «Vence pronto», un archivo de copia que guardas y restauras sin iniciar sesión, y elección de moneda.

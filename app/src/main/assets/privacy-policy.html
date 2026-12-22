@@ -9,7 +9,7 @@ main{max-width:720px;margin:auto}h1{font-size:26px;margin:0 0 4px}h2{font-size:1
 p,li{color:var(--fg)}small{color:var(--muted)}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-top:16px}
 </style></head><body><main>
 <h1>Wiz Bill Box – Privacy Policy</h1>
-<small>Wiz Labs · Effective 1 December 2026 (version 2.1.0)</small>
+<small>Wiz Labs · Effective 23 December 2026 (version 2.4.0)</small>
 
 <div class="card"><b>In short:</b> your bills are stored on your phone and in <b>your own Google Drive</b>. Wiz Labs has no server and never receives your bills, photos or account details.</div>
 
@@ -28,6 +28,9 @@ p,li{color:var(--fg)}small{color:var(--muted)}.card{background:var(--card);borde
 <p>If you add a PDF bill (up to 15 MB), the app copies it into its private storage and, when you are signed in, uploads it to the same Drive folder as the bill's photos. A small preview of its first page is made on your phone.</p>
 <h2>Warranty reminders</h2>
 <p>If a bill has a warranty date, the app can show a notification 30, 7 and 1 day before it ends. These reminders are created on your phone from the bills stored on your phone. They use no server and no network. You can switch each one off in Settings, or turn off notifications for the app in Android settings. The app asks for notification permission the first time you save a bill with a warranty, and uses a start-up permission only to schedule the daily check again after the phone restarts.</p>
+<h2>Bills with due dates, backup file and currency</h2>
+<p>If you add a bill with a due date (electricity, rent, an EMI, a subscription), the app saves its name, amount, due date, how often it repeats, your notes and a list of the days you marked it paid, in the app's private storage on your phone. The notifications for these bills (3 days before, the day before and on the day, at 10:00) are created on your phone, use no server and no network, and you can switch them off in Settings. If you are signed in with Google, these due bills are also saved in one small file, <code>due-bills.json</code>, inside the “Wiz Bill Box” folder of your own Google Drive, so they come back on a new phone.</p>
+<p>“Save backup file” writes one ZIP file with your bills, due bills and bill photos to a location you choose with Android's file picker; “Restore from backup file” reads such a file you pick. No sign-in or network is needed and the app sends the file nowhere. The currency you choose in Settings only changes how amounts are shown; nothing is converted and nothing is sent.</p>
 <h2>Google sign-in and Google Drive</h2>
 <p>If you sign in with Google, the app asks for permission to use Google Drive with the <code>drive.file</code> scope. This lets it create and manage <b>only the files and folders it creates</b>, in a folder called “Wiz Bill Box” in your Drive. It cannot see, read or change any other file in your Drive.</p>
 <p>The app also reads your Google account's email address and name, only to show you which account you're signed in with.</p>

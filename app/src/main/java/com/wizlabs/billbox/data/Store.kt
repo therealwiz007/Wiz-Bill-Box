@@ -13,7 +13,7 @@ class Store(private val file: File) {
     fun load(): AppData {
         if (!file.exists()) return AppData()
         return try {
-            Codec.decode(file.readText())
+            Codec.decode(file.readText()).also { Fmt.currency = it.currency }
         } catch (e: Exception) {
             file.copyTo(File(file.parentFile, "bills.unreadable-${System.currentTimeMillis()}.json"), overwrite = true)
             AppData()

@@ -6,6 +6,12 @@
             <extra android:name="route" android:value="new" />
         </intent>
     </shortcut>
+    <shortcut android:shortcutId="add_due" android:enabled="true" android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/sc_due_short" android:shortcutLongLabel="@string/sc_due_long">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="com.wizlabs.billbox" android:targetClass="com.wizlabs.billbox.MainActivity">
+            <extra android:name="route" android:value="duenew" />
+        </intent>
+    </shortcut>
     <shortcut android:shortcutId="warranties" android:enabled="true" android:icon="@mipmap/ic_launcher"
         android:shortcutShortLabel="@string/sc_warr_short" android:shortcutLongLabel="@string/sc_warr_long">
         <intent android:action="android.intent.action.VIEW" android:targetPackage="com.wizlabs.billbox" android:targetClass="com.wizlabs.billbox.MainActivity">

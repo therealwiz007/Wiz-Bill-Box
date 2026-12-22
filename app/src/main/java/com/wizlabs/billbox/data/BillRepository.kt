@@ -1,10 +1,13 @@
 package com.wizlabs.billbox.data
 
 import com.wizlabs.billbox.drive.DriveApi
+import com.wizlabs.billbox.drive.DriveAuthException
 import com.wizlabs.billbox.drive.DriveHttpException
 import com.wizlabs.billbox.model.Account
 import com.wizlabs.billbox.model.AppData
+import com.wizlabs.billbox.engine.DueEngine
 import com.wizlabs.billbox.model.Bill
+import com.wizlabs.billbox.model.DueBill
 import com.wizlabs.billbox.model.ThemeMode
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -52,6 +55,7 @@ class BillRepository(private val store: Store, val photos: Photos, val files: Fi
 
     private fun commit(change: (AppData) -> AppData) {
         _data.update(change)
+        Fmt.currency = _data.value.currency
         store.save(_data.value)
     }
 
@@ -82,16 +86,47 @@ class BillRepository(private val store: Store, val photos: Photos, val files: Fi
     fun setReminders(on: Boolean? = null, r30: Boolean? = null, r7: Boolean? = null, r1: Boolean? = null) = commit {
         it.copy(remindersOn = on ?: it.remindersOn, remind30 = r30 ?: it.remind30, remind7 = r7 ?: it.remind7, remind1 = r1 ?: it.remind1)
     }
+    // ---- Due bills (2.4.0) ----
+
+    fun saveDue(b: DueBill) = commit { d ->
+        val saved = b.copy(updatedAt = System.currentTimeMillis())
+        d.copy(dueBills = if (d.dueBills.any { it.id == b.id }) d.dueBills.map { if (it.id == b.id) saved else it } else d.dueBills + saved, dueDirty = true)
+    }
+
+    /** A tombstone, so the delete reaches Drive and the other phones; the bill disappears from every list. */
+    fun deleteDue(id: String) = commit { d ->
+        d.copy(dueBills = d.dueBills.map { if (it.id == id) it.copy(deleted = true, updatedAt = System.currentTimeMillis()) else it }, dueDirty = true)
+    }
+
+    fun setDueReminders(on: Boolean) = commit { it.copy(dueRemindersOn = on) }
+
+    /** Adds what a backup file holds: new bills are added, a bill already here is replaced only by a newer copy. */
+    fun applyBackup(r: LocalBackup.Restored): Int {
+        var added = 0
+        commit { d ->
+            val merged = d.bills.toMutableList()
+            r.bills.forEach { nb ->
+                val i = merged.indexOfFirst { it.id == nb.id }
+                if (i < 0) { merged += nb; added++ }
+                else if (nb.updatedAt > merged[i].updatedAt) merged[i] = nb.copy(driveFolderId = merged[i].driveFolderId, driveJsonId = merged[i].driveJsonId)
+            }
+            d.copy(bills = merged, dueBills = DueEngine.merge(d.dueBills, r.dueBills), dueDirty = d.dueDirty || r.dueBills.isNotEmpty())
+        }
+        return added
+    }
+
+    fun setCurrency(code: String) = commit { it.copy(currency = code) }
     fun setNotifAsked() = commit { it.copy(notifAsked = true) }
     fun setAccount(a: Account) = commit { it.copy(account = a, skippedSignIn = false) }
     fun skipSignIn() = commit { it.copy(skippedSignIn = true) }
 
     /** Forgets everything on this phone (after sign-out). Drive keeps the bills. */
     fun clearLocal() {
-        val theme = _data.value.theme
+        val old = _data.value
         photos.deleteAll()
         files.deleteAll()
-        _data.value = AppData(theme = theme)
+        // Due bills, currency and reminder choice belong to this phone, not to the Google account.
+        _data.value = AppData(theme = old.theme, dueBills = old.dueBills, dueRemindersOn = old.dueRemindersOn, currency = old.currency, dueDirty = old.dueBills.isNotEmpty())
         store.save(_data.value)
     }
 
@@ -157,9 +192,32 @@ class BillRepository(private val store: Store, val photos: Photos, val files: Fi
                 commit { d -> d.copy(bills = d.bills.filter { it.id !in ids || it.dirty }) }
             }
 
+            syncDue(api, root)
+
             commit { it.copy(lastSyncAt = System.currentTimeMillis()) }
             SyncResult(uploaded, restored, gone.size)
         }
+    }
+
+    /**
+     * Due bills travel as one small file, `due-bills.json`, in the Wiz Bill Box folder. Both sides are merged by id (the newer
+     * copy wins, deletes are tombstones), so two phones never lose each other's edits. A failure here never blocks bill sync.
+     */
+    private fun syncDue(api: DriveApi, root: String) {
+        try {
+            val fileId = _data.value.dueDriveId?.takeIf { api.exists(it) } ?: api.findDueFile(root)
+            val remote = fileId?.let { runCatching { DueCodec.fromFileText(api.download(it).decodeToString()) }.getOrNull() }.orEmpty()
+            val before = _data.value.dueBills
+            val merged = DueEngine.merge(before, remote)
+            val changedLocal = merged.toSet() != before.toSet()
+            val needsUpload = _data.value.dueDirty || fileId == null || merged.toSet() != remote.toSet()
+            if (needsUpload && (merged.isNotEmpty() || fileId != null)) {
+                val bytes = DueCodec.fileText(merged).toByteArray()
+                val id = if (fileId != null) { api.update(fileId, "due-bills.json", "application/json", bytes, mapOf("wizKind" to "dueBills")); fileId }
+                else api.upload("due-bills.json", "application/json", bytes, root, mapOf("wizKind" to "dueBills"))
+                commit { cur -> val now = DueEngine.merge(cur.dueBills, merged); cur.copy(dueBills = now, dueDriveId = id, dueDirty = now.toSet() != merged.toSet()) }
+            } else if (changedLocal || _data.value.dueDriveId != fileId) commit { it.copy(dueBills = DueEngine.merge(it.dueBills, merged), dueDriveId = fileId) }
+        } catch (e: kotlinx.coroutines.CancellationException) { throw e } catch (e: DriveAuthException) { throw e } catch (_: Exception) { /* due bills retry on the next sync */ }
     }
 
     private fun push(api: DriveApi, root: String, start: Bill) {
@@ -280,7 +338,7 @@ class BillRepository(private val store: Store, val photos: Photos, val files: Fi
 
         fun description(b: Bill) = buildString {
             append("${b.store} — ${b.product}\nInvoice date: ${b.invoiceDate}")
-            b.amount?.let { append("\nAmount: ₹${Fmt.money(it)}") }
+            b.amount?.let { append("\nAmount: ${Fmt.amount(it)}") }
             if (b.invoiceNumber.isNotBlank()) append("\nInvoice no: ${b.invoiceNumber}")
             b.warrantyUntil?.let { append("\nWarranty until: $it") }
             append("\nSaved with Wiz Bill Box")

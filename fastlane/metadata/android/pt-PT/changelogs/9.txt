@@ -1,0 +1,1 @@
+Novidade: contas com data de vencimento. Adicione luz, aluguel ou parcela, repita todo mês, a cada 3 meses ou todo ano, receba avisos 3 dias antes, 1 dia antes e no dia, e toque em Paga. Também: widget «Vence em breve», um arquivo de backup que você salva e restaura sem login, e escolha da moeda.

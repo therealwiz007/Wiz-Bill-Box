@@ -88,6 +88,13 @@ class DriveApi(private val token: String) {
         if (e.code == 404) false else throw e
     }
 
+    /** The `due-bills.json` file kept in [root] (2.4.0), or null when none was uploaded yet. */
+    fun findDueFile(root: String): String? {
+        val q = "appProperties has {key='wizKind' and value='dueBills'} and '$root' in parents and trashed=false"
+        val files = json(get("$API/files?q=${enc(q)}&fields=files(id)&spaces=drive&pageSize=1")).optJSONArray("files")
+        return if (files != null && files.length() > 0) files.getJSONObject(0).getString("id") else null
+    }
+
     fun download(id: String): ByteArray = get("$API/files/$id?alt=media")
 
     fun downloadTo(id: String, target: File) {

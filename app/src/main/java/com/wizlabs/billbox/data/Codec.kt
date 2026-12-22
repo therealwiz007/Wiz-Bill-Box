@@ -131,7 +131,7 @@ object Codec {
     }
 
     /** Local form: the portable form plus the phone's own bookkeeping. */
-    private fun billToLocalJson(b: Bill): JSONObject = billToJson(b).apply {
+    internal fun billToLocalJson(b: Bill): JSONObject = billToJson(b).apply {
         put("driveFolderId", b.driveFolderId ?: JSONObject.NULL)
         put("driveJsonId", b.driveJsonId ?: JSONObject.NULL)
         put("dirty", b.dirty)
@@ -159,6 +159,9 @@ object Codec {
         put("notifAsked", d.notifAsked)
         put("skippedSignIn", d.skippedSignIn)
         put("pendingDeletes", JSONArray(d.pendingDeletes))
+        put("dueBills", DueCodec.listToJson(d.dueBills))
+        put("dueRemindersOn", d.dueRemindersOn); put("currency", d.currency)
+        put("dueDriveId", d.dueDriveId ?: JSONObject.NULL); put("dueDirty", d.dueDirty)
         put("bills", JSONArray().apply { d.bills.forEach { put(billToLocalJson(it)) } })
     }.toString()
 
@@ -176,6 +179,11 @@ object Codec {
             remind7 = o.optBoolean("remind7", true), remind1 = o.optBoolean("remind1", true),
             notifAsked = o.optBoolean("notifAsked", false),
             skippedSignIn = o.optBoolean("skippedSignIn", false),
+            dueBills = DueCodec.listFromJson(o.optJSONArray("dueBills")),
+            dueRemindersOn = o.optBoolean("dueRemindersOn", true),
+            currency = o.optString("currency", "INR").ifBlank { "INR" },
+            dueDriveId = o.optStringOrNull("dueDriveId"),
+            dueDirty = o.optBoolean("dueDirty", false),
         )
     }
 }
