@@ -1,48 +1,60 @@
-# HAIKU release report: Wiz Bill Box 2.2.0 (7)
+# Haiku release report: Wiz Bill Box 2.4.0 (9), Production 20 % staged
 
-Date: 2026-12-12. Status: **SENT for review (2026-12-12), Production staged 20 %.** Publishing overview: "Changes in review", Production / 7 (2.2.0) / Start staged rollout at 20%. Sent once.
+Date: 2026-12-23 (IST). Release sent for review once. Not yet approved.
 
-## Version and build
-- applicationId `com.wizlabs.billbox`, versionName 2.2.0, versionCode 7, minSdk 26, targetSdk 36, compileSdk 36 (`app/build.gradle.kts`).
-- Branch `feat/bill-box-2.2.0` @ `fd15950` (Opus cleared), merged `--no-ff` into `main` as `d146a70` (main was `c554171`), pushed to origin.
-- Unit tests (`:app:testDebugUnitTest`, offline): 162 run, 0 failures, 0 errors, 0 skipped (JUnit XML).
-- `:app:assembleRelease` + `:app:bundleRelease` (local, offline): BUILD SUCCESSFUL.
-- CI run 48934351753 "Wiz Bill Box - Production APK and AAB" on `d146a70`: success.
+## Git
+- `aso/keyword-round-2026-12-20` merged into `main` (`--no-ff`, commit `e6c51af`). `main` already contained `origin/main` (2c0af53), so this brought in the 2.3.0 history too.
+- `feat/billbox-2.4.0` merged into `main` (`--no-ff`, commit `e448db7`). Tip of the feature branch: `6208d5a`.
+- Pushed `main` (fast-forward from `2c0af53` to `e448db7`). No force-push.
+- Repo-wide grep `blazewizofficial` (excluding build/): only one hit, a checklist line in `store-assets/PRE_PUBLISH_CHECK.md` that names the grep itself. No real address in code or listings.
 
-## AAB
-- CI artifact `Wiz Bill Box (2.2.0) AAB`, copied to `dist/ci/Wiz Bill Box (2.2.0).aab` (5,005,180 bytes, git-ignored). SHA-256 prefix `7790398fd71578ed`.
-- Signer (jarsigner -verify -certs): `CN=Wiz Labs, OU=Wiz Labs, O=Wiz Labs, L=Ambala, ST=Haryana, C=IN`. "jar verified".
-- versionCode 7 / 2.2.0: Play Console bundle table shows `7 (2.2.0)`, API 26+, target SDK 36.
-- Upload size 5.0 MB, so no split upload.
+## Build (CI)
+- Workflow "Wiz Bill Box - Production APK and AAB", run 51141765576 on `e448db7`: success.
+- Artifacts: "Wiz Bill Box (2.4.0) AAB" (AAB 24,373,232 bytes) and "Wiz Bill Box (2.4.0) APK".
+- AAB signer: `CN=Wiz Labs, OU=Wiz Labs, O=Wiz Labs, L=Ambala, ST=Haryana, C=IN`. Certificate SHA-256 `4E:2E:EA:81:…:AC`, identical to the 2.3.0 CI AAB.
+- APK manifest: `versionCode = 9`, `versionName = 2.4.0`, package `com.wizlabs.billbox`. Bundle table in Play: API 26+, target SDK 36.
+- Local gradle tests not re-run by Haiku. Sonnet reported 207/207 and CI succeeded.
 
-## Checks
-- Old contact email: `grep -ril blazewiz[o]fficial` excluding build/, .git, dist/ = 0 files.
-- Deprecated edge-to-edge calls in app source = 0. In the release dex, `setStatusBarColor`, `setNavigationBarColor` and `setDecorFitsSystemWindows` still appear once each. These are library-internal per Opus (accepted debt, fix planned 2.3.0). Play's recommendation items are not yet re-read (see below).
+## Upload
+- AAB SHA-256 `514145d2bbb7bda6846d6ea53d31baed42c396dba89156d43c76ccf24f826e4c`.
+- Split into 9,000,000 / 9,000,000 / 6,373,232 bytes, uploaded one part per call, joined in page. Joined SHA-256 matched exactly before assignment.
+- Play accepted it as `9 (2.4.0)`, "Enhanced", 26+, target 36.
+- Stale "Upload a valid app bundle" error chips from the partial parts remained in the page's staging list. They did not affect the bundle.
 
-## Play Console (Wiz Dev profile, deviceId 0b464a84-c774-41d6-ad53-0b962fb0e7cd, dev account 5669646636695105274)
-- Bill Box app id 4972587417976440817. Production: 6 (2.1.0) stays live. Release 7 is in the Production release, with only bundle 7 included (6 is "Not included").
-- Release name `7 (2.2.0)`. Release notes: 20 of 20 languages, from `fastlane/metadata/android/*/changelogs/7.txt` (6160 chars).
-- Listing, graphics, title, Data safety and app content: not touched.
-- Warning shown on the review page: "native code, no debug symbols uploaded". Non-blocking, noted.
-- Publishing overview: "Changes not yet submitted for review", "Submit 1 change for review" not clicked. The change reads "Start full rollout" for 7 (2.2.0).
+## Release (Production, track id 4697624604955858042)
+- Release name `9 (2.4.0)`. Previous release 8 (2.3.0) not included.
+- Release notes: 28 locales from `fastlane/.../changelogs/9.txt`, all tagged (8,909 chars), "28 of 28 languages".
+- Staged roll-out set to **20 %** (country availability: all targeted countries, 178 as before).
+- Saved, then sent for review once. Publishing overview showed "Submit 6 changes for review"; confirmed "Send 6 changes for review?" and sent.
+- Review warning (not blocking): "This App Bundle contains native code, and you've not uploaded debug symbols."
 
-## Blocker (resolved)
-- The staged roll-out field sits on the Preview step (Create release → Next → Release review), in the "Staged roll-out" section under Release notes: "Roll-out percentage" + "Country availability". Earlier I stopped because I only looked on the first pages.
-- To reach it, the unsent draft 7 (2.2.0) (release id 3) was discarded (it was our own unsent draft; bundle 7 stayed in the artifact library). A new release (id 4) was created from the library bundle 7, with the same notes (20 of 20) and release name 7 (2.2.0), then set to 20 %.
+## Listing (sent in the same review)
+- Only the full description changed, in en-US, en-AU, en-CA, en-GB and en-IN. Each live text differed from the commit only by the FAQ line.
+- The FAQ line now reads: "Can it remind me of bill due dates? Yes. Add a due bill (once, monthly, quarterly or yearly), get reminders and mark it paid to roll to the next date. It does not make payments. It also warns before a warranty ends."
+- Lengths: en-US 3936, en-AU 3936, en-CA 3936, en-GB 3940, en-IN 3940 (all under 4000).
+- Not touched: title, short description, graphics, icon, screenshots, every other locale.
+- Store settings contact email already read `valvetecho77@gmail.com`; no change.
 
-## Old blocker note (superseded)
-- Play's change line says "Start full rollout" for 7 (2.2.0). I could not find a staged rollout (20 %) control on the Create release, Review, Release details or Publishing overview pages. The kebab on the change offers only "View change".
-- Per the brief, a stop: no send, no rollout change, no work-around. A human or Opus must set staged 20 % and then send once.
+## Play recommendations after send (Production track, release 9 (2.4.0), verbatim)
+- "1 action recommended: Improve your app's memory and performance with R8 optimization" (Memory usage, Release name: 9 (2.4.0)).
+- No edge-to-edge item is listed for release 9. The earlier items ("Edge-to-edge may not display for all users", "Your app uses deprecated APIs or parameters for edge-to-edge") were for 8 (2.3.0).
 
-## Store contact email
-- Dip Charts (4972488487549639708): Store listing contact details → valvetecho77@gmail.com, "Change published". Name, title and Production track untouched. **Done (y).**
-- Bill Box (4972587417976440817): Store listing contact details → valvetecho77@gmail.com, "Change published". **Done (y).**
+## Data safety
+- Not changed. Haiku did not open the Data safety page (the URL redirected to Home), so this check is against the handoff text only.
+- The handoff text says bills and backup stay on the device, the new `due-bills.json` is written to the user's own Drive under the same `drive.file` scope, and the backup ZIP is saved only where the user chooses. That looks like no new data type, so no declaration change was needed. Opus should confirm.
 
-## Edge-to-edge / R8 recommendations
-- Not yet read: the release has not been sent, so Play has not processed the recommendations. Re-check after the send.
+## Status and next steps
+- Production: 9 (2.4.0) "Changes in review" at 20 %. Not approved yet. Reviews are typically up to 7 days.
+- 100 %: due 3 days after the approval date, if vitals stay clean. Approval date is not known yet; record it in `WIZAPPS_PUBLISHED.md`.
+- Current Production 8 (2.3.0) remains live at 100 %.
 
-## Production status
-- 6 (2.1.0) live at 100 %. 7 (2.2.0) not sent. 20 % → 100 % waits for the send.
+## Open items for Opus
+1. Non-English listings: the FAQ line change covers en-* only, per the handoff. Check whether other locales still carry the old wording.
+2. `tools/aso/listings.py` (line 58) still has the old FAQ sentence ("Is it a bill payment reminder? No. It does not track due dates or payments."). Re-running the generator would bring it back. Not edited by Haiku.
+3. Debug symbols: upload a native symbol file (advisory warning above).
+4. Confirm Data safety (see above).
+5. Sonnet's "NOT TESTED" items remain: live Drive sync of `due-bills.json`, real phone, API 26, tablet, TalkBack.
 
-## Edge-to-edge / R8 recommendations
-- Not shown yet after the send (Play processes them later). Re-check in Publishing overview / release page and record here.
+## Files
+- `WIZAPPS_PUBLISHED.md` (outside git, `D:\Claude Code\wiz-labs-handoff\`): Bill Box row updated.
+- Scratch copies of the split parts and notes are in the Haiku scratchpad, not in the repo.
