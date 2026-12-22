@@ -51,6 +51,9 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -121,6 +124,15 @@ fun SettingsScreen(
     val csv = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("text/csv")) { uri ->
         if (uri != null) scope.launch { vm.toast(if (vm.exportCsv(uri)) exported else exportFailed) }
     }
+    val bakSaved = stringResource(R.string.bak_saved)
+    val bakFailed = stringResource(R.string.bak_failed)
+    val bakRestored = stringResource(R.string.bak_restored)
+    val bakBad = stringResource(R.string.bak_bad)
+    var confirmRestore by remember { mutableStateOf<android.net.Uri?>(null) }
+    val backupSave = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/zip")) { uri ->
+        if (uri != null) scope.launch { vm.toast(if (vm.exportBackup(uri) >= 0) bakSaved else bakFailed) }
+    }
+    val backupPick = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri -> if (uri != null) confirmRestore = uri }
     var canNotify by remember { mutableStateOf(NotificationManagerCompat.from(context).areNotificationsEnabled()) }
     val askNotif = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {
         canNotify = NotificationManagerCompat.from(context).areNotificationsEnabled()
@@ -246,6 +258,20 @@ fun SettingsScreen(
                 }
             }
 
+            // ---- Bill due reminders + currency (2.4.0) ----
+            Overline(stringResource(R.string.due_title), Modifier.padding(top = 8.dp))
+            WizCard(Modifier.enterUp(3)) {
+                SwitchRow(stringResource(R.string.due_remind_switch), data.dueRemindersOn, stringResource(R.string.due_remind_sub)) { vm.setDueReminders(it) }
+            }
+            Overline(stringResource(R.string.cur_title), Modifier.padding(top = 8.dp))
+            WizCard(Modifier.enterUp(3)) {
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Fmt.CURRENCIES.forEach { cur -> SmallChip("${cur.symbol.trim()} ${cur.code}", data.currency == cur.code, { haptics.tick(); vm.setCurrency(cur.code) }) }
+                }
+                Spacer(Modifier.height(6.dp))
+                Text(stringResource(R.string.cur_body), style = MaterialTheme.typography.bodySmall, color = c.muted)
+            }
+
             // ---- Warranty window ----
             Overline(stringResource(R.string.sec_window), Modifier.padding(top = 8.dp))
             WizCard(Modifier.enterUp(4)) {
@@ -273,6 +299,28 @@ fun SettingsScreen(
                     Column(Modifier.weight(1f)) {
                         Text(stringResource(R.string.export_csv), style = MaterialTheme.typography.titleSmall, color = c.text)
                         Text(stringResource(R.string.export_body), style = MaterialTheme.typography.bodySmall, color = c.muted)
+                    }
+                }
+            }
+
+            // ---- Backup file (2.4.0): offline, no sign-in ----
+            Overline(stringResource(R.string.bak_title), Modifier.padding(top = 8.dp))
+            WizCard(Modifier.enterUp(5)) {
+                Row(Modifier.fillMaxWidth().heightIn(min = 56.dp).clip(RoundedCornerShape(12.dp)).clickable { backupSave.launch("wiz-bill-box-backup-${LocalDate.now()}.zip") }, verticalAlignment = Alignment.CenterVertically) {
+                    Icon(Icons.Rounded.Download, null, tint = c.accentInk)
+                    Spacer(Modifier.width(12.dp))
+                    Column(Modifier.weight(1f)) {
+                        Text(stringResource(R.string.bak_save), style = MaterialTheme.typography.titleSmall, color = c.text)
+                        Text(stringResource(R.string.bak_save_sub), style = MaterialTheme.typography.bodySmall, color = c.muted)
+                    }
+                }
+                HorizontalDivider(Modifier.padding(vertical = 6.dp), color = c.line)
+                Row(Modifier.fillMaxWidth().heightIn(min = 56.dp).clip(RoundedCornerShape(12.dp)).clickable { backupPick.launch(arrayOf("application/zip", "application/x-zip-compressed", "application/octet-stream")) }, verticalAlignment = Alignment.CenterVertically) {
+                    Icon(Icons.Rounded.FolderOpen, null, tint = c.accentInk)
+                    Spacer(Modifier.width(12.dp))
+                    Column(Modifier.weight(1f)) {
+                        Text(stringResource(R.string.bak_restore), style = MaterialTheme.typography.titleSmall, color = c.text)
+                        Text(stringResource(R.string.bak_restore_sub), style = MaterialTheme.typography.bodySmall, color = c.muted)
                     }
                 }
             }
@@ -350,6 +398,14 @@ fun SettingsScreen(
         }
     }
 
+    confirmRestore?.let { uri ->
+        AlertDialog(
+            onDismissRequest = { confirmRestore = null },
+            title = { Text(stringResource(R.string.bak_restore_title)) }, text = { Text(stringResource(R.string.bak_restore_body)) },
+            confirmButton = { TextButton(onClick = { confirmRestore = null; scope.launch { vm.toast(if (vm.restoreBackup(uri) != null) bakRestored else bakBad) } }) { Text(stringResource(R.string.bak_restore_go), color = c.accentInk) } },
+            dismissButton = { TextButton(onClick = { confirmRestore = null }) { Text(stringResource(R.string.cancel)) } },
+        )
+    }
     if (confirmSignOut) {
         val pending = data.bills.count { it.dirty }
         AlertDialog(

@@ -176,7 +176,7 @@ fun ShareCardSheet(vm: AppViewModel, bill: Bill, onDismiss: () -> Unit) {
     val footer = stringResource(R.string.card_footer)
     val item = ShareCard.shortText(bill.product.ifBlank { bill.store })
     val dateText = Fmt.date(until)
-    val amountText = bill.amount?.let { Fmt.rupees(it) }
+    val amountText = bill.amount?.let { Fmt.amount(it) }
     val photoName = bill.photos.firstOrNull()?.localName
     val card by produceState<Bitmap?>(null, withAmount, withPhoto) {
         value = withContext(Dispatchers.Default) {

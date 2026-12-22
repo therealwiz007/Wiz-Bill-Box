@@ -88,6 +88,41 @@ data class Bill(
     val dirty: Boolean = true,
 )
 
+/** How a due bill comes back (2.4.0). Stored by name. */
+enum class Repeat {
+    NONE, MONTHLY, QUARTERLY, YEARLY;
+
+    val months: Int get() = when (this) { NONE -> 0; MONTHLY -> 1; QUARTERLY -> 3; YEARLY -> 12 }
+
+    companion object {
+        fun of(name: String?): Repeat = entries.firstOrNull { it.name == name } ?: NONE
+    }
+}
+
+/** One time a due bill was marked paid: [dueWas] is the date it was due, [paidOn] the day the user tapped Paid. */
+data class Payment(val dueWas: LocalDate, val paidOn: LocalDate, val amount: Double? = null)
+
+/**
+ * A bill with a due date (electricity, rent, EMI, a subscription) that comes back or happens once (2.4.0).
+ * [anchorDay] is the day of the month the first due date fell on, so a bill due on the 31st returns on the 28th/29th in
+ * February and on the 31st again in March. A one-off bill marked paid has [done] = true. [deleted] is a tombstone so a
+ * delete made on one phone reaches Drive and the others.
+ */
+data class DueBill(
+    val id: String = UUID.randomUUID().toString(),
+    val name: String,
+    val amount: Double? = null,
+    val dueDate: LocalDate,
+    val repeat: Repeat = Repeat.NONE,
+    val anchorDay: Int = dueDate.dayOfMonth,
+    val notes: String = "",
+    val done: Boolean = false,
+    val deleted: Boolean = false,
+    val history: List<Payment> = emptyList(),
+    val createdAt: Long = System.currentTimeMillis(),
+    val updatedAt: Long = System.currentTimeMillis(),
+)
+
 data class Account(val email: String, val name: String = "")
 
 data class AppData(
@@ -109,6 +144,14 @@ data class AppData(
     val notifAsked: Boolean = false,
     /** The user chose "Use without Google for now" on the welcome screen. */
     val skippedSignIn: Boolean = false,
+    /** 2.4.0: bills with a due date, reminders for them (3 days, 1 day, on the day), and the currency shown for amounts. */
+    val dueBills: List<DueBill> = emptyList(),
+    val dueRemindersOn: Boolean = true,
+    val currency: String = "INR",
+    /** Drive file holding the due bills (null until the first upload / until found). */
+    val dueDriveId: String? = null,
+    /** True when this phone has due-bill changes Drive does not have yet. */
+    val dueDirty: Boolean = false,
 )
 
 enum class SortBy(val label: String) { DATE("Invoice date"), ADDED("Recently added"), AMOUNT("Amount"), STORE("Store") }

@@ -240,8 +240,8 @@ fun BillEditor(vm: AppViewModel, existing: Bill?, knownStores: List<String>, dat
             if (day != null) date = day
             vm.toast(
                 when {
-                    amt != null && day != null -> context.getString(R.string.scan_found, Fmt.rupees(amt), Fmt.date(day))
-                    amt != null -> context.getString(R.string.scan_found_amount, Fmt.rupees(amt))
+                    amt != null && day != null -> context.getString(R.string.scan_found, Fmt.amount(amt), Fmt.date(day))
+                    amt != null -> context.getString(R.string.scan_found_amount, Fmt.amount(amt))
                     day != null -> context.getString(R.string.scan_found_date, Fmt.date(day))
                     else -> context.getString(R.string.scan_none)
                 }
@@ -387,7 +387,7 @@ fun BillEditor(vm: AppViewModel, existing: Bill?, knownStores: List<String>, dat
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                         Field(
-                            amount, { amount = it.filter { ch -> ch.isDigit() || ch == '.' || ch == ',' } }, stringResource(R.string.f_amount),
+                            amount, { amount = it.filter { ch -> ch.isDigit() || ch == '.' || ch == ',' } }, stringResource(R.string.f_amount).replace("₹", Fmt.cur().symbol.trim()),
                             error = amountBad, errorText = stringResource(R.string.enter_number), keyboard = KeyboardType.Decimal, mono = true, modifier = Modifier.weight(1f),
                         )
                         Field(invoiceNo, { invoiceNo = it }, stringResource(R.string.f_invoice_no), modifier = Modifier.weight(1f), cap = KeyboardCapitalization.Characters, mono = true)

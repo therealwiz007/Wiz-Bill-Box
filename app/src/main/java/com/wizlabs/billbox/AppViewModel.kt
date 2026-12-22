@@ -9,6 +9,9 @@ import androidx.lifecycle.viewModelScope
 import com.google.android.gms.common.api.ApiException
 import com.wizlabs.billbox.data.BillRepository
 import com.wizlabs.billbox.data.CsvExport
+import com.wizlabs.billbox.data.LocalBackup
+import com.wizlabs.billbox.engine.DueEngine
+import com.wizlabs.billbox.model.DueBill
 import com.wizlabs.billbox.data.Files
 import com.wizlabs.billbox.model.BillFile
 import com.wizlabs.billbox.reminders.WarrantyAlarms
@@ -234,6 +237,51 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         repo.deleteBill(id)
         WarrantyAlarms.schedule(getApplication(), data.value)
         requestSync(delayMs = 800)
+    }
+
+    // ---- Due bills (2.4.0) ----
+
+    fun saveDue(b: DueBill) { repo.saveDue(b); afterDueChange() }
+    fun deleteDue(id: String) { repo.deleteDue(id); afterDueChange() }
+
+    /** "Paid": records the payment and rolls a repeating bill to its next due date. Returns the updated bill. */
+    fun markPaid(b: DueBill): DueBill {
+        val next = DueEngine.markPaid(b, java.time.LocalDate.now())
+        repo.saveDue(next); afterDueChange()
+        return next
+    }
+
+    fun undoPaid(b: DueBill) { repo.saveDue(DueEngine.undoPaid(b)); afterDueChange() }
+    fun setDueReminders(on: Boolean) { repo.setDueReminders(on); afterDueChange() }
+    fun setCurrency(code: String) { repo.setCurrency(code); afterDueChange() }
+
+    private fun afterDueChange() {
+        WarrantyAlarms.schedule(getApplication(), data.value)
+        requestSync(delayMs = 800)
+    }
+
+    // ---- Local backup (2.4.0): one ZIP through the system file picker, no sign-in ----
+
+    /** Writes the backup ZIP to [uri]. Returns the number of bills saved, or -1 on failure. */
+    suspend fun exportBackup(uri: Uri): Int = withContext(Dispatchers.IO) {
+        runCatching {
+            val d = data.value
+            getApplication<Application>().contentResolver.openOutputStream(uri, "wt")!!.use {
+                LocalBackup.write(it, d, photos::file, files::file)
+            }
+            d.bills.size + d.dueBills.count { b -> !b.deleted }
+        }.getOrDefault(-1)
+    }
+
+    /** Reads a backup ZIP from [uri] and adds it. Returns (bills added, due bills in file) or null when it is not a backup. */
+    suspend fun restoreBackup(uri: Uri): Pair<Int, Int>? = withContext(Dispatchers.IO) {
+        runCatching {
+            val r = getApplication<Application>().contentResolver.openInputStream(uri)!!.use { LocalBackup.read(it, photos::file, files::file) }
+            val added = repo.applyBackup(r)
+            WarrantyAlarms.schedule(getApplication(), data.value)
+            requestSync(delayMs = 800)
+            added to r.dueBills.count { !it.deleted }
+        }.getOrNull()
     }
 
     /** Copies a picked PDF into app storage. Returns the new [BillFile] or a short error key. */

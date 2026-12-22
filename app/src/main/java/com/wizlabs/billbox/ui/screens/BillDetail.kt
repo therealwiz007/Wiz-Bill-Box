@@ -202,8 +202,8 @@ fun BillDetail(vm: AppViewModel, bill: Bill, data: AppData, onBack: () -> Unit, 
                 }
             }
             bill.amount?.let {
-                val words = stringResource(R.string.cd_rupees, Fmt.money(it))
-                CountUpText(it, { v -> Fmt.rupees(v) }, MaterialTheme.typography.displaySmall.merge(Numeric), c.text, Modifier.enterUp(1).semantics { contentDescription = words })
+                val words = if (Fmt.currency == "INR") stringResource(R.string.cd_rupees, Fmt.money(it)) else Fmt.amount(it)
+                CountUpText(it, { v -> Fmt.amount(v) }, MaterialTheme.typography.displaySmall.merge(Numeric), c.text, Modifier.enterUp(1).semantics { contentDescription = words })
             }
 
             bill.warrantyUntil?.let { w -> WarrantyCard(bill, w, data, Modifier.enterUp(2), onShareCard = { shareCard = true }) }
@@ -211,7 +211,7 @@ fun BillDetail(vm: AppViewModel, bill: Bill, data: AppData, onBack: () -> Unit, 
             WizCard(Modifier.enterUp(3)) {
                 InfoRow(stringResource(R.string.f_store_short), bill.store, Icons.Rounded.Storefront)
                 InfoRow(stringResource(R.string.f_date_short), Fmt.date(bill.invoiceDate), Icons.Rounded.CalendarMonth, mono = true)
-                bill.amount?.let { InfoRow(stringResource(R.string.f_amount_short), Fmt.rupees(it), Icons.Rounded.CurrencyRupee, mono = true) }
+                bill.amount?.let { InfoRow(stringResource(R.string.f_amount_short), Fmt.amount(it), Icons.Rounded.CurrencyRupee, mono = true) }
                 if (bill.invoiceNumber.isNotBlank()) InfoRow(stringResource(R.string.f_invoice_no), bill.invoiceNumber, Icons.Rounded.Numbers, mono = true)
                 bill.paymentMode?.let { InfoRow(stringResource(R.string.f_paid_by), it.label(), Icons.Rounded.Payments) }
                 bill.category?.let { InfoRow(stringResource(R.string.f_category), it.label(), it.icon()) }

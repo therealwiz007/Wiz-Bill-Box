@@ -84,7 +84,7 @@ fun ThisMonthCard(bills: List<Bill>, onClick: () -> Unit, modifier: Modifier = M
                 if (stat.count == 0) {
                     Text(stringResource(R.string.month_none), style = MaterialTheme.typography.bodyMedium, color = c.muted)
                 } else {
-                    Text(if (stat.total > 0) Fmt.rupees(stat.total) else "—", style = MaterialTheme.typography.titleLarge.merge(Numeric), color = c.text)
+                    Text(if (stat.total > 0) Fmt.amount(stat.total) else "—", style = MaterialTheme.typography.titleLarge.merge(Numeric), color = c.text)
                     Text(
                         pluralStringResource(R.plurals.month_bills, stat.count, stat.count) +
                             (stat.top?.let { " · " + stringResource(R.string.month_top, it.category.label()) } ?: ""),
@@ -98,11 +98,12 @@ fun ThisMonthCard(bills: List<Bill>, onClick: () -> Unit, modifier: Modifier = M
 }
 
 @Composable
-private fun InsightScaffold(title: String, route: String, onBack: () -> Unit, content: @Composable (PaddingValues) -> Unit) {
+internal fun InsightScaffold(title: String, route: String, onBack: () -> Unit, floating: @Composable () -> Unit = {}, content: @Composable (PaddingValues) -> Unit) {
     val c = Wiz.c
     WizBackHandler(route, onBack = onBack)
     Scaffold(
         containerColor = c.bg,
+        floatingActionButton = floating,
         topBar = {
             TopAppBar(
                 title = { Text(title) },
@@ -129,7 +130,7 @@ fun MonthlyScreen(data: AppData, onBack: () -> Unit) {
                 WizCard(Modifier.enterUp(0)) {
                     Overline(sel.month.title())
                     Spacer(Modifier.height(2.dp))
-                    Text(if (sel.total > 0) Fmt.rupees(sel.total) else "—", style = MaterialTheme.typography.headlineSmall.merge(Numeric), color = c.text)
+                    Text(if (sel.total > 0) Fmt.amount(sel.total) else "—", style = MaterialTheme.typography.headlineSmall.merge(Numeric), color = c.text)
                     Text(pluralStringResource(R.plurals.month_bills, sel.count, sel.count), style = MaterialTheme.typography.bodyMedium, color = c.muted)
                 }
             }
@@ -144,7 +145,7 @@ fun MonthlyScreen(data: AppData, onBack: () -> Unit) {
                                 Text(if (cs.category == null) stringResource(R.string.summary_uncat) else cs.category.label(), style = MaterialTheme.typography.titleSmall, color = c.text)
                                 Text(pluralStringResource(R.plurals.month_bills, cs.count, cs.count), style = MaterialTheme.typography.labelMedium, color = c.muted)
                             }
-                            Text(if (cs.total > 0) Fmt.rupees(cs.total) else "—", style = MaterialTheme.typography.titleSmall.merge(Numeric), color = c.text)
+                            Text(if (cs.total > 0) Fmt.amount(cs.total) else "—", style = MaterialTheme.typography.titleSmall.merge(Numeric), color = c.text)
                         }
                     }
                 }
@@ -164,7 +165,7 @@ private fun MonthRow(m: MonthStat, fraction: Float, selected: Boolean, onClick: 
     WizCard(onClick = onClick) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(m.month.title(), Modifier.weight(1f), style = MaterialTheme.typography.titleSmall, color = if (selected) c.accentInk else c.text, fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium)
-            Text(if (m.total > 0) Fmt.rupees(m.total) else "—", style = MaterialTheme.typography.labelLarge.merge(Numeric), color = c.text)
+            Text(if (m.total > 0) Fmt.amount(m.total) else "—", style = MaterialTheme.typography.labelLarge.merge(Numeric), color = c.text)
         }
         Spacer(Modifier.height(8.dp))
         Box(Modifier.fillMaxWidth().height(6.dp).clip(RoundedCornerShape(3.dp)).background(c.surface2)) {

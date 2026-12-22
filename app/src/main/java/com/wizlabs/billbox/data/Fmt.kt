@@ -28,7 +28,34 @@ object Fmt {
         return if (neg) "-$s" else s
     }
 
-    fun rupees(v: Double) = "₹" + money(v)
+    /** The currency amounts are shown in (Settings). A label only: nothing is converted. Set from the saved settings. */
+    @Volatile var currency: String = "INR"
+
+    data class Cur(val code: String, val symbol: String, val label: String)
+
+    /** Shown in Settings, in this order. Symbols that clash ("$", "kr") use the code so nobody misreads them. */
+    val CURRENCIES = listOf(
+        Cur("INR", "₹", "Indian rupee"), Cur("USD", "$", "US dollar"), Cur("EUR", "€", "Euro"), Cur("GBP", "£", "Pound sterling"),
+        Cur("AED", "AED ", "UAE dirham"), Cur("SAR", "SAR ", "Saudi riyal"), Cur("IDR", "Rp ", "Indonesian rupiah"),
+        Cur("BRL", "R$ ", "Brazilian real"), Cur("PKR", "Rs ", "Pakistani rupee"), Cur("BDT", "৳", "Bangladeshi taka"),
+    )
+
+    fun cur(code: String = currency): Cur = CURRENCIES.firstOrNull { it.code == code } ?: CURRENCIES.first()
+
+    /** Amount without a symbol: Indian grouping for INR, the phone's own grouping for everything else (no conversion). */
+    fun money(v: Double, code: String): String {
+        if (code == "INR") return money(v)
+        val nf = java.text.NumberFormat.getNumberInstance(Locale.getDefault())
+        nf.minimumFractionDigits = 0
+        nf.maximumFractionDigits = if (code == "IDR") 0 else 2
+        return nf.format(v)
+    }
+
+    /** Symbol + amount in the chosen currency ("₹1,299.50", "$1,299.50", "AED 1,299.50"). */
+    fun amount(v: Double, code: String = currency): String {
+        val body = money(v, code)
+        return if (body.startsWith("-")) "-" + cur(code).symbol + body.drop(1) else cur(code).symbol + body
+    }
 
     /** "Warranty ends in 12 days", "Warranty ended 3 months ago". */
     fun warranty(until: LocalDate, today: LocalDate = LocalDate.now()): String {
@@ -57,5 +84,5 @@ object Fmt {
     }
 
     /** Parses what the user typed in the amount box ("1,299.50", "₹ 499"). */
-    fun parseAmount(s: String): Double? = s.replace(",", "").replace("₹", "").trim().takeIf { it.isNotEmpty() }?.toDoubleOrNull()
+    fun parseAmount(s: String): Double? = s.replace(Regex("[^0-9.\\-]"), "").takeIf { it.isNotEmpty() }?.toDoubleOrNull()
 }

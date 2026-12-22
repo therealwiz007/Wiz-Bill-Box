@@ -5,10 +5,8 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
-import androidx.activity.SystemBarStyle
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
-import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.IntentSenderRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
@@ -81,6 +79,9 @@ import com.wizlabs.billbox.ui.components.EmptyState
 import com.wizlabs.billbox.ui.mascot.Tally
 import com.wizlabs.billbox.ui.screens.BillDetail
 import com.wizlabs.billbox.ui.screens.BillEditor
+import com.wizlabs.billbox.ui.screens.DueDetail
+import com.wizlabs.billbox.ui.screens.DueEditor
+import com.wizlabs.billbox.ui.screens.DueScreen
 import com.wizlabs.billbox.ui.screens.HomeScaffold
 import com.wizlabs.billbox.ui.screens.PrivacyScreen
 import com.wizlabs.billbox.ui.screens.SettingsScreen
@@ -102,7 +103,7 @@ class MainActivity : ComponentActivity() {
         val splash = installSplashScreen()
         super.onCreate(savedInstanceState)
         splash.setKeepOnScreenCondition { !vm.loaded.value }
-        enableEdgeToEdge() // before setContent; the theme-aware bar style below replaces it once the palette is known
+        WizEdgeToEdge.apply(this, resources.configuration.uiMode and android.content.res.Configuration.UI_MODE_NIGHT_MASK == android.content.res.Configuration.UI_MODE_NIGHT_YES) // before setContent; re-applied once the in-app theme is known
         WizSettings.load(this)
         setContent {
             val data by vm.data.collectAsStateWithLifecycle()
@@ -113,9 +114,7 @@ class MainActivity : ComponentActivity() {
                     val c = Wiz.c
                     LaunchedEffect(c.isDark) {
                         BillUi.dark = c.isDark
-                        val bar = if (c.isDark) SystemBarStyle.dark(android.graphics.Color.TRANSPARENT)
-                        else SystemBarStyle.light(android.graphics.Color.TRANSPARENT, android.graphics.Color.BLACK)
-                        enableEdgeToEdge(statusBarStyle = bar, navigationBarStyle = bar)
+                        WizEdgeToEdge.apply(this@MainActivity, c.isDark)
                     }
                     ProvideLoopClock {
                         if (BuildConfig.DEBUG && intent.getStringExtra("wiz_route") == "emotions") com.wizlabs.billbox.ui.mascot.EmotionSheet() else App(vm)
@@ -139,7 +138,8 @@ class MainActivity : ComponentActivity() {
     /** A reminder notification opens its bill. */
     private fun openFrom(i: Intent?) {
         i?.getStringExtra(WarrantyAlarms.EXTRA_BILL)?.let { vm.requestOpen(it); i.removeExtra(WarrantyAlarms.EXTRA_BILL); feel.play(com.wizlabs.billbox.engine.Slot.WARRANTY_BELL) }
-        i?.getStringExtra("route")?.takeIf { it == "new" || it == "warranties" }?.let { vm.requestRoute(it); i.removeExtra("route") }
+        i?.getStringExtra(WarrantyAlarms.EXTRA_DUE)?.let { vm.requestRoute("duedetail:$it"); i.removeExtra(WarrantyAlarms.EXTRA_DUE); feel.play(com.wizlabs.billbox.engine.Slot.WARRANTY_BELL) }
+        i?.getStringExtra("route")?.takeIf { it == "new" || it == "warranties" || it == "due" || it == "duenew" }?.let { vm.requestRoute(it); i.removeExtra("route") }
     }
 
     override fun dispatchTouchEvent(ev: android.view.MotionEvent): Boolean {
@@ -167,11 +167,11 @@ object BuildConfigInfo {
 /** How deep a screen sits; navigating deeper slides forward, shallower slides back. */
 private fun depth(r: String) = when {
     r == "welcome" || r == "home" -> 0
-    r.startsWith("detail:") || r == "settings" || r == "family" || r == "summary" || r == "warranties" -> 1
+    r.startsWith("detail:") || r == "settings" || r == "family" || r == "summary" || r == "warranties" || r == "due" -> 1
     else -> 2
 }
 
-private fun isSheet(r: String) = r == "new" || r.startsWith("edit:")
+private fun isSheet(r: String) = r == "new" || r.startsWith("edit:") || r == "duenew" || r.startsWith("dueedit:")
 private fun isHeroPair(a: String, b: String) = (a == "home" && b.startsWith("detail:")) || (b == "home" && a.startsWith("detail:"))
 
 private val Emphasized = CubicBezierEasing(0.2f, 0f, 0f, 1f)
@@ -252,6 +252,22 @@ private fun App(vm: AppViewModel) {
         delay(600)
         com.wizlabs.update.WizReview.maybeAsk(activity, 5, 3, WizUpdate.wasShownThisProcess(), BuildConfig.DEBUG)
     }
+    // "Paid" on a due bill: sound + haptic, a calm snackbar (with the next date for repeating bills), and a rating success moment.
+    var paidTick by remember { mutableStateOf(0) }
+    val ctx = androidx.compose.ui.platform.LocalContext.current
+    val feelPaid = com.wizlabs.billbox.ui.motion.rememberWizFeel()
+    fun paid(b: com.wizlabs.billbox.model.DueBill) {
+        val next = vm.markPaid(b)
+        feelPaid.play(com.wizlabs.billbox.engine.Slot.BILL_SAVED)
+        vm.toast(if (next.done) ctx.getString(R.string.due_paid_msg) else ctx.getString(R.string.due_paid_next_msg, com.wizlabs.billbox.data.Fmt.date(next.dueDate)))
+        paidTick++
+    }
+    LaunchedEffect(paidTick) {
+        if (paidTick == 0) return@LaunchedEffect
+        com.wizlabs.update.WizReview.event(activity ?: return@LaunchedEffect, "bill_paid")
+        delay(600)
+        com.wizlabs.update.WizReview.maybeAsk(activity, 5, 3, WizUpdate.wasShownThisProcess(), BuildConfig.DEBUG)
+    }
     BillUi.busy = showWelcome || route != "home"
     LaunchedEffect(route) { if (route != "home") BillUi.hideCard?.invoke() }
 
@@ -272,6 +288,17 @@ private fun App(vm: AppViewModel) {
                                 r == "privacy" -> PrivacyScreen { route = "home" }
                                 r == "summary" -> com.wizlabs.billbox.ui.screens.MonthlyScreen(data, onBack = { route = "home" })
                                 r == "warranties" -> com.wizlabs.billbox.ui.screens.ExpiringScreen(vm, data, onOpen = { b -> if (wide) { selectedId = b.id; route = "home" } else route = "detail:${b.id}" }, onBack = { route = "home" })
+                                r == "due" -> DueScreen(vm, data, onOpen = { route = "duedetail:${it.id}" }, onAdd = { route = "duenew" }, onPaid = { b -> paid(b) }, onBack = { route = "home" })
+                                r == "duenew" -> DueEditor(vm, null, data) { saved -> route = if (saved != null) "due" else (if (data.dueBills.any { !it.deleted }) "due" else "home") }
+                                r.startsWith("dueedit:") -> {
+                                    val b = data.dueBills.find { it.id == r.removePrefix("dueedit:") && !it.deleted }
+                                    if (b == null) LaunchedEffect(Unit) { route = "due" } else DueEditor(vm, b, data) { route = "duedetail:${b.id}" }
+                                }
+                                r.startsWith("duedetail:") -> {
+                                    val b = data.dueBills.find { it.id == r.removePrefix("duedetail:") && !it.deleted }
+                                    if (b == null) LaunchedEffect(Unit) { route = "due" }
+                                    else DueDetail(vm, b, data, onPaid = { x -> paid(x) }, onEdit = { route = "dueedit:${b.id}" }, onBack = { route = "due" })
+                                }
                                 r == "family" -> com.wizlabs.billbox.ui.family.MoreWizAppsScreen(onBack = { route = "settings" })
                                 r == "settings" -> SettingsScreen(vm, data, sync, signingIn, onBack = { route = "home" }, onSignIn = vm::signIn, onPrivacy = { route = "privacy" }, onFamily = { route = "family" })
                                 r == "new" -> BillEditor(vm, null, knownStores, data) { saved ->
@@ -291,7 +318,7 @@ private fun App(vm: AppViewModel) {
                                     else BillDetail(vm, b, data, onBack = { route = "home" }, onEdit = { route = "edit:${b.id}" }, onOpenBill = { route = "detail:${it.id}" })
                                 }
                                 wide -> TwoPane(vm, data, sync, listState, selectedId, onSelect = { selectedId = it }, onRoute = { route = it })
-                                else -> HomeScaffold(vm, data, sync, listState, onOpen = { route = "detail:${it.id}" }, onAdd = { route = "new" }, onSettings = { route = "settings" }, onSummary = { route = "summary" }, onWarranties = { route = "warranties" })
+                                else -> HomeScaffold(vm, data, sync, listState, onOpen = { route = "detail:${it.id}" }, onAdd = { route = "new" }, onSettings = { route = "settings" }, onSummary = { route = "summary" }, onWarranties = { route = "warranties" }, onDue = { route = "due" }, onOpenDue = { route = "duedetail:${it.id}" })
                             }
                         }
                     }
@@ -312,7 +339,7 @@ private fun TwoPane(
     val c = Wiz.c
     Row(Modifier.fillMaxSize()) {
         Box(Modifier.weight(0.4f).fillMaxSize()) {
-            HomeScaffold(vm, data, sync, listState, selectedId, onOpen = { onSelect(it.id) }, onAdd = { onRoute("new") }, onSettings = { onRoute("settings") }, onSummary = { onRoute("summary") }, onWarranties = { onRoute("warranties") })
+            HomeScaffold(vm, data, sync, listState, selectedId, onOpen = { onSelect(it.id) }, onAdd = { onRoute("new") }, onSettings = { onRoute("settings") }, onSummary = { onRoute("summary") }, onWarranties = { onRoute("warranties") }, onDue = { onRoute("due") }, onOpenDue = { onRoute("duedetail:${it.id}") })
         }
         Box(Modifier.weight(0.6f).fillMaxSize().border(1.dp, c.line)) {
             val b = data.bills.find { it.id == selectedId }

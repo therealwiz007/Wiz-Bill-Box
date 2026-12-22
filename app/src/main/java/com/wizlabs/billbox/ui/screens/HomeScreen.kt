@@ -81,6 +81,7 @@ import com.wizlabs.billbox.R
 import com.wizlabs.billbox.SyncState
 import com.wizlabs.billbox.data.Fmt
 import com.wizlabs.billbox.engine.Mood
+import com.wizlabs.billbox.engine.DueEngine
 import com.wizlabs.billbox.engine.TallyBrain
 import com.wizlabs.billbox.engine.Expression
 import com.wizlabs.billbox.engine.Action
@@ -159,7 +160,7 @@ private fun LazyListState.expandFab(): Boolean {
 fun HomeScaffold(
     vm: AppViewModel, data: AppData, sync: SyncState, listState: LazyListState,
     selectedId: String? = null, onOpen: (Bill) -> Unit, onAdd: () -> Unit, onSettings: () -> Unit,
-    onSummary: () -> Unit = {}, onWarranties: () -> Unit = {},
+    onSummary: () -> Unit = {}, onWarranties: () -> Unit = {}, onDue: () -> Unit = {}, onOpenDue: (com.wizlabs.billbox.model.DueBill) -> Unit = {},
 ) {
     val c = Wiz.c
     val expanded = listState.expandFab()
@@ -183,6 +184,12 @@ fun HomeScaffold(
                         else -> vm.requestSync()
                     }
                 })
+                // Bills due: a bell with a dot while something is overdue or due within a week.
+                val urgent = remember(data.dueBills) { DueEngine.dueSoon(data.dueBills, LocalDate.now(), days = 7).size }
+                Box(Modifier.minimumInteractiveComponentSize().clip(CircleShape).clickable(onClick = onDue), contentAlignment = Alignment.Center) {
+                    Icon(Icons.Rounded.CalendarMonth, stringResource(R.string.due_open_cd), tint = c.accentInk, modifier = Modifier.size(24.dp))
+                    if (urgent > 0) Box(Modifier.align(Alignment.TopEnd).padding(top = 8.dp, end = 8.dp).size(9.dp).clip(CircleShape).background(c.bad))
+                }
                 val acc = data.account
                 Box(Modifier.minimumInteractiveComponentSize().clip(CircleShape).clickable(onClick = onSettings)
                     .semantics { contentDescription = "" }, contentAlignment = Alignment.Center) {
@@ -204,7 +211,7 @@ fun HomeScaffold(
         },
     ) { pad ->
         Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
-            HomeScreen(vm, data, sync, pad, listState, selectedId, onOpen = onOpen, onAdd = onAdd, onSignIn = vm::signIn, onSummary = onSummary, onWarranties = onWarranties, modifier = Modifier.widthIn(max = 640.dp))
+            HomeScreen(vm, data, sync, pad, listState, selectedId, onOpen = onOpen, onAdd = onAdd, onSignIn = vm::signIn, onSummary = onSummary, onWarranties = onWarranties, onDue = onDue, onOpenDue = onOpenDue, modifier = Modifier.widthIn(max = 640.dp))
         }
     }
     if (errorSheet) {
@@ -226,7 +233,8 @@ fun HomeScaffold(
 @Composable
 fun HomeScreen(
     vm: AppViewModel, data: AppData, sync: SyncState, contentPadding: PaddingValues, listState: LazyListState, selectedId: String?,
-    onOpen: (Bill) -> Unit, onAdd: () -> Unit, onSignIn: () -> Unit, onSummary: () -> Unit = {}, onWarranties: () -> Unit = {}, modifier: Modifier = Modifier,
+    onOpen: (Bill) -> Unit, onAdd: () -> Unit, onSignIn: () -> Unit, onSummary: () -> Unit = {}, onWarranties: () -> Unit = {},
+    onDue: () -> Unit = {}, onOpenDue: (com.wizlabs.billbox.model.DueBill) -> Unit = {}, modifier: Modifier = Modifier,
 ) {
     val c = Wiz.c
     // The intro (cards rising in one after another) plays once per app launch, not on every return.
@@ -243,6 +251,7 @@ fun HomeScreen(
     val counts = remember(data.bills, window) { BillQuery.counts(data.bills, window) }
     val usedCats = remember(data.bills) { data.bills.mapNotNull { it.category }.distinct().sortedBy { it.ordinal } }
     val soon = remember(data.bills, window) { BillQuery.warrantySoon(data.bills, window) }
+    val dueSoon = remember(data.dueBills) { DueEngine.dueSoon(data.dueBills, LocalDate.now()) }
     val signedIn = data.account != null
     val filtering = query.isNotBlank() || category != null || wf != WarrantyFilter.ALL
 
@@ -261,6 +270,9 @@ fun HomeScreen(
             ),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
+            if (dueSoon.isNotEmpty() && query.isBlank()) {
+                item(key = "due", contentType = "due-strip") { DueStrip(dueSoon, data.currency, onOpenDue, onDue, Modifier.animateItem().enterUp(0, intro)) }
+            }
             if (data.bills.isNotEmpty()) {
                 item(key = "search", contentType = "search") {
                     OutlinedTextField(
@@ -396,7 +408,7 @@ private fun StatsRow(data: AppData, modifier: Modifier = Modifier) {
     val active = remember(data.bills) { data.bills.count { b -> b.warrantyUntil?.let { !it.isBefore(LocalDate.now()) } == true } }
     Row(modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         StatTile(stringResource(R.string.stat_bills), data.bills.size.toDouble(), { it.toLong().toString() }, Modifier.weight(0.8f))
-        StatTile(stringResource(R.string.stat_spent, year), spent, { if (it > 0) Fmt.rupees(it) else "—" }, Modifier.weight(1.5f))
+        StatTile(stringResource(R.string.stat_spent, year), spent, { if (it > 0) Fmt.amount(it) else "—" }, Modifier.weight(1.5f))
         StatTile(stringResource(R.string.stat_warranties), active.toDouble(), { it.toLong().toString() }, Modifier.weight(1f))
     }
 }
@@ -469,8 +481,8 @@ fun BillCard(
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                     Text(Fmt.date(b.invoiceDate), style = MaterialTheme.typography.labelMedium.merge(Numeric), color = c.muted, maxLines = 1)
                     b.amount?.let {
-                        val words = stringResource(R.string.cd_rupees, Fmt.money(it))
-                        Text(Fmt.rupees(it), Modifier.semantics { contentDescription = words },
+                        val words = if (Fmt.currency == "INR") stringResource(R.string.cd_rupees, Fmt.money(it)) else Fmt.amount(it)
+                        Text(Fmt.amount(it), Modifier.semantics { contentDescription = words },
                             style = MaterialTheme.typography.labelMedium.merge(Numeric), color = c.text, fontWeight = FontWeight.Bold, maxLines = 1)
                     }
                 }
