@@ -17,6 +17,7 @@
     <string name="due_mark_paid">Отметить оплаченным</string>
     <string name="due_undo">Отменить последнюю оплату</string>
     <string name="due_overdue">Просрочено</string>
+    <string name="due_overdue_yday">Просрочено со вчера</string>
     <string name="due_today_short">Срок сегодня</string>
     <string name="due_tomorrow_short">Срок завтра</string>
     <string name="due_sec_upcoming">Предстоящие</string>

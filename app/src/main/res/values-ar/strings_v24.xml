@@ -17,6 +17,7 @@
     <string name="due_mark_paid">تحديد كمدفوعة</string>
     <string name="due_undo">التراجع عن آخر دفعة</string>
     <string name="due_overdue">متأخرة</string>
+    <string name="due_overdue_yday">متأخرة منذ أمس</string>
     <string name="due_today_short">مستحقة اليوم</string>
     <string name="due_tomorrow_short">مستحقة غدًا</string>
     <string name="due_sec_upcoming">القادمة</string>

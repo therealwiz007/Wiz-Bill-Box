@@ -17,6 +17,7 @@
     <string name="due_mark_paid">Marquer payée</string>
     <string name="due_undo">Annuler le dernier paiement</string>
     <string name="due_overdue">En retard</string>
+    <string name="due_overdue_yday">En retard depuis hier</string>
     <string name="due_today_short">À payer aujourd\'hui</string>
     <string name="due_tomorrow_short">À payer demain</string>
     <string name="due_sec_upcoming">À venir</string>

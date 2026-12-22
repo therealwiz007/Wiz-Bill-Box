@@ -23,7 +23,11 @@ def body(i):
     return "\n".join(out)
 
 open("app/src/main/res/values/strings_v24.xml", "w", encoding="utf8", newline="\n").write(
-    '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <!-- 2.4.0: bills with due dates, backup file, currency, Due soon widget. -->\n' + body(0) + "\n</resources>\n")
+    '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <!-- 2.4.0: bills with due dates, backup file, currency, Due soon widget. -->\n' + body(0) + "\n"
+    + '    <string name="widget_due_pv1" translatable="false">Electricity</string>\n    <string name="widget_due_pv1w" translatable="false">3 days</string>\n'
+    + '    <string name="widget_due_pv2" translatable="false">House rent</string>\n    <string name="widget_due_pv2w" translatable="false">9 days</string>\n'
+    + '    <string name="widget_due_pv3" translatable="false">LG TV 43"</string>\n    <string name="widget_due_pv3w" translatable="false">42 days</string>\n'
+    + "</resources>\n")
 for i, (tag, q) in enumerate(TAGS, start=1):
     note = "Hand-written (hi)" if tag == "hi" else "Machine translation, not native-reviewed"
     open(f"app/src/main/res/values-{q}/strings_v24.xml", "w", encoding="utf8", newline="\n").write(

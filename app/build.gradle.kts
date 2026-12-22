@@ -23,6 +23,8 @@ android {
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+            // Play vitals: readable native crash traces for the bundled ML Kit libraries.
+            ndk { debugSymbolLevel = "FULL" }
             val ks = System.getenv("KEYSTORE_FILE")
             if (project.hasProperty("debugSignRelease")) {
                 // Local timing builds only (-PdebugSignRelease): release code, debug key. Never uploaded.

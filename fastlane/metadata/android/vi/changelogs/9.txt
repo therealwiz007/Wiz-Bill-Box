@@ -1,0 +1,1 @@
+Mới: hóa đơn có ngày đến hạn. Thêm tiền điện, tiền nhà hoặc khoản trả góp, lặp lại hằng tháng, mỗi 3 tháng hoặc hằng năm, nhận nhắc trước 3 ngày, 1 ngày và đúng ngày, rồi chạm Đã trả. Ngoài ra: widget Sắp đến hạn, tệp sao lưu lưu và khôi phục không cần đăng nhập, và chọn đơn vị tiền tệ.

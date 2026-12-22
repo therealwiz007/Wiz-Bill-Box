@@ -17,6 +17,7 @@
     <string name="due_mark_paid">Mark paid</string>
     <string name="due_undo">Undo last payment</string>
     <string name="due_overdue">Overdue</string>
+    <string name="due_overdue_yday">Overdue since yesterday</string>
     <string name="due_today_short">Due today</string>
     <string name="due_tomorrow_short">Due tomorrow</string>
     <string name="due_sec_upcoming">Coming up</string>
@@ -59,4 +60,10 @@
     <string name="widget_due_none_hint">Add a bill with a due date</string>
     <string name="sc_due_short">Add due bill</string>
     <string name="sc_due_long">Add a bill with a due date</string>
+    <string name="widget_due_pv1" translatable="false">Electricity</string>
+    <string name="widget_due_pv1w" translatable="false">3 days</string>
+    <string name="widget_due_pv2" translatable="false">House rent</string>
+    <string name="widget_due_pv2w" translatable="false">9 days</string>
+    <string name="widget_due_pv3" translatable="false">LG TV 43"</string>
+    <string name="widget_due_pv3w" translatable="false">42 days</string>
 </resources>

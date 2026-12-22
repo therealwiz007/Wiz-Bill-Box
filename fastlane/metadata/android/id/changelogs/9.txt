@@ -1,0 +1,1 @@
+Baru: tagihan dengan tanggal jatuh tempo. Tambahkan listrik, sewa, atau cicilan, ulangi tiap bulan, tiap 3 bulan, atau tiap tahun, dapatkan pengingat 3 hari sebelum, sehari sebelum, dan pada harinya, lalu ketuk Lunas. Juga: widget Segera jatuh tempo, file cadangan yang bisa disimpan dan dipulihkan tanpa masuk akun, dan pilihan mata uang.

@@ -104,7 +104,7 @@ internal fun dueWhenText(b: DueBill, today: LocalDate = LocalDate.now()): String
     val days = stringResource(R.string.days_short)
     return when (st.kind) {
         DueKind.PAID -> stringResource(R.string.due_sec_paid)
-        DueKind.OVERDUE -> "${stringResource(R.string.due_overdue)} ${-st.days} $days"
+        DueKind.OVERDUE -> if (st.days == -1) stringResource(R.string.due_overdue_yday) else "${stringResource(R.string.due_overdue)} ${-st.days} $days"
         DueKind.TODAY -> stringResource(R.string.due_today_short)
         else -> if (st.days == 1) stringResource(R.string.due_tomorrow_short) else "${st.days} $days"
     }
@@ -130,7 +130,7 @@ fun DueScreen(vm: AppViewModel, data: AppData, onOpen: (DueBill) -> Unit, onAdd:
     InsightScaffold(
         stringResource(R.string.due_title), "due", onBack,
         floating = {
-            ExtendedFloatingActionButton(
+            if (open.isNotEmpty() || paid.isNotEmpty()) ExtendedFloatingActionButton(
                 onClick = { haptics.tap(); onAdd() }, containerColor = Wiz.c.accent, contentColor = Wiz.c.onAccent,
                 icon = { Icon(Icons.Rounded.Add, null) }, text = { Text(stringResource(R.string.due_add), fontWeight = FontWeight.Bold, fontSize = 16.sp) },
             )
@@ -149,7 +149,7 @@ fun DueScreen(vm: AppViewModel, data: AppData, onOpen: (DueBill) -> Unit, onAdd:
         ) {
             val total = DueEngine.totalOpen(data.dueBills)
             if (total > 0) item(key = "total", contentType = "total") {
-                Text(stringResource(R.string.due_to_pay, Fmt.amount(total, data.currency)), style = MaterialTheme.typography.titleMedium.merge(Numeric), color = Wiz.c.text)
+                Text(stringResource(R.string.due_to_pay, "\u2066" + Fmt.amount(total, data.currency) + "\u2069"), style = MaterialTheme.typography.titleMedium.merge(Numeric), color = Wiz.c.text) // amount isolated (LRI..PDI): keeps its order inside an RTL sentence
             }
             section(overdue, R.string.due_overdue, data, vm, onOpen, onPaid, "o")
             section(upcoming, R.string.due_sec_upcoming, data, vm, onOpen, onPaid, "u")
@@ -169,27 +169,32 @@ private fun androidx.compose.foundation.lazy.LazyListScope.section(
 @Composable
 internal fun DueCard(b: DueBill, currency: String, onOpen: () -> Unit, onPaid: (() -> Unit)?, modifier: Modifier = Modifier) {
     val c = Wiz.c
+    // Large fonts: the amount drops under the name so neither the name nor the date is cut short.
+    val stacked = androidx.compose.ui.platform.LocalDensity.current.fontScale >= 1.4f
     WizCard(modifier, onClick = onOpen) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             IconBadge(Icons.Rounded.CalendarMonth, size = 40.dp)
             Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
-                Text(b.name, style = MaterialTheme.typography.titleSmall, color = c.text, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(b.name, style = MaterialTheme.typography.titleSmall, color = c.text, maxLines = if (stacked) 2 else 1, overflow = TextOverflow.Ellipsis)
                 Text(
                     stringResource(R.string.due_due_on, Fmt.date(b.dueDate)) + if (b.repeat != Repeat.NONE) " · " + repeatLabel(b.repeat) else "",
-                    style = MaterialTheme.typography.bodySmall, color = c.muted, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                    style = MaterialTheme.typography.bodySmall, color = c.muted, maxLines = if (stacked) 2 else 1, overflow = TextOverflow.Ellipsis,
                 )
             }
-            b.amount?.let { Text(Fmt.amount(it, currency), style = MaterialTheme.typography.titleSmall.merge(Numeric), color = c.text, maxLines = 1) }
+            if (!stacked) b.amount?.let { Text(Fmt.amount(it, currency), style = MaterialTheme.typography.titleSmall.merge(Numeric), color = c.text, maxLines = 1, softWrap = false) }
         }
+        if (stacked) b.amount?.let { Text(Fmt.amount(it, currency), Modifier.padding(top = 6.dp), style = MaterialTheme.typography.titleMedium.merge(Numeric), color = c.text, maxLines = 1, softWrap = false) }
         Spacer(Modifier.height(8.dp))
-        Row(verticalAlignment = Alignment.CenterVertically) {
+        FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp), itemVerticalAlignment = Alignment.CenterVertically) {
             DueChip(b)
-            Spacer(Modifier.weight(1f))
-            if (onPaid != null && !b.done) OutlinedButton(onClick = onPaid, modifier = Modifier.heightIn(min = 48.dp)) {
-                Icon(Icons.Rounded.Check, null, tint = c.accentInk, modifier = Modifier.width(18.dp))
-                Spacer(Modifier.width(6.dp))
-                Text(stringResource(R.string.due_mark_paid), color = c.accentInk, fontWeight = FontWeight.Bold, maxLines = 1)
+            if (onPaid != null && !b.done) {
+                Spacer(Modifier.weight(1f))
+                OutlinedButton(onClick = onPaid, modifier = Modifier.heightIn(min = 48.dp)) {
+                    Icon(Icons.Rounded.Check, null, tint = c.accentInk, modifier = Modifier.width(18.dp))
+                    Spacer(Modifier.width(6.dp))
+                    Text(stringResource(R.string.due_mark_paid), color = c.accentInk, fontWeight = FontWeight.Bold, maxLines = 1)
+                }
             }
         }
     }

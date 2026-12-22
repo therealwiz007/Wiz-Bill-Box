@@ -17,6 +17,7 @@
     <string name="due_mark_paid">পরিশোধিত করুন</string>
     <string name="due_undo">শেষ পরিশোধ বাতিল করুন</string>
     <string name="due_overdue">মেয়াদ পেরিয়েছে</string>
+    <string name="due_overdue_yday">গতকাল থেকে মেয়াদ পেরিয়েছে</string>
     <string name="due_today_short">আজ দেয়</string>
     <string name="due_tomorrow_short">আগামীকাল দেয়</string>
     <string name="due_sec_upcoming">আসছে</string>

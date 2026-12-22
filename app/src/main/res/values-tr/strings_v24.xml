@@ -17,6 +17,7 @@
     <string name="due_mark_paid">Ödendi işaretle</string>
     <string name="due_undo">Son ödemeyi geri al</string>
     <string name="due_overdue">Gecikmiş</string>
+    <string name="due_overdue_yday">Dünden beri gecikmiş</string>
     <string name="due_today_short">Bugün son gün</string>
     <string name="due_tomorrow_short">Yarın son gün</string>
     <string name="due_sec_upcoming">Yaklaşanlar</string>

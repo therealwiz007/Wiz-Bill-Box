@@ -266,7 +266,7 @@ fun SettingsScreen(
             Overline(stringResource(R.string.cur_title), Modifier.padding(top = 8.dp))
             WizCard(Modifier.enterUp(3)) {
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Fmt.CURRENCIES.forEach { cur -> SmallChip("${cur.symbol.trim()} ${cur.code}", data.currency == cur.code, { haptics.tick(); vm.setCurrency(cur.code) }) }
+                    Fmt.CURRENCIES.forEach { cur -> SmallChip(if (cur.symbol.trim() == cur.code) cur.code else "${cur.symbol.trim()} ${cur.code}", data.currency == cur.code, { haptics.tick(); vm.setCurrency(cur.code) }) }
                 }
                 Spacer(Modifier.height(6.dp))
                 Text(stringResource(R.string.cur_body), style = MaterialTheme.typography.bodySmall, color = c.muted)

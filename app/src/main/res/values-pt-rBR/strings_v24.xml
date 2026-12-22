@@ -17,6 +17,7 @@
     <string name="due_mark_paid">Marcar como paga</string>
     <string name="due_undo">Desfazer último pagamento</string>
     <string name="due_overdue">Atrasada</string>
+    <string name="due_overdue_yday">Atrasada desde ontem</string>
     <string name="due_today_short">Vence hoje</string>
     <string name="due_tomorrow_short">Vence amanhã</string>
     <string name="due_sec_upcoming">Próximas</string>

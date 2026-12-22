@@ -1,0 +1,1 @@
+New: bills with due dates. Add electricity, rent or an EMI, repeat it monthly, every 3 months or yearly, get reminders 3 days before, the day before and on the day, and tap Paid. Also: a Due soon home-screen widget, a backup file you can save and restore without signing in, and your choice of currency.

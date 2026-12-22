@@ -17,6 +17,7 @@
     <string name="due_mark_paid">Tandai lunas</string>
     <string name="due_undo">Batalkan pembayaran terakhir</string>
     <string name="due_overdue">Terlambat</string>
+    <string name="due_overdue_yday">Terlambat sejak kemarin</string>
     <string name="due_today_short">Jatuh tempo hari ini</string>
     <string name="due_tomorrow_short">Jatuh tempo besok</string>
     <string name="due_sec_upcoming">Akan datang</string>

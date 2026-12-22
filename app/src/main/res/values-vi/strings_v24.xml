@@ -17,6 +17,7 @@
     <string name="due_mark_paid">Đánh dấu đã trả</string>
     <string name="due_undo">Hoàn tác lần trả gần nhất</string>
     <string name="due_overdue">Quá hạn</string>
+    <string name="due_overdue_yday">Quá hạn từ hôm qua</string>
     <string name="due_today_short">Đến hạn hôm nay</string>
     <string name="due_tomorrow_short">Đến hạn ngày mai</string>
     <string name="due_sec_upcoming">Sắp tới</string>

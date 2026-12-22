@@ -17,6 +17,7 @@
     <string name="due_mark_paid">भुगतान हुआ</string>
     <string name="due_undo">आखिरी भुगतान वापस लें</string>
     <string name="due_overdue">देर हो चुकी</string>
+    <string name="due_overdue_yday">कल से देर हो चुकी</string>
     <string name="due_today_short">आज देय</string>
     <string name="due_tomorrow_short">कल देय</string>
     <string name="due_sec_upcoming">आगामी</string>

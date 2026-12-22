@@ -375,24 +375,30 @@ private fun sortLabel(s: SortBy) = when (s) {
 private fun Segmented(selected: WarrantyFilter, counts: Map<WarrantyFilter, Int>, onSelect: (WarrantyFilter) -> Unit, modifier: Modifier = Modifier) {
     val c = Wiz.c
     val haptics = rememberWizFeel()
-    Row(modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(c.surface2).padding(3.dp)) {
-        WarrantyFilter.entries.forEach { f ->
-            val on = f == selected
-            val label = stringResource(when (f) {
-                WarrantyFilter.ALL -> R.string.seg_all; WarrantyFilter.ACTIVE -> R.string.seg_active
-                WarrantyFilter.EXPIRING -> R.string.seg_expiring; WarrantyFilter.EXPIRED -> R.string.seg_expired
-            })
-            Box(
-                Modifier.weight(1f).heightIn(min = 48.dp).clip(RoundedCornerShape(11.dp))
-                    .background(if (on) c.surface else androidx.compose.ui.graphics.Color.Transparent)
-                    .then(if (on) Modifier.border(1.dp, c.line, RoundedCornerShape(11.dp)) else Modifier)
-                    .clickable { haptics.tick(); onSelect(f) }.padding(horizontal = 2.dp),
-                contentAlignment = Alignment.Center,
-            ) {
-                Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Text(label, style = MaterialTheme.typography.labelMedium, color = if (on) c.accentInk else c.muted,
-                        fontWeight = if (on) FontWeight.Bold else FontWeight.SemiBold, textAlign = TextAlign.Center, maxLines = 2, lineHeight = 14.sp)
-                    Text("${counts[f] ?: 0}", style = MaterialTheme.typography.labelSmall.merge(Numeric).copy(letterSpacing = 0.sp), color = if (on) c.text else c.muted)
+    // Large fonts: two rows of two, so no label breaks mid-word ("Expirin g").
+    val perRow = if (androidx.compose.ui.platform.LocalDensity.current.fontScale >= 1.4f) 2 else 4
+    Column(modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(c.surface2).padding(3.dp)) {
+        WarrantyFilter.entries.chunked(perRow).forEach { rowItems ->
+            Row(Modifier.fillMaxWidth()) {
+                rowItems.forEach { f ->
+                    val on = f == selected
+                    val label = stringResource(when (f) {
+                        WarrantyFilter.ALL -> R.string.seg_all; WarrantyFilter.ACTIVE -> R.string.seg_active
+                        WarrantyFilter.EXPIRING -> R.string.seg_expiring; WarrantyFilter.EXPIRED -> R.string.seg_expired
+                    })
+                    Box(
+                        Modifier.weight(1f).heightIn(min = 48.dp).clip(RoundedCornerShape(11.dp))
+                            .background(if (on) c.surface else androidx.compose.ui.graphics.Color.Transparent)
+                            .then(if (on) Modifier.border(1.dp, c.line, RoundedCornerShape(11.dp)) else Modifier)
+                            .clickable { haptics.tick(); onSelect(f) }.padding(horizontal = 2.dp),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                            Text(label, style = MaterialTheme.typography.labelMedium, color = if (on) c.accentInk else c.muted,
+                                fontWeight = if (on) FontWeight.Bold else FontWeight.SemiBold, textAlign = TextAlign.Center, maxLines = 2, lineHeight = 14.sp)
+                            Text("${counts[f] ?: 0}", style = MaterialTheme.typography.labelSmall.merge(Numeric).copy(letterSpacing = 0.sp), color = if (on) c.text else c.muted)
+                        }
+                    }
                 }
             }
         }
@@ -406,10 +412,17 @@ private fun StatsRow(data: AppData, modifier: Modifier = Modifier) {
     val year = LocalDate.now().year
     val spent = remember(data.bills) { data.bills.filter { it.invoiceDate.year == year }.sumOf { it.amount ?: 0.0 } }
     val active = remember(data.bills) { data.bills.count { b -> b.warrantyUntil?.let { !it.isBefore(LocalDate.now()) } == true } }
-    Row(modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        StatTile(stringResource(R.string.stat_bills), data.bills.size.toDouble(), { it.toLong().toString() }, Modifier.weight(0.8f))
-        StatTile(stringResource(R.string.stat_spent, year), spent, { if (it > 0) Fmt.amount(it) else "—" }, Modifier.weight(1.5f))
-        StatTile(stringResource(R.string.stat_warranties), active.toDouble(), { it.toLong().toString() }, Modifier.weight(1f))
+    // Large font sizes: the three tiles stack full width, so no label wraps into the value and no amount is clipped.
+    val stacked = androidx.compose.ui.platform.LocalDensity.current.fontScale >= 1.4f
+    val bills = stringResource(R.string.stat_bills); val spentLabel = stringResource(R.string.stat_spent, year); val warr = stringResource(R.string.stat_warranties)
+    if (stacked) Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        StatTile(bills, data.bills.size.toDouble(), { it.toLong().toString() }, Modifier.fillMaxWidth())
+        StatTile(spentLabel, spent, { if (it > 0) Fmt.amount(it) else "—" }, Modifier.fillMaxWidth())
+        StatTile(warr, active.toDouble(), { it.toLong().toString() }, Modifier.fillMaxWidth())
+    } else Row(modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        StatTile(bills, data.bills.size.toDouble(), { it.toLong().toString() }, Modifier.weight(0.8f))
+        StatTile(spentLabel, spent, { if (it > 0) Fmt.amount(it) else "—" }, Modifier.weight(1.5f))
+        StatTile(warr, active.toDouble(), { it.toLong().toString() }, Modifier.weight(1f))
     }
 }
 
@@ -421,7 +434,11 @@ private fun StatTile(label: String, value: Double, format: (Double) -> String, m
     ) {
         Text(label.uppercase(), style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 0.4.sp), color = c.muted, maxLines = 2, lineHeight = 13.sp)
         Spacer(Modifier.height(4.dp))
-        CountUpText(value, format, MaterialTheme.typography.titleMedium.merge(Numeric).copy(fontSize = 18.sp), c.text)
+        // The value never grows past 1.3x so a long amount stays whole inside its tile at the largest font sizes.
+        val d = androidx.compose.ui.platform.LocalDensity.current
+        androidx.compose.runtime.CompositionLocalProvider(androidx.compose.ui.platform.LocalDensity provides androidx.compose.ui.unit.Density(d.density, minOf(d.fontScale, 1.3f))) {
+            CountUpText(value, format, MaterialTheme.typography.titleMedium.merge(Numeric).copy(fontSize = 18.sp), c.text)
+        }
     }
 }
 
@@ -479,11 +496,12 @@ fun BillCard(
                 Text(b.product, style = MaterialTheme.typography.bodyMedium, color = c.muted, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 Spacer(Modifier.height(3.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Text(Fmt.date(b.invoiceDate), style = MaterialTheme.typography.labelMedium.merge(Numeric), color = c.muted, maxLines = 1)
+                    // The date gives way (ellipsis) before the amount is ever clipped: long Arabic/Hindi dates + large fonts.
+                    Text(Fmt.date(b.invoiceDate), Modifier.weight(1f, fill = false), style = MaterialTheme.typography.labelMedium.merge(Numeric), color = c.muted, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     b.amount?.let {
                         val words = if (Fmt.currency == "INR") stringResource(R.string.cd_rupees, Fmt.money(it)) else Fmt.amount(it)
                         Text(Fmt.amount(it), Modifier.semantics { contentDescription = words },
-                            style = MaterialTheme.typography.labelMedium.merge(Numeric), color = c.text, fontWeight = FontWeight.Bold, maxLines = 1)
+                            style = MaterialTheme.typography.labelMedium.merge(Numeric), color = c.text, fontWeight = FontWeight.Bold, maxLines = 1, softWrap = false)
                     }
                 }
             }

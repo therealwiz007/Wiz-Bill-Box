@@ -17,6 +17,7 @@
     <string name="due_mark_paid">Als bezahlt markieren</string>
     <string name="due_undo">Letzte Zahlung rückgängig</string>
     <string name="due_overdue">Überfällig</string>
+    <string name="due_overdue_yday">Seit gestern überfällig</string>
     <string name="due_today_short">Heute fällig</string>
     <string name="due_tomorrow_short">Morgen fällig</string>
     <string name="due_sec_upcoming">Demnächst</string>
