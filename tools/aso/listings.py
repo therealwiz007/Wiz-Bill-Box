@@ -55,7 +55,7 @@ HOW IT WORKS
 
 FAQ
 What is Wiz Bill Box? A bill organizer, receipt organizer and warranty tracker in one app.
-Is it a bill payment reminder? No. It does not track due dates or payments. It keeps your bills, receipts and warranties, and reminds you before a warranty expires.
+Can it remind me of bill due dates? Yes. Add a due bill (once, monthly, quarterly or yearly), get reminders and mark it paid to roll to the next date. It does not make payments. It also warns before a warranty ends.
 How do I track a warranty expiry date? Add the bill, pick the warranty length or an end date, and keep the 30, 7 and 1 day reminders on.
 Where are my bills stored? On your phone, and in your own Google Drive, in a Wiz Bill Box folder, if you sign in. Wiz Labs has no server and keeps no copy.
 Do I need a Wiz Labs account? No. Your Google account is enough.
