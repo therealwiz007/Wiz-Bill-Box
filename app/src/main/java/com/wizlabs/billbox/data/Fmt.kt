@@ -46,8 +46,10 @@ object Fmt {
     fun money(v: Double, code: String): String {
         if (code == "INR") return money(v)
         val nf = java.text.NumberFormat.getNumberInstance(Locale.getDefault())
-        nf.minimumFractionDigits = 0
-        nf.maximumFractionDigits = if (code == "IDR") 0 else 2
+        val digits = if (code == "IDR") 0 else 2
+        // Like the rupee format: cents only when there are some ("1,299" or "1,299.50").
+        nf.minimumFractionDigits = if (digits == 0 || (abs(v) * 100).roundToLong() % 100 == 0L) 0 else 2
+        nf.maximumFractionDigits = digits
         return nf.format(v)
     }
 
