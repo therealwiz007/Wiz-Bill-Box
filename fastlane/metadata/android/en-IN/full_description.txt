@@ -43,7 +43,7 @@ HOW IT WORKS
 
 FAQ
 What is Wiz Bill Box? A bill keeper, bill organizer, receipt organizer and warranty tracker in one app.
-Is it a bill payment reminder? No. It does not track due dates or payments. It keeps your bills, receipts and warranties, and reminds you before a warranty expires.
+Can it remind me of bill due dates? Yes. Add a due bill (once, monthly, quarterly or yearly), get reminders and mark it paid to roll to the next date. It does not make payments. It also warns before a warranty ends.
 How do I keep a warranty card on my phone? Snap the warranty card with the bill, pick the warranty length, and Wiz Bill Box reminds you before it ends.
 Where can I save purchase bills and receipts? In Wiz Bill Box: on your phone, and in your own Google Drive if you sign in.
 Can I keep tyre, car and bike bills? Yes. Add the vehicle number, tyre position, size, odometer reading and fitting date, and see every part and bill for one vehicle together.
